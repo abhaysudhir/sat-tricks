@@ -1,0 +1,852 @@
+[
+  {
+    "trick_name": "Direct Arithmetic & Fraction Sidebar",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:06:01",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=361s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Instant Fraction Conversion Button",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:06:13",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=373s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Statistical Tools (Mean, Median, StdDev)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:06:30",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=390s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "One-variable data: Distributions and measures of center and spread"
+  },
+  {
+    "trick_name": "GCD Function",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:06:57",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=417s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Direct Percentage Phrases",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:07:02",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=422s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Percentages"
+  },
+  {
+    "trick_name": "Trigonometric Ratios (Sin, Cos, Tan)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:07:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=436s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Right triangles and trigonometry"
+  },
+  {
+    "trick_name": "Radians to Degrees Toggle",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:07:27",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=447s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Right triangles and trigonometry"
+  },
+  {
+    "trick_name": "Keyboard Shortcut: Exponents & Fractions",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:07:32",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=452s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Dynamic Variable Sliders",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:08:00",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=480s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Identifying Key Features (Intercepts & Vertices)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:08:59",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=539s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Single Variable Solver (X-Intercept Method)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:09:49",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=589s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in one variable"
+  },
+  {
+    "trick_name": "The 'Y=' Split Trick",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:11:05",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=665s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in one variable"
+  },
+  {
+    "trick_name": "Solving Systems via Intersection",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:11:22",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=682s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Inequality Shading Analysis",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:12:49",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=769s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear inequalities in one or two variables"
+  },
+  {
+    "trick_name": "Inequality Solution Point Testing",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:14:01",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=841s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear inequalities in one or two variables"
+  },
+  {
+    "trick_name": "Function Notation (f(x)) Evaluation",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:14:40",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=880s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Function Transformation Graphing",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:15:14",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=914s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Solving with Regression (Tilde Notation)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:16:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=976s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Regression Constraints (Domain/Range)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:21:50",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1310s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Simulating 'All Real Numbers' with Lists",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:22:17",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1337s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Regression Using Data Tables",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:24:48",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1488s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data: Models and scatterplots"
+  },
+  {
+    "trick_name": "Forced Vertex Form Regression",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:27:54",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1674s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Finding Circle Equation Constants",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:28:26",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1706s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Circles"
+  },
+  {
+    "trick_name": "Equivalent Expression Matching (x=)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:29:49",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1789s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Geometry Formulas (Distance & Midpoint)",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:30:57",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1857s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Circles"
+  },
+  {
+    "trick_name": "Factoring Confirmation Hack",
+    "title": "All of SAT Desmos in 35 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8",
+    "timestamp": "00:31:38",
+    "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1898s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Direct Variable Assignment",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:00:51",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=51s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in one variable"
+  },
+  {
+    "trick_name": "Comparing Means with Lists",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:01:29",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=89s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "One-variable data: Distributions and measures of center and spread"
+  },
+  {
+    "trick_name": "System Solving: Graphing Intersection",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:04:24",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=264s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "System Solving: Regression Shortcut",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:04:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=283s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Implicit Solution Strategy (Math Trick)",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:05:13",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=313s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Visualizing Absolute Value Solutions (Split Equations)",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:10:29",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=629s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Variable Matching with Random Sliders",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:12:11",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=731s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Finding Constants via Function Notation",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:14:00",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=840s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Solving for Constants with Regression (~) and Lists",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:15:24",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=924s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Inequality Region Testing",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:16:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1003s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear inequalities in one or two variables"
+  },
+  {
+    "trick_name": "Equivalent Expressions: Graph Matching",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:24:05",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1445s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Equivalent Expressions: Random Value Check",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:25:48",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1548s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Ignoring 'Don't Care' Variables with Sliders",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:29:50",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1790s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Parallel Lines 'Eyeball' Check",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:30:38",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1838s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in two variables"
+  },
+  {
+    "trick_name": "Sequence Finding via Exponential Regression",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:32:06",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1926s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Translation by Substituting (y+4)",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:39:12",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2352s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Finding Points via Function Definitions",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:45:21",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2721s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Quadratic Regression from Table",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:46:58",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2818s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Solving Geometry Systems (Variable Swap)",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "00:49:19",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2959s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Lines, angles, and triangles"
+  },
+  {
+    "trick_name": "Simulating Percent Increase via Slider",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:00:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=3618s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Percentages"
+  },
+  {
+    "trick_name": "Zeroing Constant Terms for No Solution Systems",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:04:12",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=3852s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in two variables"
+  },
+  {
+    "trick_name": "Chained Percentage Calculation",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:07:03",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4023s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Percentages"
+  },
+  {
+    "trick_name": "Discriminant Check for Real Solutions",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:10:30",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4230s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Weighted Mean Calculation",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:13:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4423s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "One-variable data: Distributions and measures of center and spread"
+  },
+  {
+    "trick_name": "Finding Vertex Y-Value with Function Notation",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:21:41",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4901s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Function Definition from Partial Graph",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:25:39",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5139s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Product of Solutions Formula (c/a)",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:27:41",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5261s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Handling 'Zero' Errors in Geometric Systems",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:32:44",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5564s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Area and volume"
+  },
+  {
+    "trick_name": "System Solving with Vertex Constraints",
+    "title": "DESMOS Guide for SAT Practice Test 4 (Full Walkthrough)",
+    "source_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE",
+    "timestamp": "01:35:52",
+    "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5752s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Radians to Degrees Switch",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:01:15",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=75s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Right triangles and trigonometry"
+  },
+  {
+    "trick_name": "Reset Viewport Button",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:02:01",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=121s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data: Models and scatterplots"
+  },
+  {
+    "trick_name": "Auto-Extend Tables",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:02:54",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=174s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data: Models and scatterplots"
+  },
+  {
+    "trick_name": "Finding Factors via Tables",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:03:27",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=207s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Zoom Fit & One-Click Regression",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:04:39",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=279s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data: Models and scatterplots"
+  },
+  {
+    "trick_name": "Statistical Functions (Mean, Median, Stdev)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:06:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=376s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "One-variable data: Distributions and measures of center and spread"
+  },
+  {
+    "trick_name": "GCD & Modulo Functions",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:07:05",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=425s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Geometry Functions (Distance, Midpoint)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:07:58",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=478s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Lines, angles, and triangles"
+  },
+  {
+    "trick_name": "Fraction Conversion Toggle",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:08:46",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=526s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in one variable"
+  },
+  {
+    "trick_name": "Single Variable Graphing (Vertical Line)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:09:55",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=595s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in one variable"
+  },
+  {
+    "trick_name": "Variable Naming (Avoid r, e)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:10:34",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=634s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Implicit Solution Strategy (Variable Swap)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:11:52",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=712s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Dynamic Sliders",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:12:46",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=766s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "One Solution Condition (Vertex Logic)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:14:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=850s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Product of Constants Trick",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:17:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1036s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Identifying Infinite Solutions",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:19:14",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1154s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear equations in one variable"
+  },
+  {
+    "trick_name": "Equivalent Expression Matching (Curly Brackets)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:22:04",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1324s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Function Transformation Shortcuts f(x+k)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:25:01",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1501s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Inequality Region Shading",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:27:36",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1656s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear inequalities in one or two variables"
+  },
+  {
+    "trick_name": "Regression Tilde Operator (~)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:34:02",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2042s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data: Models and scatterplots"
+  },
+  {
+    "trick_name": "Multi-Constant Regression Solver",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:35:53",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2153s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Exponential Regression for Constants",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:36:58",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2218s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "List Variable Regression Hack (x=[...])",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:41:44",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2504s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Percentage Solving with Regression",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:42:40",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2560s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Percentages"
+  },
+  {
+    "trick_name": "Regression with Constraints",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:47:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2863s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Systems of Regression (List Method)",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:51:36",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3096s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Circle Regression",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "00:55:38",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3338s",
+    "subject": "Math",
+    "category": "Geometry and Trigonometry",
+    "subcategory": "Circles"
+  },
+  {
+    "trick_name": "Tiny Number Fix for NaN Errors",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "01:02:03",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3723s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Factoring via Intercepts",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "01:04:37",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3877s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Integer Constraints via Modulo",
+    "title": "The Only Desmos Video You’ll Ever Need for SAT Math",
+    "source_link": "https://www.youtube.com/watch?v=TP8kHC9455I",
+    "timestamp": "01:09:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=4150s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  }
+]
