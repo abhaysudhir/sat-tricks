@@ -62,10 +62,10 @@
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 1rem;
       align-items: center;
       margin-bottom: 2rem;
-      padding: 1rem;
+      padding: 1.25rem 1.5rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -76,6 +76,7 @@
       align-items: center;
       gap: 0.5rem;
       font-size: 0.875rem;
+      font-weight: 500;
       color: var(--text-muted);
     }
 
@@ -89,21 +90,29 @@
       color: var(--text);
       cursor: pointer;
       min-width: 140px;
+      transition: border-color 0.15s;
+    }
+
+    .filters select:hover {
+      border-color: #3a3a44;
     }
 
     .filters select:focus {
       outline: none;
       border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
     }
 
     .count {
       margin-left: auto;
-      font-size: 0.875rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
     }
 
     .count strong {
       color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
     }
 
     .grid {
@@ -116,26 +125,28 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.25rem;
-      transition: border-color 0.15s, background 0.15s;
+      padding: 1.35rem;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      line-height: 1.5;
     }
 
     .card:hover {
       background: var(--surface-hover);
       border-color: #3a3a44;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
     .card-title {
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 1.05rem;
       margin: 0 0 0.5rem 0;
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     .card-meta {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
     }
 
     .card-meta .source {
@@ -146,8 +157,8 @@
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-bottom: 0.75rem;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
     }
 
     .badge {
@@ -214,34 +225,135 @@
 
     .empty {
       text-align: center;
-      padding: 3rem 2rem;
+      padding: 3.5rem 2rem;
       color: var(--text-muted);
       font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .empty::before {
+      content: '🔍';
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      opacity: 0.8;
     }
 
     .loading {
       text-align: center;
-      padding: 3rem;
+      padding: 3.5rem 2rem;
       color: var(--text-muted);
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .loading::before {
+      content: '';
+      width: 2rem;
+      height: 2rem;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: auth-spin 0.7s linear infinite;
     }
 
     .app-header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .app-header-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .app-header .subtitle {
+      margin: 0.25rem 0 0 0;
+    }
+
+    #user-button {
+      flex-shrink: 0;
+      margin-top: 0.15rem;
     }
 
     .auth-shell {
-      margin-bottom: 1.25rem;
-      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 4rem);
+      padding: 2rem 1.5rem;
+      margin: -2rem -1.5rem 0;
+      background: var(--bg);
+    }
+
+    .auth-shell-inner {
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
     }
 
-    #auth-ui {
-      margin-top: 1rem;
+    .auth-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .auth-message {
+      margin: 0 0 1.25rem 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .auth-message.loading-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .auth-message.loading-state::before {
+      content: '';
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: auth-spin 0.7s linear infinite;
+    }
+
+    @keyframes auth-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .auth-ui {
+      margin-top: 0.25rem;
     }
 
     @media (max-width: 600px) {
@@ -252,21 +364,37 @@
       .count {
         margin-left: 0;
       }
+      .auth-shell-inner {
+        padding: 1.5rem;
+      }
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      #user-button {
+        margin-top: 0;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div id="auth-shell" class="auth-shell">
-      <div id="auth-message" class="subtitle">Checking sign-in status...</div>
-      <div id="auth-ui"></div>
+      <div class="auth-shell-inner">
+        <h1 class="auth-title">SAT Tricks</h1>
+        <p id="auth-message" class="auth-message loading-state">Checking sign-in status…</p>
+        <div id="auth-ui" class="auth-ui"></div>
+      </div>
     </div>
 
     <div id="app-shell" hidden>
       <header class="app-header">
-        <div>
-          <h1>SAT Tricks</h1>
-          <p class="subtitle">Filter by subject and category (Math & English)</p>
+        <div class="app-header-brand">
+          <span class="app-logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg></span>
+          <div>
+            <h1>SAT Tricks</h1>
+            <p class="subtitle">Filter by subject and category (Math & English)</p>
+          </div>
         </div>
         <div id="user-button"></div>
       </header>
@@ -413,7 +541,7 @@
 
     function renderTricks(list) {
       if (list.length === 0) {
-        resultsEl.innerHTML = '<div class="empty">No tricks match the current filters.</div>';
+        resultsEl.innerHTML = '<div class="empty">No tricks match these filters. Try changing Subject, Category, or Subcategory.</div>';
         return;
       }
       resultsEl.innerHTML = list.map(trick => `
@@ -451,7 +579,7 @@
           filterTricks();
         })
         .catch(() => {
-          resultsEl.innerHTML = '<div class="empty">Could not load tricks.json. Run from a local server (e.g. <code>python -m http.server 8000</code>).</div>';
+          resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Make sure you’re running a local server (e.g. <code>python -m http.server 8000</code>) from the project folder.</div>';
         });
     }
 
@@ -459,7 +587,8 @@
       authShell.hidden = false;
       appShell.hidden = true;
       userButtonEl.innerHTML = '';
-      authMessageEl.textContent = 'Please sign in to view SAT tricks.';
+      authMessageEl.textContent = 'Sign in to browse SAT tricks by subject and category.';
+      authMessageEl.classList.remove('loading-state');
       authUiEl.innerHTML = '';
       window.Clerk.mountSignIn(authUiEl, {
         fallbackRedirectUrl: window.location.pathname,
@@ -516,15 +645,34 @@
     async function initClerk() {
       const publishableKey = window.CLERK_PUBLISHABLE_KEY;
       if (!publishableKey) {
+        authMessageEl.classList.remove('loading-state');
         authMessageEl.innerHTML = 'Set <code>window.CLERK_PUBLISHABLE_KEY</code> in <code>clerk-config.js</code> to enable login.';
         return;
       }
       await loadClerkSdk(publishableKey);
       if (!window.Clerk) {
+        authMessageEl.classList.remove('loading-state');
         authMessageEl.textContent = 'Clerk SDK failed to load. Refresh and try again.';
         return;
       }
-      await window.Clerk.load();
+      await window.Clerk.load({
+        appearance: {
+          variables: {
+            colorBackground: '#18181c',
+            colorForeground: '#e8e8ec',
+            colorInput: '#0f0f12',
+            colorInputForeground: '#e8e8ec',
+            colorPrimary: '#6366f1',
+            colorPrimaryForeground: '#ffffff',
+            colorBorder: '#2a2a32',
+            colorMuted: '#222228',
+            colorMutedForeground: '#8888a0',
+            colorModalBackdrop: 'rgba(0, 0, 0, 0.7)',
+            colorRing: '#6366f1',
+            borderRadius: '10px',
+          },
+        },
+      });
       if (window.Clerk.isSignedIn) showApp();
       else showSignIn();
       window.Clerk.addListener(({ session }) => {
@@ -533,6 +681,7 @@
     }
 
     initClerk().catch(() => {
+      authMessageEl.classList.remove('loading-state');
       authMessageEl.textContent = 'Could not initialize Clerk. Verify your publishable key and Clerk domain settings.';
     });
   </script>
