@@ -136,6 +136,12 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
+    #results,
+    #results .card {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     .card-title {
       font-weight: 600;
       font-size: 1.05rem;
@@ -262,7 +268,7 @@
 
     .app-header {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
       margin-bottom: 2rem;
@@ -271,8 +277,8 @@
 
     .app-header-brand {
       display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 0.65rem;
     }
 
     .app-logo {
@@ -281,16 +287,19 @@
       justify-content: center;
       color: var(--accent);
       flex-shrink: 0;
-      margin-top: 0.15rem;
     }
 
-    .app-header .subtitle {
-      margin: 0.25rem 0 0 0;
+    .app-header-title {
+      margin: 0;
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
     }
 
     #user-button {
       flex-shrink: 0;
-      margin-top: 0.15rem;
     }
 
     .auth-shell {
@@ -306,21 +315,6 @@
     .auth-shell-inner {
       width: 100%;
       max-width: 420px;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-    }
-
-    .auth-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.75rem;
-      font-weight: 600;
-      margin: 0 0 0.5rem 0;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-align: center;
     }
 
     .auth-message {
@@ -356,6 +350,47 @@
       margin-top: 0.25rem;
     }
 
+    .app-auth-state {
+      padding: 2rem 0;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* Hide Clerk’s default “Welcome back” header so our message is the main one */
+    #auth-ui [class*="header"] {
+      display: none;
+    }
+
+    .page-footer {
+      margin-top: 3rem;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .page-footer-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 0.35rem 0;
+    }
+
+    .page-footer-email {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .page-footer-email:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .auth-retry {
+      margin-top: 1.25rem;
+      text-align: center;
+    }
+
     @media (max-width: 600px) {
       .filters {
         flex-direction: column;
@@ -371,34 +406,29 @@
         flex-direction: column;
         align-items: flex-start;
       }
-      #user-button {
-        margin-top: 0;
-      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="auth-shell" class="auth-shell">
-      <div class="auth-shell-inner">
-        <h1 class="auth-title">SAT Tricks</h1>
-        <p id="auth-message" class="auth-message loading-state">Checking sign-in status…</p>
-        <div id="auth-ui" class="auth-ui"></div>
-      </div>
-    </div>
-
-    <div id="app-shell" hidden>
+    <div id="app-shell">
       <header class="app-header">
         <div class="app-header-brand">
           <span class="app-logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg></span>
-          <div>
-            <h1>SAT Tricks</h1>
-            <p class="subtitle">Filter by subject and category (Math & English)</p>
-          </div>
+          <h1 class="app-header-title">SAT Tricks</h1>
         </div>
         <div id="user-button"></div>
       </header>
 
+      <div id="app-auth-state" class="app-auth-state">
+        <p id="auth-message" class="auth-message loading-state">Checking sign-in…</p>
+        <div id="auth-retry" class="auth-retry" hidden>
+          <button type="button" id="auth-retry-btn" class="btn btn-primary">Retry</button>
+        </div>
+        <div id="auth-ui" class="auth-ui"></div>
+      </div>
+
+      <div id="app-main" hidden>
       <div class="filters">
         <label>
           Subject
@@ -426,7 +456,13 @@
       <div id="results" class="grid">
         <div class="loading">Loading tricks…</div>
       </div>
+      </div>
     </div>
+
+    <footer class="page-footer">
+      <p class="page-footer-name">Abhay Sudhir</p>
+      <a href="mailto:abhay.sudhir08@gmail.com" class="page-footer-email">abhay.sudhir08@gmail.com</a>
+    </footer>
   </div>
 
   <script src="clerk-config.js"></script>
@@ -473,16 +509,48 @@
     let tricks = [];
     let dataLoaded = false;
 
-    const authShell = document.getElementById('auth-shell');
     const authMessageEl = document.getElementById('auth-message');
+    const authRetryEl = document.getElementById('auth-retry');
+    const authRetryBtn = document.getElementById('auth-retry-btn');
     const authUiEl = document.getElementById('auth-ui');
-    const appShell = document.getElementById('app-shell');
+    const appAuthState = document.getElementById('app-auth-state');
+    const appMain = document.getElementById('app-main');
     const userButtonEl = document.getElementById('user-button');
     const subjectSelect = document.getElementById('filter-subject');
     const categorySelect = document.getElementById('filter-category');
     const subcategorySelect = document.getElementById('filter-subcategory');
     const resultsEl = document.getElementById('results');
     const countEl = document.getElementById('result-count');
+
+    const AUTH_LOAD_TIMEOUT_MS = 10000;
+    let authLoadTimeoutId = null;
+
+    function clearAuthLoadTimeout() {
+      if (authLoadTimeoutId) {
+        clearTimeout(authLoadTimeoutId);
+        authLoadTimeoutId = null;
+      }
+    }
+
+    function runInitClerk() {
+      clearAuthLoadTimeout();
+      authRetryEl.hidden = true;
+      authMessageEl.textContent = 'Checking sign-in…';
+      authMessageEl.classList.add('loading-state');
+      authMessageEl.innerHTML = 'Checking sign-in…';
+      authLoadTimeoutId = setTimeout(() => {
+        authLoadTimeoutId = null;
+        authMessageEl.classList.remove('loading-state');
+        authMessageEl.textContent = 'Sign-in is taking longer than usual.';
+        authRetryEl.hidden = false;
+      }, AUTH_LOAD_TIMEOUT_MS);
+      return initClerk()
+        .then(clearAuthLoadTimeout)
+        .catch((err) => {
+          clearAuthLoadTimeout();
+          throw err;
+        });
+    }
 
     function fillCategoryOptions() {
       const subject = subjectSelect.value;
@@ -568,6 +636,10 @@
     categorySelect.addEventListener('change', () => { fillSubcategoryOptions(); filterTricks(); });
     subcategorySelect.addEventListener('change', filterTricks);
 
+    resultsEl.addEventListener('contextmenu', (e) => e.preventDefault());
+    resultsEl.addEventListener('selectstart', (e) => e.preventDefault());
+    resultsEl.addEventListener('copy', (e) => e.preventDefault());
+
     function loadTricks() {
       if (dataLoaded) return;
       fetch('tricks.json')
@@ -584,10 +656,10 @@
     }
 
     function showSignIn() {
-      authShell.hidden = false;
-      appShell.hidden = true;
+      appAuthState.hidden = false;
+      appMain.hidden = true;
       userButtonEl.innerHTML = '';
-      authMessageEl.textContent = 'Sign in to browse SAT tricks by subject and category.';
+      authMessageEl.textContent = 'Signups are currently disabled. If you want to sign up, contact the email at the bottom of this page.';
       authMessageEl.classList.remove('loading-state');
       authUiEl.innerHTML = '';
       window.Clerk.mountSignIn(authUiEl, {
@@ -597,8 +669,8 @@
     }
 
     function showApp() {
-      authShell.hidden = true;
-      appShell.hidden = false;
+      appAuthState.hidden = true;
+      appMain.hidden = false;
       authUiEl.innerHTML = '';
       userButtonEl.innerHTML = '';
       window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
@@ -665,11 +737,58 @@
             colorPrimary: '#6366f1',
             colorPrimaryForeground: '#ffffff',
             colorBorder: '#2a2a32',
+            colorNeutral: '#8888a0',
             colorMuted: '#222228',
             colorMutedForeground: '#8888a0',
             colorModalBackdrop: 'rgba(0, 0, 0, 0.7)',
             colorRing: '#6366f1',
             borderRadius: '10px',
+          },
+          elements: {
+            card: {
+              background: '#18181c',
+              border: '1px solid #2a2a32',
+              boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
+            },
+            socialButtonsBlockButton: {
+              background: '#222228',
+              border: '1px solid #2a2a32',
+              color: '#e8e8ec',
+            },
+            socialButtonsBlockButton__google: {
+              background: '#222228',
+              border: '1px solid #2a2a32',
+              color: '#e8e8ec',
+            },
+            socialButtonsBlockButtonText: {
+              color: '#e8e8ec',
+            },
+            dividerLine: {
+              background: '#2a2a32',
+            },
+            dividerText: {
+              color: '#8888a0',
+            },
+            formFieldInput: {
+              background: '#0f0f12',
+              border: '1px solid #2a2a32',
+              color: '#e8e8ec',
+            },
+            footerActionText: {
+              color: '#8888a0',
+            },
+            footerActionLink: {
+              color: '#6366f1',
+            },
+            identityPreviewText: {
+              color: '#e8e8ec',
+            },
+            headerTitle: {
+              color: '#e8e8ec',
+            },
+            headerSubtitle: {
+              color: '#8888a0',
+            },
           },
         },
       });
@@ -680,9 +799,12 @@
       });
     }
 
-    initClerk().catch(() => {
+    authRetryBtn.addEventListener('click', () => runInitClerk());
+
+    runInitClerk().catch(() => {
       authMessageEl.classList.remove('loading-state');
       authMessageEl.textContent = 'Could not initialize Clerk. Verify your publishable key and Clerk domain settings.';
+      authRetryEl.hidden = false;
     });
   </script>
 </body>
