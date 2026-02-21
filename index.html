@@ -84,6 +84,13 @@
       color: var(--text-muted);
     }
 
+    .filter-checkbox input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
     .filters select {
       font-family: inherit;
       font-size: 0.9rem;
@@ -454,6 +461,10 @@
             <option value="">All</option>
           </select>
         </label>
+        <label class="filter-checkbox" title="Exclude Any Bluebook Tests">
+          <input type="checkbox" id="filter-no-spoilers" aria-label="No Spoilers">
+          <span>No Spoilers</span>
+        </label>
         <span class="count"><strong id="result-count">0</strong> tricks</span>
       </div>
 
@@ -523,6 +534,7 @@
     const subjectSelect = document.getElementById('filter-subject');
     const categorySelect = document.getElementById('filter-category');
     const subcategorySelect = document.getElementById('filter-subcategory');
+    const noSpoilersCheckbox = document.getElementById('filter-no-spoilers');
     const resultsEl = document.getElementById('results');
     const countEl = document.getElementById('result-count');
 
@@ -599,11 +611,13 @@
       const subject = subjectSelect.value;
       const category = categorySelect.value;
       const subcategory = subcategorySelect.value;
+      const noSpoilers = noSpoilersCheckbox.checked;
 
       let filtered = tricks.filter(t => {
         if (subject && t.subject !== subject) return false;
         if (category && t.category !== category) return false;
         if (subcategory && t.subcategory !== subcategory) return false;
+        if (noSpoilers && t.is_spoiler) return false;
         return true;
       });
 
@@ -639,6 +653,7 @@
     subjectSelect.addEventListener('change', () => { fillCategoryOptions(); filterTricks(); });
     categorySelect.addEventListener('change', () => { fillSubcategoryOptions(); filterTricks(); });
     subcategorySelect.addEventListener('change', filterTricks);
+    noSpoilersCheckbox.addEventListener('change', filterTricks);
 
     resultsEl.addEventListener('contextmenu', (e) => e.preventDefault());
     resultsEl.addEventListener('selectstart', (e) => e.preventDefault());
@@ -666,9 +681,14 @@
       authMessageEl.textContent = 'Signups are currently disabled. If you want to sign up, contact the email at the bottom of this page.';
       authMessageEl.classList.remove('loading-state');
       authUiEl.innerHTML = '';
+      const signInPageUrl = window.location.href.split('?')[0].split('#')[0];
       window.Clerk.mountSignIn(authUiEl, {
-        fallbackRedirectUrl: window.location.pathname,
-        signUpFallbackRedirectUrl: window.location.pathname
+        fallbackRedirectUrl: signInPageUrl,
+        signUpFallbackRedirectUrl: signInPageUrl,
+        forceRedirectUrl: signInPageUrl,
+        signUpForceRedirectUrl: signInPageUrl,
+        signUpUrl: signInPageUrl,
+        transferable: false
       });
     }
 

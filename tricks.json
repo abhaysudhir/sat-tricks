@@ -7,7 +7,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=361s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Instant Fraction Conversion Button",
@@ -17,7 +18,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=373s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Statistical Tools (Mean, Median, StdDev)",
@@ -27,7 +29,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=390s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "One-variable data: Distributions and measures of center and spread"
+    "subcategory": "One-variable data: Distributions and measures of center and spread",
+    "is_spoiler": false
   },
   {
     "trick_name": "GCD Function",
@@ -37,7 +40,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=417s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Direct Percentage Phrases",
@@ -47,7 +51,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=422s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Percentages"
+    "subcategory": "Percentages",
+    "is_spoiler": false
   },
   {
     "trick_name": "Trigonometric Ratios (Sin, Cos, Tan)",
@@ -57,7 +62,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=436s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Right triangles and trigonometry"
+    "subcategory": "Right triangles and trigonometry",
+    "is_spoiler": false
   },
   {
     "trick_name": "Radians to Degrees Toggle",
@@ -67,7 +73,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=447s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Right triangles and trigonometry"
+    "subcategory": "Right triangles and trigonometry",
+    "is_spoiler": false
   },
   {
     "trick_name": "Keyboard Shortcut: Exponents & Fractions",
@@ -77,7 +84,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=452s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Dynamic Variable Sliders",
@@ -87,7 +95,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=480s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Identifying Key Features (Intercepts & Vertices)",
@@ -97,7 +106,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=539s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Single Variable Solver (X-Intercept Method)",
@@ -107,7 +117,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=589s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in one variable"
+    "subcategory": "Linear equations in one variable",
+    "is_spoiler": false
   },
   {
     "trick_name": "The 'Y=' Split Trick",
@@ -117,7 +128,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=665s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in one variable"
+    "subcategory": "Linear equations in one variable",
+    "is_spoiler": false
   },
   {
     "trick_name": "Solving Systems via Intersection",
@@ -127,7 +139,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=682s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Inequality Shading Analysis",
@@ -137,7 +150,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=769s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear inequalities in one or two variables"
+    "subcategory": "Linear inequalities in one or two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Inequality Solution Point Testing",
@@ -147,7 +161,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=841s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear inequalities in one or two variables"
+    "subcategory": "Linear inequalities in one or two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Function Notation (f(x)) Evaluation",
@@ -157,7 +172,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=880s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Function Transformation Graphing",
@@ -167,7 +183,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=914s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Solving with Regression (Tilde Notation)",
@@ -177,7 +194,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=976s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Regression Constraints (Domain/Range)",
@@ -187,7 +205,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1310s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Simulating 'All Real Numbers' with Lists",
@@ -197,7 +216,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1337s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Regression Using Data Tables",
@@ -207,7 +227,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1488s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Two-variable data: Models and scatterplots"
+    "subcategory": "Two-variable data: Models and scatterplots",
+    "is_spoiler": false
   },
   {
     "trick_name": "Forced Vertex Form Regression",
@@ -217,7 +238,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1674s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Finding Circle Equation Constants",
@@ -227,7 +249,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1706s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Circles"
+    "subcategory": "Circles",
+    "is_spoiler": false
   },
   {
     "trick_name": "Equivalent Expression Matching (x=)",
@@ -237,7 +260,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1789s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Geometry Formulas (Distance & Midpoint)",
@@ -247,7 +271,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1857s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Circles"
+    "subcategory": "Circles",
+    "is_spoiler": false
   },
   {
     "trick_name": "Factoring Confirmation Hack",
@@ -257,7 +282,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=UDJ2RHMFax8&t=1898s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Direct Variable Assignment",
@@ -267,7 +293,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=51s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in one variable"
+    "subcategory": "Linear equations in one variable",
+    "is_spoiler": true
   },
   {
     "trick_name": "Comparing Means with Lists",
@@ -277,7 +304,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=89s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "One-variable data: Distributions and measures of center and spread"
+    "subcategory": "One-variable data: Distributions and measures of center and spread",
+    "is_spoiler": true
   },
   {
     "trick_name": "System Solving: Graphing Intersection",
@@ -287,7 +315,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=264s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "System Solving: Regression Shortcut",
@@ -297,7 +326,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=283s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Implicit Solution Strategy (Math Trick)",
@@ -307,7 +337,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=313s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Visualizing Absolute Value Solutions (Split Equations)",
@@ -317,7 +348,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=629s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Variable Matching with Random Sliders",
@@ -327,7 +359,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=731s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Finding Constants via Function Notation",
@@ -337,7 +370,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=840s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Solving for Constants with Regression (~) and Lists",
@@ -347,7 +381,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=924s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Inequality Region Testing",
@@ -357,7 +392,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1003s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear inequalities in one or two variables"
+    "subcategory": "Linear inequalities in one or two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Equivalent Expressions: Graph Matching",
@@ -367,7 +403,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1445s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Equivalent Expressions: Random Value Check",
@@ -377,7 +414,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1548s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Ignoring 'Don't Care' Variables with Sliders",
@@ -387,7 +425,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1790s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Parallel Lines 'Eyeball' Check",
@@ -397,7 +436,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1838s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in two variables"
+    "subcategory": "Linear equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Sequence Finding via Exponential Regression",
@@ -407,7 +447,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=1926s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Translation by Substituting (y+4)",
@@ -417,7 +458,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2352s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Finding Points via Function Definitions",
@@ -427,7 +469,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2721s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Quadratic Regression from Table",
@@ -437,7 +480,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2818s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Solving Geometry Systems (Variable Swap)",
@@ -447,7 +491,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=2959s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Lines, angles, and triangles"
+    "subcategory": "Lines, angles, and triangles",
+    "is_spoiler": true
   },
   {
     "trick_name": "Simulating Percent Increase via Slider",
@@ -457,7 +502,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=3618s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Percentages"
+    "subcategory": "Percentages",
+    "is_spoiler": true
   },
   {
     "trick_name": "Zeroing Constant Terms for No Solution Systems",
@@ -467,7 +513,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=3852s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in two variables"
+    "subcategory": "Linear equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Chained Percentage Calculation",
@@ -477,7 +524,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4023s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Percentages"
+    "subcategory": "Percentages",
+    "is_spoiler": true
   },
   {
     "trick_name": "Discriminant Check for Real Solutions",
@@ -487,7 +535,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4230s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Weighted Mean Calculation",
@@ -497,7 +546,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4423s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "One-variable data: Distributions and measures of center and spread"
+    "subcategory": "One-variable data: Distributions and measures of center and spread",
+    "is_spoiler": true
   },
   {
     "trick_name": "Finding Vertex Y-Value with Function Notation",
@@ -507,7 +557,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=4901s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Function Definition from Partial Graph",
@@ -517,7 +568,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5139s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Product of Solutions Formula (c/a)",
@@ -527,7 +579,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5261s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables",
+    "is_spoiler": true
   },
   {
     "trick_name": "Handling 'Zero' Errors in Geometric Systems",
@@ -537,7 +590,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5564s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Area and volume"
+    "subcategory": "Area and volume",
+    "is_spoiler": true
   },
   {
     "trick_name": "System Solving with Vertex Constraints",
@@ -547,7 +601,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=SK4UDKW9FAE&t=5752s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": true
   },
   {
     "trick_name": "Radians to Degrees Switch",
@@ -557,7 +612,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=75s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Right triangles and trigonometry"
+    "subcategory": "Right triangles and trigonometry",
+    "is_spoiler": false
   },
   {
     "trick_name": "Reset Viewport Button",
@@ -567,7 +623,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=121s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Two-variable data: Models and scatterplots"
+    "subcategory": "Two-variable data: Models and scatterplots",
+    "is_spoiler": false
   },
   {
     "trick_name": "Auto-Extend Tables",
@@ -577,7 +634,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=174s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Two-variable data: Models and scatterplots"
+    "subcategory": "Two-variable data: Models and scatterplots",
+    "is_spoiler": false
   },
   {
     "trick_name": "Finding Factors via Tables",
@@ -587,7 +645,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=207s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Zoom Fit & One-Click Regression",
@@ -597,7 +656,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=279s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Two-variable data: Models and scatterplots"
+    "subcategory": "Two-variable data: Models and scatterplots",
+    "is_spoiler": false
   },
   {
     "trick_name": "Statistical Functions (Mean, Median, Stdev)",
@@ -607,7 +667,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=376s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "One-variable data: Distributions and measures of center and spread"
+    "subcategory": "One-variable data: Distributions and measures of center and spread",
+    "is_spoiler": false
   },
   {
     "trick_name": "GCD & Modulo Functions",
@@ -617,7 +678,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=425s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Geometry Functions (Distance, Midpoint)",
@@ -627,7 +689,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=478s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Lines, angles, and triangles"
+    "subcategory": "Lines, angles, and triangles",
+    "is_spoiler": false
   },
   {
     "trick_name": "Fraction Conversion Toggle",
@@ -637,7 +700,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=526s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in one variable"
+    "subcategory": "Linear equations in one variable",
+    "is_spoiler": false
   },
   {
     "trick_name": "Single Variable Graphing (Vertical Line)",
@@ -647,7 +711,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=595s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in one variable"
+    "subcategory": "Linear equations in one variable",
+    "is_spoiler": false
   },
   {
     "trick_name": "Variable Naming (Avoid r, e)",
@@ -657,7 +722,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=634s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Implicit Solution Strategy (Variable Swap)",
@@ -667,7 +733,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=712s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Dynamic Sliders",
@@ -677,7 +744,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=766s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear functions"
+    "subcategory": "Linear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "One Solution Condition (Vertex Logic)",
@@ -687,7 +755,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=850s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Product of Constants Trick",
@@ -697,7 +766,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1036s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Identifying Infinite Solutions",
@@ -707,7 +777,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1154s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear equations in one variable"
+    "subcategory": "Linear equations in one variable",
+    "is_spoiler": false
   },
   {
     "trick_name": "Equivalent Expression Matching (Curly Brackets)",
@@ -717,7 +788,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1324s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Function Transformation Shortcuts f(x+k)",
@@ -727,7 +799,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1501s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Inequality Region Shading",
@@ -737,7 +810,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=1656s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Linear inequalities in one or two variables"
+    "subcategory": "Linear inequalities in one or two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Regression Tilde Operator (~)",
@@ -747,7 +821,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2042s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Two-variable data: Models and scatterplots"
+    "subcategory": "Two-variable data: Models and scatterplots",
+    "is_spoiler": false
   },
   {
     "trick_name": "Multi-Constant Regression Solver",
@@ -757,7 +832,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2153s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Exponential Regression for Constants",
@@ -767,7 +843,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2218s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "List Variable Regression Hack (x=[...])",
@@ -777,7 +854,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2504s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Percentage Solving with Regression",
@@ -787,7 +865,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2560s",
     "subject": "Math",
     "category": "Problem-Solving and Data Analysis",
-    "subcategory": "Percentages"
+    "subcategory": "Percentages",
+    "is_spoiler": false
   },
   {
     "trick_name": "Regression with Constraints",
@@ -797,7 +876,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=2863s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Systems of Regression (List Method)",
@@ -807,7 +887,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3096s",
     "subject": "Math",
     "category": "Algebra",
-    "subcategory": "Systems of two linear equations in two variables"
+    "subcategory": "Systems of two linear equations in two variables",
+    "is_spoiler": false
   },
   {
     "trick_name": "Circle Regression",
@@ -817,7 +898,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3338s",
     "subject": "Math",
     "category": "Geometry and Trigonometry",
-    "subcategory": "Circles"
+    "subcategory": "Circles",
+    "is_spoiler": false
   },
   {
     "trick_name": "Tiny Number Fix for NaN Errors",
@@ -827,7 +909,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3723s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Nonlinear functions"
+    "subcategory": "Nonlinear functions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Factoring via Intercepts",
@@ -837,7 +920,8 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=3877s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   },
   {
     "trick_name": "Integer Constraints via Modulo",
@@ -847,6 +931,7 @@
     "timestamp_link": "https://www.youtube.com/watch?v=TP8kHC9455I&t=4150s",
     "subject": "Math",
     "category": "Advanced Math",
-    "subcategory": "Equivalent expressions"
+    "subcategory": "Equivalent expressions",
+    "is_spoiler": false
   }
 ]
