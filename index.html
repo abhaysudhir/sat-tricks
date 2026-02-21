@@ -855,6 +855,13 @@
       authMessageEl.textContent = 'Could not initialize Clerk. Verify your publishable key and Clerk domain settings.';
       authRetryEl.hidden = false;
     });
+
+    window.addEventListener('pageshow', function(event) {
+      if (event.persisted && window.Clerk && window.Clerk.isSignedIn) {
+        userButtonEl.innerHTML = '';
+        window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
+      }
+    });
   </script>
 </body>
 </html>
