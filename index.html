@@ -484,7 +484,7 @@
             <option value="">All</option>
           </select>
         </label>
-        <label class="filter-checkbox filter-checkbox--tooltip" title="Exclude Any Bluebook Tests" data-tooltip="Exclude Any Bluebook Tests">
+        <label class="filter-checkbox filter-checkbox--tooltip" title="Exclude Any Videos Discussing Bluebook Tests" data-tooltip="Exclude Any Videos Discussing Bluebook Tests">
           <input type="checkbox" id="filter-no-spoilers" aria-label="No Spoilers">
           <span>No Spoilers</span>
         </label>
@@ -546,6 +546,7 @@
 
     let tricks = [];
     let dataLoaded = false;
+    let appReady = false;
 
     const authMessageEl = document.getElementById('auth-message');
     const authRetryEl = document.getElementById('auth-retry');
@@ -718,12 +719,16 @@
     }
 
     function showApp() {
-      appAuthState.hidden = true;
-      appMain.hidden = false;
-      authUiEl.innerHTML = '';
-      userButtonEl.innerHTML = '';
-      window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
-      loadTricks();
+      if (!appReady) {
+        appAuthState.hidden = true;
+        appMain.hidden = false;
+        authUiEl.innerHTML = '';
+        appReady = true;
+        loadTricks();
+      }
+      if (!userButtonEl.firstChild) {
+        window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
+      }
     }
 
     function decodeBase64Url(value) {
@@ -856,12 +861,6 @@
       authRetryEl.hidden = false;
     });
 
-    window.addEventListener('pageshow', function(event) {
-      if (event.persisted && window.Clerk && window.Clerk.isSignedIn) {
-        userButtonEl.innerHTML = '';
-        window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
-      }
-    });
   </script>
 </body>
 </html>
