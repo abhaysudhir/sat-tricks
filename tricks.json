@@ -933,5 +933,1056 @@
     "category": "Advanced Math",
     "subcategory": "Equivalent expressions",
     "is_spoiler": false
+  },
+  {
+    "trick_name": "The Word Table (Regressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:00:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=10s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data (models/scatterplots)"
+  },
+  {
+    "trick_name": "The Squiggly Method (Evaluating Expressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:03:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=198s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Advanced Squiggly Method (Infinitely Many Solutions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:04:31",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=271s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Evaluating Functions (Direct Input)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:06:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=385s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Brackets for Systems of Equations",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:07:32",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=452s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "The Word Table (Regressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:00:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=10s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data (models/scatterplots)"
+  },
+  {
+    "trick_name": "The Squiggly Method (Evaluating Expressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:03:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=198s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Advanced Squiggly Method (Infinitely Many Solutions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:04:31",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=271s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Evaluating Functions (Direct Input)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:06:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=385s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Brackets for Systems of Equations",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:07:32",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=452s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Slider Strategy for Integer Solutions",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:00:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=25s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Parabola Vertex Alignment Slider",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:02:11",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=131s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Substituting Zero (Y-Intercept) Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:05:39",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=339s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Infinite/No Solutions Coefficient Matching",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:09:07",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=547s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Halfway Vertex Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=670s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Choose Your Own Constants Strategy",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=703s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Targeted Coefficient Matching (The AB Trick)",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:14:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=858s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "The Word Table (Regressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:00:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=10s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data (models/scatterplots)"
+  },
+  {
+    "trick_name": "The Squiggly Method (Evaluating Expressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:03:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=198s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Advanced Squiggly Method (Infinitely Many Solutions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:04:31",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=271s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Evaluating Functions (Direct Input)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:06:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=385s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Brackets for Systems of Equations",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:07:32",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=452s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Slider Strategy for Integer Solutions",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:00:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=25s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Parabola Vertex Alignment Slider",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:02:11",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=131s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Substituting Zero (Y-Intercept) Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:05:39",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=339s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Infinite/No Solutions Coefficient Matching",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:09:07",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=547s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Halfway Vertex Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=670s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Choose Your Own Constants Strategy",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=703s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Targeted Coefficient Matching (The AB Trick)",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:14:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=858s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Finding Solutions (X-Intercepts) via Desmos",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:00:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=16s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Sum of Solutions Shortcut",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:16:06",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=966s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Product of Solutions Shortcut",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:08:21",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=501s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Finding the Vertex (min/max)",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:04:00",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=240s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Slider Strategy for No Real Solutions",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:10:48",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=648s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Evaluating Function Transformations in Desmos",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:11:41",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=701s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "The Word Table (Regressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:00:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=10s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data (models/scatterplots)"
+  },
+  {
+    "trick_name": "The Squiggly Method (Evaluating Expressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:03:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=198s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Advanced Squiggly Method (Infinitely Many Solutions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:04:31",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=271s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Evaluating Functions (Direct Input)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:06:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=385s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Brackets for Systems of Equations",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:07:32",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=452s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Slider Strategy for Integer Solutions",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:00:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=25s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Parabola Vertex Alignment Slider",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:02:11",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=131s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Substituting Zero (Y-Intercept) Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:05:39",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=339s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Infinite/No Solutions Coefficient Matching",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:09:07",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=547s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Halfway Vertex Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=670s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Choose Your Own Constants Strategy",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=703s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Targeted Coefficient Matching (The AB Trick)",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:14:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=858s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Finding Solutions (X-Intercepts) via Desmos",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:00:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=16s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Sum of Solutions Shortcut",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:16:06",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=966s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Product of Solutions Shortcut",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:08:21",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=501s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Finding the Vertex (min/max)",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:04:00",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=240s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Slider Strategy for No Real Solutions",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:10:48",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=648s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Evaluating Function Transformations in Desmos",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:11:41",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=701s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Semicolons",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:00:54",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=54s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Boundaries"
+  },
+  {
+    "trick_name": "Compound Lists",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:01:13",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=73s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Boundaries"
+  },
+  {
+    "trick_name": "Commas with FANBOYS",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:01:52",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=112s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Boundaries"
+  },
+  {
+    "trick_name": "Hyphens for Unnecessary Information",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:02:05",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=125s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Structure"
+  },
+  {
+    "trick_name": "Transitions Agree vs Disagree",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:07:42",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=462s",
+    "subject": "English",
+    "category": "Expression of Ideas",
+    "subcategory": "Transitions"
+  },
+  {
+    "trick_name": "Notes Questions Trick",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:09:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=558s",
+    "subject": "English",
+    "category": "Expression of Ideas",
+    "subcategory": "Rhetorical Synthesis"
+  },
+  {
+    "trick_name": "Words in Context: Roots and Prefixes",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:11:03",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=663s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Words in Context"
+  },
+  {
+    "trick_name": "Reading Passages: Note-Taking",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:13:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=796s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Central Ideas and Details"
+  },
+  {
+    "trick_name": "Scientific Experiments: Hypothesis Check",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:19:03",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=1143s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Command of Evidence"
+  },
+  {
+    "trick_name": "Cross-Text Connections",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:19:46",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=1186s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Cross-Text Connections"
+  },
+  {
+    "trick_name": "The Word Table (Regressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:00:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=10s",
+    "subject": "Math",
+    "category": "Problem-Solving and Data Analysis",
+    "subcategory": "Two-variable data (models/scatterplots)"
+  },
+  {
+    "trick_name": "The Squiggly Method (Evaluating Expressions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:03:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=198s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Advanced Squiggly Method (Infinitely Many Solutions)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:04:31",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=271s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Evaluating Functions (Direct Input)",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:06:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=385s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Brackets for Systems of Equations",
+    "title": "MUST KNOW SAT Desmos Hacks",
+    "source_link": "https://www.youtube.com/watch?v=RXycCqWt2DM",
+    "timestamp": "00:07:32",
+    "timestamp_link": "https://www.youtube.com/watch?v=RXycCqWt2DM&t=452s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Slider Strategy for Integer Solutions",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:00:25",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=25s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Parabola Vertex Alignment Slider",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:02:11",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=131s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Substituting Zero (Y-Intercept) Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:05:39",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=339s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Linear functions"
+  },
+  {
+    "trick_name": "Infinite/No Solutions Coefficient Matching",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:09:07",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=547s",
+    "subject": "Math",
+    "category": "Algebra",
+    "subcategory": "Systems of two linear equations in two variables"
+  },
+  {
+    "trick_name": "Halfway Vertex Shortcut",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=670s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Choose Your Own Constants Strategy",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:11:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=703s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Targeted Coefficient Matching (The AB Trick)",
+    "title": "DO THIS with Tricky Constants on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw",
+    "timestamp": "00:14:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=0ZUrZdaHdQw&t=858s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Equivalent expressions"
+  },
+  {
+    "trick_name": "Finding Solutions (X-Intercepts) via Desmos",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:00:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=16s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Sum of Solutions Shortcut",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:16:06",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=966s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Product of Solutions Shortcut",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:08:21",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=501s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Finding the Vertex (min/max)",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:04:00",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=240s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Slider Strategy for No Real Solutions",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:10:48",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=648s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear equations in one variable and systems of equations in two variables"
+  },
+  {
+    "trick_name": "Evaluating Function Transformations in Desmos",
+    "title": "DO THIS with Quadratics on the SAT",
+    "source_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg",
+    "timestamp": "00:11:41",
+    "timestamp_link": "https://www.youtube.com/watch?v=KAPu7NCDLLg&t=701s",
+    "subject": "Math",
+    "category": "Advanced Math",
+    "subcategory": "Nonlinear functions"
+  },
+  {
+    "trick_name": "Semicolons",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:00:54",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=54s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Boundaries"
+  },
+  {
+    "trick_name": "Compound Lists",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:01:13",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=73s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Boundaries"
+  },
+  {
+    "trick_name": "Commas with FANBOYS",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:01:52",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=112s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Boundaries"
+  },
+  {
+    "trick_name": "Hyphens for Unnecessary Information",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:02:05",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=125s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Structure"
+  },
+  {
+    "trick_name": "Transitions Agree vs Disagree",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:07:42",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=462s",
+    "subject": "English",
+    "category": "Expression of Ideas",
+    "subcategory": "Transitions"
+  },
+  {
+    "trick_name": "Notes Questions Trick",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:09:18",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=558s",
+    "subject": "English",
+    "category": "Expression of Ideas",
+    "subcategory": "Rhetorical Synthesis"
+  },
+  {
+    "trick_name": "Words in Context: Roots and Prefixes",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:11:03",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=663s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Words in Context"
+  },
+  {
+    "trick_name": "Reading Passages: Note-Taking",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:13:16",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=796s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Central Ideas and Details"
+  },
+  {
+    "trick_name": "Scientific Experiments: Hypothesis Check",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:19:03",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=1143s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Command of Evidence"
+  },
+  {
+    "trick_name": "Cross-Text Connections",
+    "title": "All of SAT Reading Explained in 21 Minutes",
+    "source_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE",
+    "timestamp": "00:19:46",
+    "timestamp_link": "https://www.youtube.com/watch?v=AsvYIJ1rLJE&t=1186s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Cross-Text Connections"
+  },
+  {
+    "trick_name": "Test Word for Words in Context",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:02:09",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=129s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Words in Context"
+  },
+  {
+    "trick_name": "Prefixes and Roots Dissection",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:03:24",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=204s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Words in Context"
+  },
+  {
+    "trick_name": "Purpose Questions: Insights and Transitions",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:04:38",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=278s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Text Structure and Purpose"
+  },
+  {
+    "trick_name": "Structure: Chunking and Shifts",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:05:24",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=324s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Text Structure and Purpose"
+  },
+  {
+    "trick_name": "Simplify Findings for Cross-Text",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:06:01",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=361s",
+    "subject": "English",
+    "category": "Craft and Structure",
+    "subcategory": "Cross-Text Connections"
+  },
+  {
+    "trick_name": "Identify Hypothesis for Command of Evidence",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:07:06",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=426s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Command of Evidence"
+  },
+  {
+    "trick_name": "Skim Title and Data First",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:08:01",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=481s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Command of Evidence"
+  },
+  {
+    "trick_name": "Central Idea: Eliminate Specific Choices",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:10:05",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=605s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Central Ideas and Details"
+  },
+  {
+    "trick_name": "Detail Question: Strict Verification",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:11:33",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=693s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Central Ideas and Details"
+  },
+  {
+    "trick_name": "Dumbing Down Inference Questions",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:12:38",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=758s",
+    "subject": "English",
+    "category": "Information and Ideas",
+    "subcategory": "Inferences"
+  },
+  {
+    "trick_name": "Grammar: Identify the Test first",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:16:10",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=970s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Form, Structure, and Sense"
+  },
+  {
+    "trick_name": "Boundary Shortcut: Period vs Semicolon",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:17:41",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=1061s",
+    "subject": "English",
+    "category": "Standard English Conventions",
+    "subcategory": "Boundaries"
+  },
+  {
+    "trick_name": "Transition Relationship Strategy",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:18:43",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=1123s",
+    "subject": "English",
+    "category": "Expression of Ideas",
+    "subcategory": "Transitions"
+  },
+  {
+    "trick_name": "Synthesis: Focus on Goal, not Notes",
+    "title": "How To Boost Your SAT English Score 100+ Points [Tips and Strategies]",
+    "source_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY",
+    "timestamp": "00:19:13",
+    "timestamp_link": "https://www.youtube.com/watch?v=1bCLqzL-bgY&t=1153s",
+    "subject": "English",
+    "category": "Expression of Ideas",
+    "subcategory": "Rhetorical Synthesis"
   }
+  
 ]
