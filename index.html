@@ -91,6 +91,29 @@
       cursor: pointer;
     }
 
+    .filter-checkbox--tooltip {
+      position: relative;
+    }
+
+    .filter-checkbox--tooltip:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 0;
+      bottom: 100%;
+      margin-bottom: 0.35rem;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
     .filters select {
       font-family: inherit;
       font-size: 0.9rem;
@@ -461,7 +484,7 @@
             <option value="">All</option>
           </select>
         </label>
-        <label class="filter-checkbox" title="Exclude Any Bluebook Tests">
+        <label class="filter-checkbox filter-checkbox--tooltip" title="Exclude Any Bluebook Tests" data-tooltip="Exclude Any Bluebook Tests">
           <input type="checkbox" id="filter-no-spoilers" aria-label="No Spoilers">
           <span>No Spoilers</span>
         </label>
