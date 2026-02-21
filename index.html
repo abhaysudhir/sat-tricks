@@ -677,6 +677,8 @@
     categorySelect.addEventListener('change', () => { fillSubcategoryOptions(); filterTricks(); });
     subcategorySelect.addEventListener('change', filterTricks);
     noSpoilersCheckbox.addEventListener('change', filterTricks);
+    noSpoilersCheckbox.addEventListener('input', filterTricks);
+    noSpoilersCheckbox.closest('label')?.addEventListener('click', () => setTimeout(filterTricks, 0));
 
     resultsEl.addEventListener('contextmenu', (e) => e.preventDefault());
     resultsEl.addEventListener('selectstart', (e) => e.preventDefault());
