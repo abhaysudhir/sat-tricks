@@ -18,6 +18,15 @@ python -m SimpleHTTPServer 8000
 
 Then open **http://localhost:8000** in your browser.
 
+## Clerk login setup
+
+1. Create/get a Clerk app and copy its publishable key (`pk_test_...` or `pk_live_...`).
+2. Edit `clerk-config.js` and set:
+   ```js
+   window.CLERK_PUBLISHABLE_KEY = "your_publishable_key";
+   ```
+3. Add `http://localhost:8000` to the allowed origins/redirect URLs in your Clerk dashboard.
+
 ## Filters
 
 - **Subject** — All, Math, English  

@@ -225,6 +225,25 @@
       color: var(--text-muted);
     }
 
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .auth-shell {
+      margin-bottom: 1.25rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    #auth-ui {
+      margin-top: 1rem;
+    }
+
     @media (max-width: 600px) {
       .filters {
         flex-direction: column;
@@ -238,40 +257,51 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>SAT Tricks</h1>
-      <p class="subtitle">Filter by subject and category (Math & English)</p>
-    </header>
-
-    <div class="filters">
-      <label>
-        Subject
-        <select id="filter-subject">
-          <option value="">All</option>
-          <option value="Math">Math</option>
-          <option value="English">English</option>
-        </select>
-      </label>
-      <label>
-        Category
-        <select id="filter-category">
-          <option value="">All</option>
-        </select>
-      </label>
-      <label>
-        Subcategory
-        <select id="filter-subcategory">
-          <option value="">All</option>
-        </select>
-      </label>
-      <span class="count"><strong id="result-count">0</strong> tricks</span>
+    <div id="auth-shell" class="auth-shell">
+      <div id="auth-message" class="subtitle">Checking sign-in status...</div>
+      <div id="auth-ui"></div>
     </div>
 
-    <div id="results" class="grid">
-      <div class="loading">Loading tricks…</div>
+    <div id="app-shell" hidden>
+      <header class="app-header">
+        <div>
+          <h1>SAT Tricks</h1>
+          <p class="subtitle">Filter by subject and category (Math & English)</p>
+        </div>
+        <div id="user-button"></div>
+      </header>
+
+      <div class="filters">
+        <label>
+          Subject
+          <select id="filter-subject">
+            <option value="">All</option>
+            <option value="Math">Math</option>
+            <option value="English">English</option>
+          </select>
+        </label>
+        <label>
+          Category
+          <select id="filter-category">
+            <option value="">All</option>
+          </select>
+        </label>
+        <label>
+          Subcategory
+          <select id="filter-subcategory">
+            <option value="">All</option>
+          </select>
+        </label>
+        <span class="count"><strong id="result-count">0</strong> tricks</span>
+      </div>
+
+      <div id="results" class="grid">
+        <div class="loading">Loading tricks…</div>
+      </div>
     </div>
   </div>
 
+  <script src="clerk-config.js"></script>
   <script>
     // SAT Categories from SAT Categories.md (Math & English)
     const SAT_CATEGORIES = {
@@ -313,7 +343,13 @@
     };
 
     let tricks = [];
+    let dataLoaded = false;
 
+    const authShell = document.getElementById('auth-shell');
+    const authMessageEl = document.getElementById('auth-message');
+    const authUiEl = document.getElementById('auth-ui');
+    const appShell = document.getElementById('app-shell');
+    const userButtonEl = document.getElementById('user-button');
     const subjectSelect = document.getElementById('filter-subject');
     const categorySelect = document.getElementById('filter-category');
     const subcategorySelect = document.getElementById('filter-subcategory');
@@ -404,16 +440,101 @@
     categorySelect.addEventListener('change', () => { fillSubcategoryOptions(); filterTricks(); });
     subcategorySelect.addEventListener('change', filterTricks);
 
-    fetch('tricks.json')
-      .then(r => r.json())
-      .then(data => {
-        tricks = data;
-        fillCategoryOptions();
-        filterTricks();
-      })
-      .catch(() => {
-        resultsEl.innerHTML = '<div class="empty">Could not load tricks.json. Run from a local server (e.g. <code>python -m http.server 8000</code>).</div>';
+    function loadTricks() {
+      if (dataLoaded) return;
+      fetch('tricks.json')
+        .then(r => r.json())
+        .then(data => {
+          tricks = data;
+          dataLoaded = true;
+          fillCategoryOptions();
+          filterTricks();
+        })
+        .catch(() => {
+          resultsEl.innerHTML = '<div class="empty">Could not load tricks.json. Run from a local server (e.g. <code>python -m http.server 8000</code>).</div>';
+        });
+    }
+
+    function showSignIn() {
+      authShell.hidden = false;
+      appShell.hidden = true;
+      userButtonEl.innerHTML = '';
+      authMessageEl.textContent = 'Please sign in to view SAT tricks.';
+      authUiEl.innerHTML = '';
+      window.Clerk.mountSignIn(authUiEl, {
+        fallbackRedirectUrl: window.location.pathname,
+        signUpFallbackRedirectUrl: window.location.pathname
       });
+    }
+
+    function showApp() {
+      authShell.hidden = true;
+      appShell.hidden = false;
+      authUiEl.innerHTML = '';
+      userButtonEl.innerHTML = '';
+      window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
+      loadTricks();
+    }
+
+    function decodeBase64Url(value) {
+      const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+      return atob(padded);
+    }
+
+    function getFrontendApiFromPublishableKey(publishableKey) {
+      const parts = publishableKey.split('_');
+      if (parts.length < 3) return null;
+      const encodedFrontendApi = parts.slice(2).join('_');
+      try {
+        const decoded = decodeBase64Url(encodedFrontendApi);
+        return decoded.replace(/\$/g, '').trim() || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function loadClerkSdk(publishableKey) {
+      return new Promise((resolve, reject) => {
+        const frontendApi = getFrontendApiFromPublishableKey(publishableKey);
+        if (!frontendApi) {
+          reject(new Error('Could not derive Clerk frontend API URL from publishable key'));
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = `https://${frontendApi}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`;
+        script.crossOrigin = 'anonymous';
+        script.setAttribute('data-clerk-publishable-key', publishableKey);
+        script.type = 'text/javascript';
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error('Failed to load Clerk SDK script'));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function initClerk() {
+      const publishableKey = window.CLERK_PUBLISHABLE_KEY;
+      if (!publishableKey) {
+        authMessageEl.innerHTML = 'Set <code>window.CLERK_PUBLISHABLE_KEY</code> in <code>clerk-config.js</code> to enable login.';
+        return;
+      }
+      await loadClerkSdk(publishableKey);
+      if (!window.Clerk) {
+        authMessageEl.textContent = 'Clerk SDK failed to load. Refresh and try again.';
+        return;
+      }
+      await window.Clerk.load();
+      if (window.Clerk.isSignedIn) showApp();
+      else showSignIn();
+      window.Clerk.addListener(({ session }) => {
+        if (session) showApp();
+      });
+    }
+
+    initClerk().catch(() => {
+      authMessageEl.textContent = 'Could not initialize Clerk. Verify your publishable key and Clerk domain settings.';
+    });
   </script>
 </body>
 </html>
