@@ -1,5 +1,5 @@
-.dockerignore
-.blackboxcli/
 node_modules/
-package-lock.json
-package.json
+.env
+.env.local
+.vercel/
+_tricks_data.json

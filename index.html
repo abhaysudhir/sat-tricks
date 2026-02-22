@@ -170,6 +170,35 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
+    .card.card-locked {
+      position: relative;
+      overflow: hidden;
+    }
+    .card.card-locked .card-content {
+      filter: blur(5px);
+      pointer-events: none;
+      user-select: none;
+    }
+    .card.card-locked .card-lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      background: rgba(15, 15, 18, 0.82);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      gap: 0.5rem;
+    }
+    .card.card-locked .card-lock-overlay::before {
+      content: '';
+      width: 1.25rem;
+      height: 1.25rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238888a0'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'/%3E%3C/svg%3E") no-repeat center;
+      background-size: contain;
+    }
+
     #results,
     #results .card {
       -webkit-user-select: none;
@@ -654,24 +683,31 @@
         resultsEl.innerHTML = '<div class="empty">No tricks match these filters. Try changing Subject, Category, or Subcategory.</div>';
         return;
       }
-      resultsEl.innerHTML = list.map(trick => `
-        <article class="card">
+      resultsEl.innerHTML = list.map(trick => {
+        const locked = trick.locked === true;
+        const content = `
           <h3 class="card-title">${escapeHtml(trick.trick_name)}</h3>
           <div class="card-meta">
-            <span class="source">${escapeHtml(trick.title)}</span>
+            ${trick.title ? `<span class="source">${escapeHtml(trick.title)}</span>` : ''}
             ${trick.timestamp ? `<span>${escapeHtml(trick.timestamp)}</span>` : ''}
           </div>
           <div class="badges">
-            <span class="badge badge-subject-${trick.subject.toLowerCase()}">${escapeHtml(trick.subject)}</span>
-            <span class="badge badge-cat">${escapeHtml(trick.category)}</span>
+            <span class="badge badge-subject-${(trick.subject || '').toLowerCase()}">${escapeHtml(trick.subject || '')}</span>
+            <span class="badge badge-cat">${escapeHtml(trick.category || '')}</span>
             ${trick.subcategory ? `<span class="badge badge-cat">${escapeHtml(trick.subcategory)}</span>` : ''}
           </div>
+          ${locked ? '' : `
           <div class="card-actions">
             ${trick.timestamp_link ? `<a href="${escapeHtml(trick.timestamp_link)}" target="_blank" rel="noopener" class="btn btn-primary">Watch at ${escapeHtml(trick.timestamp || '')}</a>` : ''}
             ${trick.source_link ? `<a href="${escapeHtml(trick.source_link)}" target="_blank" rel="noopener" class="btn btn-ghost">Full video</a>` : ''}
           </div>
-        </article>
-      `).join('');
+          `}
+        `;
+        if (locked) {
+          return `<article class="card card-locked"><div class="card-content">${content}</div><div class="card-lock-overlay">Locked — upgrade to view</div></article>`;
+        }
+        return `<article class="card"><div class="card-content">${content}</div></article>`;
+      }).join('');
     }
 
     subjectSelect.addEventListener('change', () => { fillCategoryOptions(); filterTricks(); });
@@ -685,25 +721,41 @@
     resultsEl.addEventListener('selectstart', (e) => e.preventDefault());
     resultsEl.addEventListener('copy', (e) => e.preventDefault());
 
-    function loadTricks() {
+    async function loadTricks() {
       if (dataLoaded) return;
-      fetch('tricks.json')
-        .then(r => r.json())
-        .then(data => {
-          tricks = data;
-          dataLoaded = true;
-          fillCategoryOptions();
-          filterTricks();
-        })
-        .catch(() => {
-          resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Make sure you’re running a local server (e.g. <code>python -m http.server 8000</code>) from the project folder.</div>';
-        });
+      let token;
+      try {
+        token = await window.Clerk.session.getToken();
+      } catch {
+        resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
+        return;
+      }
+      if (!token) {
+        resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
+        return;
+      }
+      try {
+        const r = await fetch('/api/tricks', { headers: { Authorization: `Bearer ${token}` } });
+        if (!r.ok) {
+          resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Try again later.</div>';
+          return;
+        }
+        const data = await r.json();
+        tricks = data.tricks;
+        dataLoaded = true;
+        fillCategoryOptions();
+        filterTricks();
+      } catch {
+        resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Make sure you’re running a local server (e.g. <code>vercel dev</code> or <code>python -m http.server 8000</code>) from the project folder.</div>';
+      }
     }
 
     function showSignIn() {
       appAuthState.hidden = false;
       appMain.hidden = true;
       userButtonEl.innerHTML = '';
+      dataLoaded = false;
+      appReady = false;
       authMessageEl.textContent = 'Signups are currently disabled. If you want to sign up, contact the email at the bottom of this page.';
       authMessageEl.classList.remove('loading-state');
       authUiEl.innerHTML = '';
@@ -850,6 +902,7 @@
       else showSignIn();
       window.Clerk.addListener(({ session }) => {
         if (session) showApp();
+        else showSignIn();
       });
     }
 

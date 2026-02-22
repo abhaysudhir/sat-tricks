@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-tricks-data.js && node scripts/inject-env.js",
+    "vercel-build": "node scripts/build-tricks-data.js && node scripts/inject-env.js"
+  },
+  "dependencies": {
+    "@clerk/backend": "^2.32.0"
+  },
+  "devDependencies": {
+    "vercel": "^41.0.0"
+  }
+}
