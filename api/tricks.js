@@ -1,4 +1,4 @@
-import { createClerkClient } from '@clerk/backend';
+import { createClerkClient, verifyToken } from '@clerk/backend';
 import { readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -18,16 +18,19 @@ export default async function handler(req, res) {
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
   let isPremium = false;
+  let debug = null;
   if (token) {
     try {
-      const { sub: userId } = await clerk.verifyToken(token);
+      const { sub: userId } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
       const user = await clerk.users.getUser(userId);
-      isPremium = user.publicMetadata?.premium === true;
-    } catch {
-      // Invalid/expired token: treat as unauthenticated, show free tricks only
+      const p = user.publicMetadata?.premium;
+      isPremium = p === true || p === 'true';
+      // Temporary: so you can see what Clerk returns (check Network tab → api/tricks response)
+      debug = { userId, publicMetadata: user.publicMetadata, premiumValue: p, isPremium };
+    } catch (err) {
+      debug = { error: err.message || String(err) };
     }
   }
-  // No token or invalid token → isPremium stays false; they only see free tricks + locked stubs
 
   const tricksPath = join(__dirname, '..', '_tricks_data.json');
   const allTricks = JSON.parse(readFileSync(tricksPath, 'utf8'));
@@ -45,5 +48,5 @@ export default async function handler(req, res) {
   });
 
   res.setHeader('Cache-Control', 'no-store');
-  return res.status(200).json({ isPremium, tricks: payload });
+  return res.status(200).json({ isPremium, tricks: payload, debug });
 }
