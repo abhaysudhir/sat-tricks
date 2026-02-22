@@ -20,12 +20,17 @@ Then open **http://localhost:8000** in your browser.
 
 ## Clerk login setup
 
-1. Create/get a Clerk app and copy its publishable key (`pk_test_...` or `pk_live_...`).
-2. Edit `clerk-config.js` and set:
-   ```js
-   window.CLERK_PUBLISHABLE_KEY = "your_publishable_key";
+The publishable key is injected at **build time** from the environment (no hardcoded keys in the repo).
+
+1. Create/get a Clerk app and copy its **publishable** key (`pk_test_...` for dev, `pk_live_...` for production) and **secret** key (`sk_test_...` / `sk_live_...`).
+2. **Local:** In `.env.local` set:
+   ```bash
+   CLERK_PUBLISHABLE_KEY=pk_test_xxxxx
+   CLERK_SECRET_KEY=sk_test_xxxxx
    ```
-3. Add `http://localhost:8000` to the allowed origins/redirect URLs in your Clerk dashboard.
+   Then run the build before serving (e.g. `npm run build` then your static server, or `vercel dev` which runs the build).
+3. **Deploy (Vercel):** In the project’s Environment Variables, set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (e.g. `pk_live_...` and `sk_live_...` for production). The build step injects the publishable key into `clerk-config.js`.
+4. Add your app URLs (e.g. `http://localhost:8000`, your Vercel URL) to allowed origins/redirect URLs in the Clerk dashboard.
 
 ## Filters
 
