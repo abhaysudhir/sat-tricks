@@ -1,9 +1,26 @@
 import { createClerkClient, verifyToken } from '@clerk/backend';
-import { readFileSync } from 'fs';
+import { createClient } from '@supabase/supabase-js';
+import { readFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+
+function loadEnvLocal() {
+  const path = join(__dirname, '..', '.env.local');
+  if (!existsSync(path)) return;
+  const content = readFileSync(path, 'utf8');
+  content.split('\n').forEach(line => {
+    const m = line.match(/^([^#=]+)=(.*)$/);
+    if (m) {
+      const key = m[1].trim();
+      const value = m[2].trim().replace(/^["']|["']$/g, '');
+      if (!process.env[key]) process.env[key] = value;
+    }
+  });
+}
+
+loadEnvLocal();
 const clerk = createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY });
 
 export default async function handler(req, res) {
@@ -14,26 +31,51 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
+  try {
+  const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+  const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
+  if (!supabaseUrl || !supabaseKey) {
+    return res.status(500).json({ error: 'Supabase not configured', detail: 'API did not receive NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY. For vercel dev, copy .env.local to .env or run: vercel env pull .env.local' });
+  }
+
+  const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false } });
+
   const authHeader = req.headers['authorization'] || '';
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
   let isPremium = false;
-  let debug = null;
   if (token) {
     try {
       const { sub: userId } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
       const user = await clerk.users.getUser(userId);
       const p = user.publicMetadata?.premium;
       isPremium = p === true || p === 'true';
-      // Temporary: so you can see what Clerk returns (check Network tab → api/tricks response)
-      debug = { userId, publicMetadata: user.publicMetadata, premiumValue: p, isPremium };
-    } catch (err) {
-      debug = { error: err.message || String(err) };
+    } catch {
+      // Invalid/expired token: treat as unauthenticated
     }
   }
 
-  const tricksPath = join(__dirname, '..', '_tricks_data.json');
-  const allTricks = JSON.parse(readFileSync(tricksPath, 'utf8'));
+  const { data: rows, error } = await supabase
+    .from('tricks')
+    .select('*')
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    return res.status(500).json({ error: 'Failed to load tricks', message: error.message });
+  }
+
+  const allTricks = (rows || []).map(row => ({
+    trick_name: row.trick_name,
+    title: row.title,
+    source_link: row.source_link,
+    timestamp: row.timestamp,
+    timestamp_link: row.timestamp_link,
+    subject: row.subject,
+    category: row.category,
+    subcategory: row.subcategory,
+    is_spoiler: row.is_spoiler ?? false,
+    is_premium: row.is_premium ?? true,
+  }));
 
   const payload = allTricks.map(trick => {
     if (!trick.is_premium || isPremium) return trick;
@@ -48,5 +90,8 @@ export default async function handler(req, res) {
   });
 
   res.setHeader('Cache-Control', 'no-store');
-  return res.status(200).json({ isPremium, tricks: payload, debug });
+  return res.status(200).json({ isPremium, tricks: payload });
+  } catch (err) {
+    return res.status(500).json({ error: 'API error', message: err.message, stack: process.env.NODE_ENV === 'development' ? err.stack : undefined });
+  }
 }

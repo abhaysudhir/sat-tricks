@@ -1,11 +1,13 @@
 {
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-tricks-data.js && node scripts/inject-env.js",
-    "vercel-build": "node scripts/build-tricks-data.js && node scripts/inject-env.js"
+    "build": "node scripts/inject-env.js",
+    "vercel-build": "node scripts/inject-env.js",
+    "seed-supabase": "node scripts/seed-supabase.js"
   },
   "dependencies": {
-    "@clerk/backend": "^2.32.0"
+    "@clerk/backend": "^2.32.0",
+    "@supabase/supabase-js": "^2.97.0"
   },
   "devDependencies": {
     "vercel": "^41.0.0"
