@@ -3,3 +3,6 @@ node_modules/
 .env.local
 .vercel/
 _tricks_data.json
+.blackboxcli
+.dockerignore
+package-lock.json
