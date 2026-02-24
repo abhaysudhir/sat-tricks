@@ -32,65 +32,67 @@ export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
   try {
-  const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-  const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
-  if (!supabaseUrl || !supabaseKey) {
-    return res.status(500).json({ error: 'Supabase not configured', detail: 'API did not receive NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY. For vercel dev, copy .env.local to .env or run: vercel env pull .env.local' });
-  }
+    const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+    const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
+    if (!supabaseUrl || !supabaseKey) {
+      return res.status(500).json({ error: 'Supabase not configured', detail: 'API did not receive NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY. For vercel dev, copy .env.local to .env or run: vercel env pull .env.local' });
+    }
 
-  const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false } });
+    const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false } });
 
-  const authHeader = req.headers['authorization'] || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
+    const authHeader = req.headers['authorization'] || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
-  let isPremium = false;
-  if (token) {
+    if (!token) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    let isPremium = false;
     try {
       const { sub: userId } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
       const user = await clerk.users.getUser(userId);
       const p = user.publicMetadata?.premium;
       isPremium = p === true || p === 'true';
     } catch {
-      // Invalid/expired token: treat as unauthenticated
+      return res.status(401).json({ error: 'Invalid or expired token' });
     }
-  }
 
-  const { data: rows, error } = await supabase
-    .from('tricks')
-    .select('*')
-    .order('created_at', { ascending: true });
+    const { data: rows, error } = await supabase
+      .from('tricks')
+      .select('*')
+      .order('created_at', { ascending: true });
 
-  if (error) {
-    return res.status(500).json({ error: 'Failed to load tricks', message: error.message });
-  }
+    if (error) {
+      return res.status(500).json({ error: 'Failed to load tricks', message: error.message });
+    }
 
-  const allTricks = (rows || []).map(row => ({
-    trick_name: row.trick_name,
-    title: row.title,
-    source_link: row.source_link,
-    timestamp: row.timestamp,
-    timestamp_link: row.timestamp_link,
-    subject: row.subject,
-    category: row.category,
-    subcategory: row.subcategory,
-    is_spoiler: row.is_spoiler ?? false,
-    is_premium: row.is_premium ?? true,
-  }));
+    const allTricks = (rows || []).map(row => ({
+      trick_name: row.trick_name,
+      title: row.title,
+      source_link: row.source_link,
+      timestamp: row.timestamp,
+      timestamp_link: row.timestamp_link,
+      subject: row.subject,
+      category: row.category,
+      subcategory: row.subcategory,
+      is_spoiler: row.is_spoiler ?? false,
+      is_premium: row.is_premium ?? true,
+    }));
 
-  const payload = allTricks.map(trick => {
-    if (!trick.is_premium || isPremium) return trick;
-    return {
-      trick_name: trick.trick_name,
-      subject: trick.subject,
-      category: trick.category,
-      subcategory: trick.subcategory,
-      is_spoiler: trick.is_spoiler,
-      locked: true,
-    };
-  });
+    const payload = allTricks.map(trick => {
+      if (!trick.is_premium || isPremium) return trick;
+      return {
+        trick_name: trick.trick_name,
+        subject: trick.subject,
+        category: trick.category,
+        subcategory: trick.subcategory,
+        is_spoiler: trick.is_spoiler,
+        locked: true,
+      };
+    });
 
-  res.setHeader('Cache-Control', 'no-store');
-  return res.status(200).json({ isPremium, tricks: payload });
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ isPremium, tricks: payload });
   } catch (err) {
     return res.status(500).json({ error: 'API error', message: err.message, stack: process.env.NODE_ENV === 'development' ? err.stack : undefined });
   }

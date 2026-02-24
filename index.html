@@ -689,7 +689,6 @@
           <h3 class="card-title">${escapeHtml(trick.trick_name)}</h3>
           <div class="card-meta">
             ${trick.title ? `<span class="source">${escapeHtml(trick.title)}</span>` : ''}
-            ${trick.timestamp ? `<span>${escapeHtml(trick.timestamp)}</span>` : ''}
           </div>
           <div class="badges">
             <span class="badge badge-subject-${(trick.subject || '').toLowerCase()}">${escapeHtml(trick.subject || '')}</span>
@@ -698,8 +697,7 @@
           </div>
           ${locked ? '' : `
           <div class="card-actions">
-            ${trick.timestamp_link ? `<a href="${escapeHtml(trick.timestamp_link)}" target="_blank" rel="noopener" class="btn btn-primary">Watch at ${escapeHtml(trick.timestamp || '')}</a>` : ''}
-            ${trick.source_link ? `<a href="${escapeHtml(trick.source_link)}" target="_blank" rel="noopener" class="btn btn-ghost">Full video</a>` : ''}
+            ${trick.timestamp_link ? `<a href="${escapeHtml(trick.timestamp_link)}" target="_blank" rel="noopener" class="btn btn-primary">Watch</a>` : ''}
           </div>
           `}
         `;
