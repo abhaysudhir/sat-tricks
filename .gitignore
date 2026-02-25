@@ -6,3 +6,4 @@ _tricks_data.json
 .blackboxcli
 .dockerignore
 package-lock.json
+BLACKBOX.md

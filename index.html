@@ -361,8 +361,20 @@
       line-height: 1.2;
     }
 
+    .app-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
     #user-button {
       flex-shrink: 0;
+    }
+
+    .btn-premium {
+      font-weight: 600;
+      padding-inline: 1rem;
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.45);
     }
 
     .auth-shell {
@@ -480,7 +492,10 @@
           <span class="app-logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg></span>
           <h1 class="app-header-title">SAT Tricks</h1>
         </div>
-        <div id="user-button"></div>
+        <div class="app-header-actions">
+          <button type="button" id="premium-cta" class="btn btn-primary btn-premium" hidden>Get Premium</button>
+          <div id="user-button"></div>
+        </div>
       </header>
 
       <div id="app-auth-state" class="app-auth-state">
@@ -576,6 +591,7 @@
     let tricks = [];
     let dataLoaded = false;
     let appReady = false;
+    let isPremiumUser = false;
 
     const authMessageEl = document.getElementById('auth-message');
     const authRetryEl = document.getElementById('auth-retry');
@@ -584,6 +600,7 @@
     const appAuthState = document.getElementById('app-auth-state');
     const appMain = document.getElementById('app-main');
     const userButtonEl = document.getElementById('user-button');
+    const premiumCtaButton = document.getElementById('premium-cta');
     const subjectSelect = document.getElementById('filter-subject');
     const categorySelect = document.getElementById('filter-category');
     const subcategorySelect = document.getElementById('filter-subcategory');
@@ -593,6 +610,26 @@
 
     const AUTH_LOAD_TIMEOUT_MS = 10000;
     let authLoadTimeoutId = null;
+
+    function computeIsPremium(metaValue) {
+      return metaValue === true || metaValue === 'true';
+    }
+
+    function syncPremiumFromClerk() {
+      if (!window.Clerk || !window.Clerk.isSignedIn) {
+        isPremiumUser = false;
+        return;
+      }
+      const user = window.Clerk.user || null;
+      const metaPremium = user && user.publicMetadata ? user.publicMetadata.premium : undefined;
+      isPremiumUser = computeIsPremium(metaPremium);
+    }
+
+    function updatePremiumUi() {
+      if (!premiumCtaButton) return;
+      const shouldShow = !!(window.Clerk && window.Clerk.isSignedIn && !isPremiumUser);
+      premiumCtaButton.hidden = !shouldShow;
+    }
 
     function clearAuthLoadTimeout() {
       if (authLoadTimeoutId) {
@@ -740,6 +777,11 @@
         }
         const data = await r.json();
         tricks = data.tricks;
+        if (data && typeof data.isPremium !== 'undefined') {
+          if (computeIsPremium(data.isPremium) || data.isPremium === true) {
+            isPremiumUser = true;
+          }
+        }
         dataLoaded = true;
         fillCategoryOptions();
         filterTricks();
@@ -754,6 +796,8 @@
       userButtonEl.innerHTML = '';
       dataLoaded = false;
       appReady = false;
+      isPremiumUser = false;
+      updatePremiumUi();
       authMessageEl.textContent = 'Signups are currently disabled. If you want to sign up, contact the email at the bottom of this page.';
       authMessageEl.classList.remove('loading-state');
       authUiEl.innerHTML = '';
@@ -776,6 +820,8 @@
         appReady = true;
         loadTricks();
       }
+      syncPremiumFromClerk();
+      updatePremiumUi();
       if (!userButtonEl.firstChild) {
         window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
       }
@@ -905,6 +951,12 @@
     }
 
     authRetryBtn.addEventListener('click', () => runInitClerk());
+
+    if (premiumCtaButton) {
+      premiumCtaButton.addEventListener('click', () => {
+        window.location.href = '/pricing';
+      });
+    }
 
     runInitClerk().catch(() => {
       authMessageEl.classList.remove('loading-state');
