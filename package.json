@@ -10,6 +10,6 @@
     "@supabase/supabase-js": "^2.97.0"
   },
   "devDependencies": {
-    "vercel": "^41.0.0"
+    "vercel": "^50.23.2"
   }
 }
