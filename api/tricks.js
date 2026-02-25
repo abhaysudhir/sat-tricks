@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       const { sub: userId } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
       const user = await clerk.users.getUser(userId);
       const p = user.publicMetadata?.premium;
-      isPremium = p === true || p === 'true';
+      isPremium = p === true || (typeof p === 'string' && p.toLowerCase() === 'true');
     } catch {
       return res.status(401).json({ error: 'Invalid or expired token' });
     }

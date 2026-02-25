@@ -68,7 +68,9 @@ const AUTH_LOAD_TIMEOUT_MS = 10000;
 let authLoadTimeoutId = null;
 
 function computeIsPremium(metaValue) {
-  return metaValue === true || metaValue === 'true';
+  if (metaValue === true) return true;
+  if (typeof metaValue === 'string' && metaValue.toLowerCase() === 'true') return true;
+  return false;
 }
 
 function syncPremiumFromClerk() {
@@ -299,9 +301,7 @@ async function loadTricks(options = {}) {
     const data = await r.json();
     tricks = data.tricks || [];
     if (data && typeof data.isPremium !== 'undefined') {
-      if (computeIsPremium(data.isPremium) || data.isPremium === true) {
-        isPremiumUser = true;
-      }
+      isPremiumUser = computeIsPremium(data.isPremium);
     }
     updatePremiumUi();
     dataLoaded = true;
