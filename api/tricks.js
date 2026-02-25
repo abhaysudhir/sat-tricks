@@ -57,10 +57,26 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Invalid or expired token' });
     }
 
-    const { data: rows, error } = await supabase
+    const { limit, offset } = req.query || {};
+    let limitNum = Number.parseInt(limit, 10);
+    let offsetNum = Number.parseInt(offset, 10);
+    if (!Number.isFinite(limitNum) || limitNum <= 0) {
+      limitNum = null;
+    }
+    if (!Number.isFinite(offsetNum) || offsetNum < 0) {
+      offsetNum = 0;
+    }
+
+    let query = supabase
       .from('tricks')
       .select('*')
       .order('created_at', { ascending: true });
+
+    if (limitNum) {
+      query = query.range(offsetNum, offsetNum + limitNum - 1);
+    }
+
+    const { data: rows, error } = await query;
 
     if (error) {
       return res.status(500).json({ error: 'Failed to load tricks', message: error.message });
@@ -91,7 +107,7 @@ export default async function handler(req, res) {
       };
     });
 
-    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Cache-Control', 'private, max-age=30, stale-while-revalidate=60');
     return res.status(200).json({ isPremium, tricks: payload });
   } catch (err) {
     return res.status(500).json({ error: 'API error', message: err.message, stack: process.env.NODE_ENV === 'development' ? err.stack : undefined });

@@ -42,6 +42,13 @@ let dataLoaded = false;
 let appReady = false;
 let isPremiumUser = false;
 
+const PAGE_SIZE = 30;
+let filteredTricks = [];
+let renderedCount = 0;
+let infiniteScrollAttached = false;
+let lastTricksCache = null;
+let isFetchingTricks = false;
+
 const authMessageEl = document.getElementById('auth-message');
 const authRetryEl = document.getElementById('auth-retry');
 const authRetryBtn = document.getElementById('auth-retry-btn');
@@ -152,7 +159,7 @@ function filterTricks() {
   const subcategory = subcategorySelect.value;
   const noSpoilers = noSpoilersCheckbox.checked;
 
-  let filtered = tricks.filter(t => {
+  filteredTricks = tricks.filter(t => {
     if (subject && t.subject !== subject) return false;
     if (category && t.category !== category) return false;
     if (subcategory && t.subcategory !== subcategory) return false;
@@ -160,16 +167,28 @@ function filterTricks() {
     return true;
   });
 
-  countEl.textContent = filtered.length;
-  renderTricks(filtered);
+  countEl.textContent = filteredTricks.length;
+  renderedCount = 0;
+  renderNextPage(true);
+  attachInfiniteScrollIfNeeded();
 }
 
-function renderTricks(list) {
-  if (list.length === 0) {
+function renderNextPage(reset = false) {
+  if (reset) {
+    resultsEl.innerHTML = '';
+  }
+
+  if (!filteredTricks || filteredTricks.length === 0) {
     resultsEl.innerHTML = '<div class="empty">No tricks match these filters. Try changing Subject, Category, or Subcategory.</div>';
     return;
   }
-  resultsEl.innerHTML = list.map(trick => {
+
+  if (renderedCount >= filteredTricks.length) {
+    return;
+  }
+
+  const nextItems = filteredTricks.slice(renderedCount, renderedCount + PAGE_SIZE);
+  const html = nextItems.map(trick => {
     const locked = trick.locked === true;
     const content = `
       <h3 class="card-title">${escapeHtml(trick.trick_name)}</h3>
@@ -192,6 +211,31 @@ function renderTricks(list) {
     }
     return `<article class="card"><div class="card-content">${content}</div></article>`;
   }).join('');
+
+  if (reset) {
+    resultsEl.innerHTML = html;
+  } else {
+    resultsEl.insertAdjacentHTML('beforeend', html);
+  }
+
+  renderedCount += nextItems.length;
+}
+
+function attachInfiniteScrollIfNeeded() {
+  if (infiniteScrollAttached) return;
+  infiniteScrollAttached = true;
+  window.addEventListener('scroll', handleScrollForInfiniteLoad, { passive: true });
+}
+
+function handleScrollForInfiniteLoad() {
+  if (!filteredTricks || renderedCount >= filteredTricks.length) return;
+
+  const scrollPosition = window.innerHeight + window.scrollY;
+  const threshold = document.body.offsetHeight - 200;
+
+  if (scrollPosition >= threshold) {
+    renderNextPage(false);
+  }
 }
 
 subjectSelect.addEventListener('change', () => { fillCategoryOptions(); filterTricks(); });
@@ -205,37 +249,75 @@ resultsEl.addEventListener('contextmenu', (e) => e.preventDefault());
 resultsEl.addEventListener('selectstart', (e) => e.preventDefault());
 resultsEl.addEventListener('copy', (e) => e.preventDefault());
 
-async function loadTricks() {
-  if (dataLoaded) return;
+async function loadTricks(options = {}) {
+  const { forceRefresh = false } = options;
+  if (isFetchingTricks && !forceRefresh) return;
+
+  const hasCache = !!(lastTricksCache && Array.isArray(lastTricksCache.tricks) && lastTricksCache.tricks.length);
+
+  if (hasCache) {
+    tricks = lastTricksCache.tricks;
+    if (typeof lastTricksCache.isPremium === 'boolean') {
+      isPremiumUser = lastTricksCache.isPremium;
+      updatePremiumUi();
+    }
+    fillCategoryOptions();
+    filterTricks();
+  } else {
+    resultsEl.innerHTML = '<div class="loading">Loading tricks…</div>';
+  }
+
   let token;
   try {
     token = await window.Clerk.session.getToken();
   } catch {
-    resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
+    if (!hasCache) {
+      resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
+    }
     return;
   }
   if (!token) {
-    resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
+    if (!hasCache) {
+      resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
+    }
     return;
   }
+  isFetchingTricks = true;
   try {
     const r = await fetch('/api/tricks', { headers: { Authorization: `Bearer ${token}` } });
     if (!r.ok) {
-      resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Try again later.</div>';
+      if (!hasCache) {
+        resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Try again later.</div>';
+      }
       return;
     }
     const data = await r.json();
-    tricks = data.tricks;
+    tricks = data.tricks || [];
     if (data && typeof data.isPremium !== 'undefined') {
       if (computeIsPremium(data.isPremium) || data.isPremium === true) {
         isPremiumUser = true;
       }
     }
     dataLoaded = true;
+    lastTricksCache = {
+      tricks,
+      isPremium: isPremiumUser,
+      fetchedAt: Date.now(),
+    };
     fillCategoryOptions();
     filterTricks();
   } catch {
-    resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Make sure you’re running a local server (e.g. <code>vercel dev</code> or <code>python -m http.server 8000</code>) from the project folder.</div>';
+    if (!hasCache) {
+      resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Make sure you’re running a local server (e.g. <code>vercel dev</code> or <code>python -m http.server 8000</code>) from the project folder. <button type="button" id="tricks-retry-btn" class="btn btn-primary">Retry</button></div>';
+      const retryBtn = document.getElementById('tricks-retry-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          loadTricks({ forceRefresh: true });
+        });
+      }
+    }
+  } finally {
+    isFetchingTricks = false;
   }
 }
 
