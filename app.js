@@ -82,9 +82,14 @@ function syncPremiumFromClerk() {
 }
 
 function updatePremiumUi() {
-  if (!premiumCtaButton) return;
-  const shouldShow = !!(window.Clerk && window.Clerk.isSignedIn && !isPremiumUser);
-  premiumCtaButton.hidden = !shouldShow;
+  const proBadgeEl = document.getElementById('pro-badge');
+  const isSignedIn = !!(window.Clerk && window.Clerk.isSignedIn);
+  if (premiumCtaButton) {
+    premiumCtaButton.hidden = !(isSignedIn && !isPremiumUser);
+  }
+  if (proBadgeEl) {
+    proBadgeEl.hidden = !(isSignedIn && isPremiumUser);
+  }
 }
 
 function clearAuthLoadTimeout() {
@@ -298,6 +303,7 @@ async function loadTricks(options = {}) {
         isPremiumUser = true;
       }
     }
+    updatePremiumUi();
     dataLoaded = true;
     lastTricksCache = {
       tricks,
@@ -351,7 +357,7 @@ function showApp() {
     appReady = true;
     loadTricks();
   }
-  syncPremiumFromClerk();
+  if (!dataLoaded) syncPremiumFromClerk();
   updatePremiumUi();
   if (!userButtonEl.firstChild) {
     window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
