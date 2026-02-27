@@ -14,10 +14,18 @@ if (fs.existsSync(envPath)) {
   });
 }
 
-const key = process.env.CLERK_PUBLISHABLE_KEY || '';
-const out = `// Injected at build time from CLERK_PUBLISHABLE_KEY. Do not commit real keys.
-window.CLERK_PUBLISHABLE_KEY = "${key.replace(/"/g, '\\"')}";
+const clerkKey = process.env.CLERK_PUBLISHABLE_KEY || '';
+const clerkOut = `// Injected at build time from CLERK_PUBLISHABLE_KEY. Do not commit real keys.
+window.CLERK_PUBLISHABLE_KEY = "${clerkKey.replace(/"/g, '\\"')}";
 `;
 
-fs.writeFileSync(path.join(root, 'clerk-config.js'), out, 'utf8');
+fs.writeFileSync(path.join(root, 'clerk-config.js'), clerkOut, 'utf8');
 console.log('Injected CLERK_PUBLISHABLE_KEY into clerk-config.js');
+
+const stripeLink = process.env.STRIPE_PAYMENT_LINK || '';
+const stripeOut = `// Injected at build time from STRIPE_PAYMENT_LINK. Do not commit real links.
+window.STRIPE_PAYMENT_LINK = "${stripeLink.replace(/"/g, '\\"')}";
+`;
+
+fs.writeFileSync(path.join(root, 'stripe-config.js'), stripeOut, 'utf8');
+console.log('Injected STRIPE_PAYMENT_LINK into stripe-config.js');
