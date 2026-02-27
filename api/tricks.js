@@ -56,22 +56,29 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Invalid or expired token' });
     }
 
+    console.log('[Billing] Checking subscription for user:', userId);
+    console.log('[Billing] clerk.billing available:', !!clerk.billing);
+    
     if (clerk.billing && typeof clerk.billing.getUserBillingSubscription === 'function') {
       try {
         const subscription = await clerk.billing.getUserBillingSubscription(userId);
+        console.log('[Billing] Subscription response:', JSON.stringify(subscription, null, 2));
         isPremium = subscription && (subscription.status === 'active' || subscription.status === 'past_due');
+        console.log('[Billing] isPremium set to:', isPremium);
       } catch (billingError) {
         const errorMessage = billingError.message || '';
         const errorStatus = billingError.status || billingError.clerkError?.status;
+        console.log('[Billing] Error:', errorStatus, errorMessage);
         
         if (errorStatus === 404 || errorMessage.includes('not found') || errorMessage.includes('No subscription')) {
           isPremium = false;
         } else {
-          console.error('Billing check error:', errorMessage);
+          console.error('[Billing] Unexpected error:', errorMessage);
           isPremium = false;
         }
       }
     } else {
+      console.log('[Billing] Billing API not available, isPremium = false');
       isPremium = false;
     }
 
