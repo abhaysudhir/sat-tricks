@@ -73,14 +73,40 @@ function computeIsPremium(metaValue) {
   return false;
 }
 
+async function checkSubscriptionStatus() {
+  if (!window.Clerk || !window.Clerk.isSignedIn || !window.Clerk.user) {
+    isPremiumUser = false;
+    return;
+  }
+  
+  try {
+    const user = window.Clerk.user;
+    if (user.billing && typeof user.billing.getSubscriptions === 'function') {
+      const subscriptions = await user.billing.getSubscriptions();
+      const activeSubscription = subscriptions?.data?.find(sub => 
+        sub.status === 'active' || sub.status === 'past_due'
+      );
+      isPremiumUser = !!activeSubscription;
+      return;
+    }
+    const metaPremium = user.publicMetadata?.premium;
+    isPremiumUser = computeIsPremium(metaPremium);
+  } catch (error) {
+    console.warn('Billing check failed, falling back to metadata:', error);
+    const user = window.Clerk.user;
+    const metaPremium = user?.publicMetadata?.premium;
+    isPremiumUser = computeIsPremium(metaPremium);
+  }
+}
+
 function syncPremiumFromClerk() {
   if (!window.Clerk || !window.Clerk.isSignedIn) {
     isPremiumUser = false;
     return;
   }
-  const user = window.Clerk.user || null;
-  const metaPremium = user && user.publicMetadata ? user.publicMetadata.premium : undefined;
-  isPremiumUser = computeIsPremium(metaPremium);
+  checkSubscriptionStatus().then(() => {
+    updatePremiumUi();
+  });
 }
 
 function updatePremiumUi() {
@@ -349,7 +375,7 @@ function showSignIn() {
   });
 }
 
-function showApp() {
+async function showApp() {
   if (!appReady) {
     appAuthState.hidden = true;
     appMain.hidden = false;
@@ -357,7 +383,9 @@ function showApp() {
     appReady = true;
     loadTricks();
   }
-  if (!dataLoaded) syncPremiumFromClerk();
+  if (!dataLoaded) {
+    await checkSubscriptionStatus();
+  }
   updatePremiumUi();
   if (!userButtonEl.firstChild) {
     window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });

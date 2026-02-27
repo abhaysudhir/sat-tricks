@@ -247,6 +247,53 @@
       color: var(--text-muted);
     }
 
+    .price-loading {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .subscription-active {
+      color: #22c55e;
+    }
+
+    .billing-period-toggle {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .billing-period-toggle button {
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .billing-period-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .billing-period-toggle button:hover:not(.active) {
+      background: var(--surface-hover);
+    }
+
+    .annual-savings {
+      font-size: 0.7rem;
+      color: #22c55e;
+      margin-left: 0.25rem;
+    }
+
     .page-footer {
       margin-top: 3rem;
       padding-top: 2rem;
@@ -334,8 +381,8 @@
           <article class="plan plan--highlight" aria-label="Premium plan">
             <h3 class="plan-name">Premium</h3>
             <p class="plan-tagline">For serious SAT prep and tutors.</p>
-            <div class="plan-price">
-              $19.99 <span>per month</span>
+            <div class="plan-price" id="premium-price">
+              <span class="price-loading">Loading...</span>
             </div>
             <ul class="plan-features">
               <li>Unlocks every trick in the library</li>
@@ -343,10 +390,14 @@
               <li>Best for users trying to score 1500+</li>
             </ul>
             <div class="plan-cta-row">
-              <a href="mailto:abhay.sudhir08@gmail.com?subject=SAT%20Tricks%20Premium" class="btn btn-primary">
-                Email to upgrade
-              </a>
+              <button type="button" id="subscribe-btn" class="btn btn-primary" disabled>
+                Subscribe
+              </button>
+              <button type="button" id="manage-subscription-btn" class="btn btn-ghost" hidden>
+                Manage Subscription
+              </button>
             </div>
+            <p id="subscription-status" class="plan-note" hidden></p>
           </article>
         </div>
       </section>
@@ -360,6 +411,10 @@
 
   <script src="../clerk-config.js"></script>
   <script>
+    let selectedPeriod = 'month';
+    let premiumPlan = null;
+    let currentSubscription = null;
+
     function decodeBase64Url(value) {
       const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
       const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
@@ -397,19 +452,176 @@
       });
     }
 
-    async function initClerkPricing() {
-      const publishableKey = window.CLERK_PUBLISHABLE_KEY;
-      if (!publishableKey) return;
-      await loadClerkSdk(publishableKey);
-      if (!window.Clerk) return;
-      await window.Clerk.load();
-      const userButtonEl = document.getElementById('user-button-pricing');
-      if (userButtonEl) {
-        window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: '/' });
+    function formatPrice(amountCents) {
+      return `$${(amountCents / 100).toFixed(2)}`;
+    }
+
+    function updatePriceDisplay() {
+      const priceEl = document.getElementById('premium-price');
+      if (!premiumPlan) {
+        priceEl.innerHTML = '$19.99 <span>per month</span>';
+        return;
+      }
+
+      const monthlyPrice = premiumPlan.monthlyAmount || premiumPlan.amountCents;
+      const annualPrice = premiumPlan.annualAmount;
+
+      if (selectedPeriod === 'annual' && annualPrice) {
+        const monthlyEquivalent = annualPrice / 12;
+        const savings = Math.round((1 - monthlyEquivalent / monthlyPrice) * 100);
+        priceEl.innerHTML = `${formatPrice(annualPrice)} <span>per year</span>` +
+          (savings > 0 ? `<span class="annual-savings">Save ${savings}%</span>` : '');
+      } else {
+        priceEl.innerHTML = `${formatPrice(monthlyPrice)} <span>per month</span>`;
       }
     }
 
-    initClerkPricing().catch(() => {});
+    function updateSubscriptionUI() {
+      const subscribeBtn = document.getElementById('subscribe-btn');
+      const manageBtn = document.getElementById('manage-subscription-btn');
+      const statusEl = document.getElementById('subscription-status');
+
+      if (currentSubscription && (currentSubscription.status === 'active' || currentSubscription.status === 'past_due')) {
+        subscribeBtn.hidden = true;
+        manageBtn.hidden = false;
+        statusEl.hidden = false;
+        statusEl.innerHTML = '<span class="subscription-active">You have an active subscription</span>';
+      } else {
+        subscribeBtn.hidden = false;
+        subscribeBtn.disabled = !window.Clerk?.isSignedIn;
+        subscribeBtn.textContent = window.Clerk?.isSignedIn ? 'Subscribe' : 'Sign in to subscribe';
+        manageBtn.hidden = true;
+        statusEl.hidden = true;
+      }
+    }
+
+    async function loadPlans() {
+      if (!window.Clerk?.billing) {
+        updatePriceDisplay();
+        return;
+      }
+
+      try {
+        const plans = await window.Clerk.billing.getPlans({ for: 'user' });
+        if (plans?.data?.length > 0) {
+          premiumPlan = plans.data.find(p => p.name?.toLowerCase().includes('premium')) || plans.data[0];
+          updatePriceDisplay();
+        }
+      } catch (error) {
+        console.warn('Failed to load plans:', error);
+        updatePriceDisplay();
+      }
+    }
+
+    async function checkSubscription() {
+      if (!window.Clerk?.isSignedIn || !window.Clerk.user?.billing) {
+        currentSubscription = null;
+        updateSubscriptionUI();
+        return;
+      }
+
+      try {
+        const subscriptions = await window.Clerk.user.billing.getSubscriptions();
+        currentSubscription = subscriptions?.data?.find(sub => 
+          sub.status === 'active' || sub.status === 'past_due'
+        );
+      } catch (error) {
+        console.warn('Failed to check subscription:', error);
+        currentSubscription = null;
+      }
+      updateSubscriptionUI();
+    }
+
+    async function startCheckout() {
+      if (!window.Clerk?.isSignedIn) {
+        window.location.href = '/';
+        return;
+      }
+
+      const subscribeBtn = document.getElementById('subscribe-btn');
+      subscribeBtn.disabled = true;
+      subscribeBtn.textContent = 'Processing...';
+
+      try {
+        if (window.Clerk.user?.billing?.createCheckout && premiumPlan) {
+          const checkout = await window.Clerk.user.billing.createCheckout({
+            planId: premiumPlan.id,
+            planPeriod: selectedPeriod,
+            returnUrl: window.location.href,
+          });
+          
+          if (checkout?.redirectUrl) {
+            window.location.href = checkout.redirectUrl;
+            return;
+          }
+        }
+        
+        if (window.Clerk.openUserProfile) {
+          window.Clerk.openUserProfile({ 
+            initialPage: 'billing'
+          });
+        }
+      } catch (error) {
+        console.error('Checkout error:', error);
+        alert('Unable to start checkout. Please try again or contact support.');
+      } finally {
+        subscribeBtn.disabled = false;
+        subscribeBtn.textContent = 'Subscribe';
+      }
+    }
+
+    function openManageSubscription() {
+      if (window.Clerk?.openUserProfile) {
+        window.Clerk.openUserProfile({ 
+          initialPage: 'billing'
+        });
+      }
+    }
+
+    async function initClerkPricing() {
+      const publishableKey = window.CLERK_PUBLISHABLE_KEY;
+      if (!publishableKey) {
+        document.getElementById('premium-price').innerHTML = '$19.99 <span>per month</span>';
+        return;
+      }
+
+      await loadClerkSdk(publishableKey);
+      if (!window.Clerk) {
+        document.getElementById('premium-price').innerHTML = '$19.99 <span>per month</span>';
+        return;
+      }
+
+      await window.Clerk.load();
+
+      const userButtonEl = document.getElementById('user-button-pricing');
+      if (userButtonEl && window.Clerk.isSignedIn) {
+        window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: '/' });
+      }
+
+      await loadPlans();
+      await checkSubscription();
+
+      const subscribeBtn = document.getElementById('subscribe-btn');
+      const manageBtn = document.getElementById('manage-subscription-btn');
+
+      subscribeBtn.addEventListener('click', startCheckout);
+      manageBtn.addEventListener('click', openManageSubscription);
+
+      window.Clerk.addListener(async ({ session }) => {
+        await checkSubscription();
+        updateSubscriptionUI();
+      });
+    }
+
+    initClerkPricing().catch((error) => {
+      console.error('Pricing init error:', error);
+      document.getElementById('premium-price').innerHTML = '$19.99 <span>per month</span>';
+      document.getElementById('subscribe-btn').disabled = false;
+      document.getElementById('subscribe-btn').textContent = 'Contact to subscribe';
+      document.getElementById('subscribe-btn').onclick = () => {
+        window.location.href = 'mailto:abhay.sudhir08@gmail.com?subject=SAT%20Tricks%20Premium';
+      };
+    });
   </script>
 </body>
 </html>

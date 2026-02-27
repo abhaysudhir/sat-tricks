@@ -6,7 +6,7 @@
     "seed-supabase": "node scripts/seed-supabase.js"
   },
   "dependencies": {
-    "@clerk/backend": "^2.32.0",
+    "@clerk/backend": "^2.32.2",
     "@supabase/supabase-js": "^2.97.0"
   },
   "devDependencies": {
