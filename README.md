@@ -27,6 +27,84 @@ The publishable key is injected at **build time** from the environment (no hardc
 3. **Deploy (Vercel):** In the project’s Environment Variables, set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (e.g. `pk_live_...` and `sk_live_...` for production). The build step injects the publishable key into `clerk-config.js`.
 4. Add your app URLs (e.g. `http://localhost:8000`, your Vercel URL) to allowed origins/redirect URLs in the Clerk dashboard.
 
+## Stripe Billing Setup (Subscriptions)
+
+Premium access is managed via **Stripe Payment Links** with a webhook that syncs subscription status to Clerk user metadata.
+
+### 1. Create Stripe Products and Payment Links
+
+Create payment links for both **test** and **production** environments:
+
+1. Go to [Stripe Dashboard](https://dashboard.stripe.com) → **Products** → Create a product
+2. Name it "SAT Tricks Pro" with price $19.99/month (recurring)
+3. Go to **Payment Links** → Create a payment link for this product
+4. Enable "Allow promotion codes" if you want discount codes
+5. Copy the payment link URL
+
+You'll need two payment links:
+- **Test mode**: `https://buy.stripe.com/test_xxxxx`
+- **Live mode**: `https://buy.stripe.com/xxxxx`
+
+### 2. Configure Stripe Webhook
+
+Create webhooks for both test and production:
+
+1. In Stripe Dashboard → **Developers** → **Webhooks** → Add endpoint
+2. Set the endpoint URL (see below for test vs production)
+3. Select these events:
+   - `checkout.session.completed`
+   - `customer.subscription.created`
+   - `customer.subscription.updated`
+   - `customer.subscription.deleted`
+   - `invoice.payment_failed`
+4. Copy the webhook signing secret
+
+#### For Testing (Preview Deployments)
+
+When testing on Vercel preview deployments, use the preview URL with a protection bypass token:
+
+```
+https://your-preview-url.vercel.app/api/webhooks/stripe?x-vercel-protection-bypass=YOUR_BYPASS_TOKEN
+```
+
+To get a bypass token:
+1. Go to Vercel Dashboard → Your Project → Settings → Deployment Protection
+2. Add a new bypass token
+3. Append `?x-vercel-protection-bypass=TOKEN` to your webhook URL
+
+#### For Production
+
+Use your production domain:
+```
+https://www.your-domain.com/api/webhooks/stripe
+```
+
+### 3. Environment Variables
+
+Add these to Vercel Environment Variables:
+
+```bash
+# Stripe
+STRIPE_SECRET_KEY=sk_test_xxxxx          # Use sk_live_xxx for production
+STRIPE_WEBHOOK_SECRET=whsec_xxxxx         # From Stripe webhook settings
+STRIPE_PAYMENT_LINK=https://buy.stripe.com/xxxxx  # Your payment link URL
+
+# Clerk
+CLERK_SECRET_KEY=sk_test_xxxxx
+CLERK_PUBLISHABLE_KEY=pk_test_xxxxx
+```
+
+**Important:** After adding/updating environment variables, redeploy for changes to take effect.
+
+### How it works
+
+1. User clicks "Subscribe Now" → Redirected to Stripe Payment Link
+2. User completes payment on Stripe's hosted checkout page (supports discount codes)
+3. Stripe sends webhook to `/api/webhooks/stripe`
+4. Webhook finds Clerk user by email and updates `publicMetadata.premium = true`
+5. API checks `user.publicMetadata.premium` for access control
+6. Premium users see all tricks; free users see locked content
+
 ## Supabase (tricks database)
 
 Tricks are stored in Supabase (e.g. **sat-tricks-db**). The API accepts your usual Supabase env vars.

@@ -48,13 +48,28 @@ export default async function handler(req, res) {
     }
 
     let isPremium = false;
+    let userId;
     try {
-      const { sub: userId } = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
-      const user = await clerk.users.getUser(userId);
-      const p = user.publicMetadata?.premium;
-      isPremium = p === true || (typeof p === 'string' && p.toLowerCase() === 'true');
+      const payload = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
+      userId = payload.sub;
     } catch {
       return res.status(401).json({ error: 'Invalid or expired token' });
+    }
+
+    try {
+      const user = await clerk.users.getUser(userId);
+      const metaPremium = user.publicMetadata?.premium;
+      
+      if (metaPremium === true || metaPremium === 'true') {
+        isPremium = true;
+      } else if (user.features && Array.isArray(user.features)) {
+        isPremium = user.features.some(f => f.key === 'premium' || f === 'premium');
+      } else {
+        isPremium = false;
+      }
+    } catch (error) {
+      console.error('[API] Error checking premium status:', error.message);
+      isPremium = false;
     }
 
     const { limit, offset } = req.query || {};
