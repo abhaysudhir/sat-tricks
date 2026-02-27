@@ -390,9 +390,15 @@ h1 {
   background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
   color: #fff;
   line-height: 1.4;
-  pointer-events: none;
+  text-decoration: none;
+  cursor: pointer;
   box-shadow: 0 1px 4px rgba(249, 115, 22, 0.5), 0 0 0 1.5px var(--bg);
   z-index: 10;
+  transition: opacity 0.15s;
+}
+
+.pro-badge:hover {
+  opacity: 0.85;
 }
 
 .auth-shell {

@@ -78,20 +78,13 @@ async function checkSubscriptionStatus() {
     isPremiumUser = false;
     return;
   }
-  
+
   try {
     const user = window.Clerk.user;
-    if (user.billing && typeof user.billing.getSubscriptions === 'function') {
-      const subscriptions = await user.billing.getSubscriptions();
-      const activeSubscription = subscriptions?.data?.find(sub => 
-        sub.status === 'active' || sub.status === 'past_due'
-      );
-      isPremiumUser = !!activeSubscription;
-      return;
-    }
-    isPremiumUser = false;
+    await user.reload();
+    isPremiumUser = computeIsPremium(user.publicMetadata?.premium);
   } catch (error) {
-    console.warn('Billing check error:', error);
+    console.warn('Premium check error:', error);
     isPremiumUser = false;
   }
 }
