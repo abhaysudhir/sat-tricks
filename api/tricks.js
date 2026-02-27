@@ -61,24 +61,18 @@ export default async function handler(req, res) {
     try {
       const user = await clerk.users.getUser(userId);
       
-      if (user.features && Array.isArray(user.features)) {
+      const metaPremium = user.publicMetadata?.premium;
+      if (metaPremium === true || metaPremium === 'true') {
+        isPremium = true;
+        console.log('[Billing] Premium from metadata:', true);
+      } else if (user.features && Array.isArray(user.features)) {
         isPremium = user.features.some(f => f.key === 'premium' || f === 'premium');
-        console.log('[Billing] User features:', user.features);
-        console.log('[Billing] Has premium feature:', isPremium);
-      } else if (clerk.billing && typeof clerk.billing.getUserBillingSubscription === 'function') {
-        const subscription = await clerk.billing.getUserBillingSubscription(userId);
-        console.log('[Billing] Subscription status:', subscription?.status);
-        
-        if (subscription && (subscription.status === 'active' || subscription.status === 'past_due')) {
-          const paidItem = subscription.subscriptionItems?.find(item => {
-            const plan = item.plan;
-            if (!plan) return false;
-            return plan.fee?.amount > 0 || plan.slug?.includes('pro') || plan.name?.toLowerCase().includes('pro');
-          });
-          isPremium = !!paidItem;
-        }
-        console.log('[Billing] isPremium from subscription:', isPremium);
+        console.log('[Billing] Premium from features:', isPremium);
+      } else {
+        isPremium = false;
       }
+      
+      console.log('[Billing] Final isPremium:', isPremium);
     } catch (error) {
       console.error('[Billing] Error checking premium:', error.message);
       isPremium = false;

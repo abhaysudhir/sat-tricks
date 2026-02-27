@@ -27,46 +27,57 @@ The publishable key is injected at **build time** from the environment (no hardc
 3. **Deploy (Vercel):** In the project’s Environment Variables, set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (e.g. `pk_live_...` and `sk_live_...` for production). The build step injects the publishable key into `clerk-config.js`.
 4. Add your app URLs (e.g. `http://localhost:8000`, your Vercel URL) to allowed origins/redirect URLs in the Clerk dashboard.
 
-## Clerk Billing setup (Subscriptions)
+## Stripe Billing Setup (Subscriptions)
 
-Premium access is managed via **Clerk Billing** with Stripe integration. The system checks for active subscriptions to determine premium status.
+Premium access is managed via **Stripe Payment Links** with a webhook that syncs subscription status to Clerk user metadata.
 
-### Enable Billing in Clerk Dashboard
+### 1. Create a Stripe Product and Payment Link
 
-1. Go to [Clerk Dashboard](https://dashboard.clerk.com) → your app → **Billing** → **Settings**
-2. Enable Billing for your application
-3. Connect your Stripe account (use test mode for development, live mode for production)
+1. Go to [Stripe Dashboard](https://dashboard.stripe.com) → **Products** → Create a product
+2. Name it "SAT Tricks Pro" with price $19.99/month (recurring)
+3. Go to **Payment Links** → Create a payment link for this product
+4. Enable "Allow promotion codes" if you want discount codes
+5. Copy the payment link URL (e.g., `https://buy.stripe.com/xxx`)
 
-### Create a Subscription Plan
+### 2. Update the Pricing Page
 
-1. In Clerk Dashboard → **Billing** → **Subscription Plans**
-2. Create a new plan called "Premium" (or similar)
-3. Set your pricing (e.g., $19.99/month)
-4. Optionally enable annual billing with a discount
+In `pricing/index.html`, replace the placeholder with your payment link:
+```javascript
+const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/YOUR_PAYMENT_LINK_ID';
+```
 
-### Configure Webhooks (Optional)
+### 3. Configure Stripe Webhook
 
-To receive subscription lifecycle events:
-
-1. In Clerk Dashboard → **Webhooks**, create a new endpoint
-2. Set the URL to `https://your-domain.com/api/webhooks/clerk`
-3. Select billing-related events:
-   - `commerce.subscription.created`
-   - `commerce.subscription.updated`
-   - `commerce.subscription.canceled`
-   - `commerce.payment_attempt.succeeded`
-   - `commerce.payment_attempt.failed`
+1. In Stripe Dashboard → **Developers** → **Webhooks** → Add endpoint
+2. Set the URL to `https://your-domain.com/api/webhooks/stripe`
+3. Select these events:
+   - `checkout.session.completed`
+   - `customer.subscription.created`
+   - `customer.subscription.updated`
+   - `customer.subscription.deleted`
+   - `invoice.payment_failed`
 4. Copy the webhook signing secret and add to your environment:
    ```bash
-   CLERK_WEBHOOK_SECRET=whsec_xxxxx
+   STRIPE_SECRET_KEY=sk_test_xxxxx
+   STRIPE_WEBHOOK_SECRET=whsec_xxxxx
    ```
+
+### 4. Environment Variables
+
+Add these to `.env.local` (local) and Vercel Environment Variables (production):
+```bash
+STRIPE_SECRET_KEY=sk_test_xxxxx
+STRIPE_WEBHOOK_SECRET=whsec_xxxxx
+```
 
 ### How it works
 
-- The API (`/api/tricks`) checks subscription status via `clerk.billing.getUserBillingSubscription()`
-- Falls back to `publicMetadata.premium` if billing is not available
-- The pricing page (`/pricing`) shows plans from Clerk and handles checkout
-- Active subscribers see all premium tricks; non-subscribers see locked content
+1. User clicks "Subscribe Now" → Redirected to Stripe Payment Link
+2. User completes payment on Stripe's hosted checkout page
+3. Stripe sends webhook to `/api/webhooks/stripe`
+4. Webhook updates user's `publicMetadata.premium = true` in Clerk
+5. API checks `user.publicMetadata.premium` for access control
+6. Premium users see all tricks; free users see locked content
 
 ## Supabase (tricks database)
 
