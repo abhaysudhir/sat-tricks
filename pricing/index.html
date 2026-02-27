@@ -575,37 +575,56 @@
       subscribeBtn.textContent = 'Processing...';
 
       try {
-        if (premiumPlan?.id) {
-          console.log('[Checkout] Starting checkout for plan:', premiumPlan.id, 'period:', selectedPeriod);
+        if (!premiumPlan?.id) {
+          console.error('[Checkout] No premium plan available');
+          alert('Premium plan not available. Please try again later.');
+          return;
+        }
+
+        console.log('[Checkout] Starting checkout for plan:', premiumPlan.id, 'period:', selectedPeriod);
+        
+        const user = window.Clerk.user;
+        
+        if (user?.startCheckout) {
+          const checkout = await user.startCheckout({
+            planId: premiumPlan.id,
+            planPeriod: selectedPeriod,
+          });
+          console.log('[Checkout] Checkout response:', checkout);
           
-          if (window.Clerk.redirectToCheckout) {
-            await window.Clerk.redirectToCheckout({
-              planId: premiumPlan.id,
-              planPeriod: selectedPeriod,
-            });
-            return;
+          if (checkout?.externalClientSecret) {
+            const stripe = window.Stripe?.(checkout.externalGatewayId);
+            if (stripe) {
+              await stripe.redirectToCheckout({ sessionId: checkout.externalClientSecret });
+              return;
+            }
           }
           
-          if (window.Clerk.billing?.redirectToCheckout) {
-            await window.Clerk.billing.redirectToCheckout({
-              planId: premiumPlan.id,
-              planPeriod: selectedPeriod,
-            });
+          if (checkout?.redirectUrl) {
+            window.location.href = checkout.redirectUrl;
             return;
           }
         }
         
-        console.log('[Checkout] Opening user profile for billing');
-        if (window.Clerk.openUserProfile) {
-          window.Clerk.openUserProfile();
+        if (user?.billing?.startCheckout) {
+          const checkout = await user.billing.startCheckout({
+            planId: premiumPlan.id,
+            planPeriod: selectedPeriod,
+          });
+          console.log('[Checkout] Billing checkout response:', checkout);
+          
+          if (checkout?.redirectUrl) {
+            window.location.href = checkout.redirectUrl;
+            return;
+          }
         }
+        
+        console.log('[Checkout] Falling back to user profile');
+        window.Clerk.openUserProfile();
+        
       } catch (error) {
         console.error('[Checkout] Error:', error);
-        if (window.Clerk.openUserProfile) {
-          window.Clerk.openUserProfile();
-        } else {
-          alert('Unable to start checkout. Please try again.');
-        }
+        alert('Unable to start checkout: ' + (error.message || 'Please try again.'));
       } finally {
         subscribeBtn.disabled = false;
         subscribeBtn.textContent = 'Subscribe';
