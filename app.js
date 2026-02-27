@@ -89,13 +89,10 @@ async function checkSubscriptionStatus() {
       isPremiumUser = !!activeSubscription;
       return;
     }
-    const metaPremium = user.publicMetadata?.premium;
-    isPremiumUser = computeIsPremium(metaPremium);
+    isPremiumUser = false;
   } catch (error) {
-    console.warn('Billing check failed, falling back to metadata:', error);
-    const user = window.Clerk.user;
-    const metaPremium = user?.publicMetadata?.premium;
-    isPremiumUser = computeIsPremium(metaPremium);
+    console.warn('Billing check error:', error);
+    isPremiumUser = false;
   }
 }
 

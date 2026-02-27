@@ -60,12 +60,18 @@ export default async function handler(req, res) {
       const subscription = await clerk.billing.getUserBillingSubscription(userId);
       isPremium = subscription && (subscription.status === 'active' || subscription.status === 'past_due');
     } catch (billingError) {
-      if (billingError.status === 404 || billingError.message?.includes('not found')) {
+      const errorMessage = billingError.message || '';
+      const errorStatus = billingError.status || billingError.clerkError?.status;
+      
+      if (errorStatus === 404 || errorMessage.includes('not found') || errorMessage.includes('No subscription')) {
         isPremium = false;
-      } else {
+      } else if (errorMessage.includes('Billing is not enabled') || errorMessage.includes('not configured')) {
         const user = await clerk.users.getUser(userId);
         const p = user.publicMetadata?.premium;
         isPremium = p === true || (typeof p === 'string' && p.toLowerCase() === 'true');
+      } else {
+        console.error('Billing check error:', errorMessage);
+        isPremium = false;
       }
     }
 
