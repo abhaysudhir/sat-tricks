@@ -27,6 +27,47 @@ The publishable key is injected at **build time** from the environment (no hardc
 3. **Deploy (Vercel):** In the project’s Environment Variables, set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (e.g. `pk_live_...` and `sk_live_...` for production). The build step injects the publishable key into `clerk-config.js`.
 4. Add your app URLs (e.g. `http://localhost:8000`, your Vercel URL) to allowed origins/redirect URLs in the Clerk dashboard.
 
+## Clerk Billing setup (Subscriptions)
+
+Premium access is managed via **Clerk Billing** with Stripe integration. The system checks for active subscriptions to determine premium status.
+
+### Enable Billing in Clerk Dashboard
+
+1. Go to [Clerk Dashboard](https://dashboard.clerk.com) → your app → **Billing** → **Settings**
+2. Enable Billing for your application
+3. Connect your Stripe account (use test mode for development, live mode for production)
+
+### Create a Subscription Plan
+
+1. In Clerk Dashboard → **Billing** → **Subscription Plans**
+2. Create a new plan called "Premium" (or similar)
+3. Set your pricing (e.g., $19.99/month)
+4. Optionally enable annual billing with a discount
+
+### Configure Webhooks (Optional)
+
+To receive subscription lifecycle events:
+
+1. In Clerk Dashboard → **Webhooks**, create a new endpoint
+2. Set the URL to `https://your-domain.com/api/webhooks/clerk`
+3. Select billing-related events:
+   - `commerce.subscription.created`
+   - `commerce.subscription.updated`
+   - `commerce.subscription.canceled`
+   - `commerce.payment_attempt.succeeded`
+   - `commerce.payment_attempt.failed`
+4. Copy the webhook signing secret and add to your environment:
+   ```bash
+   CLERK_WEBHOOK_SECRET=whsec_xxxxx
+   ```
+
+### How it works
+
+- The API (`/api/tricks`) checks subscription status via `clerk.billing.getUserBillingSubscription()`
+- Falls back to `publicMetadata.premium` if billing is not available
+- The pricing page (`/pricing`) shows plans from Clerk and handles checkout
+- Active subscribers see all premium tricks; non-subscribers see locked content
+
 ## Supabase (tricks database)
 
 Tricks are stored in Supabase (e.g. **sat-tricks-db**). The API accepts your usual Supabase env vars.
