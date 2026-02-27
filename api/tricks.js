@@ -63,7 +63,21 @@ export default async function handler(req, res) {
       try {
         const subscription = await clerk.billing.getUserBillingSubscription(userId);
         console.log('[Billing] Subscription response:', JSON.stringify(subscription, null, 2));
-        isPremium = subscription && (subscription.status === 'active' || subscription.status === 'past_due');
+        
+        if (subscription && (subscription.status === 'active' || subscription.status === 'past_due')) {
+          const paidSubscriptionItem = subscription.subscriptionItems?.find(item => {
+            const plan = item.plan;
+            if (!plan) return false;
+            const hasFee = plan.fee?.amount > 0 || plan.annualFee?.amount > 0;
+            const isPremiumPlan = plan.name?.toLowerCase().includes('premium') || 
+                                  plan.slug?.toLowerCase().includes('premium');
+            return hasFee || isPremiumPlan;
+          });
+          isPremium = !!paidSubscriptionItem;
+          console.log('[Billing] Found paid subscription item:', !!paidSubscriptionItem);
+        } else {
+          isPremium = false;
+        }
         console.log('[Billing] isPremium set to:', isPremium);
       } catch (billingError) {
         const errorMessage = billingError.message || '';
