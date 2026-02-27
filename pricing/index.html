@@ -358,7 +358,9 @@
   <script>
     // Stripe Payment Link - injected from environment via stripe-config.js
     // Falls back to test link if not configured
-    const STRIPE_PAYMENT_LINK = window.STRIPE_PAYMENT_LINK || 'https://buy.stripe.com/test_6oU00kdXR5Gc8ua1A5bV600';
+    const STRIPE_PAYMENT_LINK = (window.STRIPE_PAYMENT_LINK && window.STRIPE_PAYMENT_LINK.startsWith('https://')) 
+      ? window.STRIPE_PAYMENT_LINK 
+      : 'https://buy.stripe.com/test_6oU00kdXR5Gc8ua1A5bV600';
 
     function decodeBase64Url(value) {
       const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
