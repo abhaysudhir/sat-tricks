@@ -453,23 +453,24 @@
     }
 
     function formatPrice(amountCents) {
+      if (!amountCents || isNaN(amountCents)) return '$19.99';
       return `$${(amountCents / 100).toFixed(2)}`;
     }
 
     function updatePriceDisplay() {
       const priceEl = document.getElementById('premium-price');
-      if (!premiumPlan) {
+      if (!premiumPlan || !premiumPlan.fee || premiumPlan.fee.amount === 0) {
         priceEl.innerHTML = '$19.99 <span>per month</span>';
         return;
       }
 
-      const monthlyPrice = premiumPlan.monthlyAmount || premiumPlan.amountCents;
-      const annualPrice = premiumPlan.annualAmount;
+      const monthlyPrice = premiumPlan.fee?.amount || 1999;
+      const annualFee = premiumPlan.annualFee?.amount;
 
-      if (selectedPeriod === 'annual' && annualPrice) {
-        const monthlyEquivalent = annualPrice / 12;
+      if (selectedPeriod === 'annual' && annualFee) {
+        const monthlyEquivalent = annualFee / 12;
         const savings = Math.round((1 - monthlyEquivalent / monthlyPrice) * 100);
-        priceEl.innerHTML = `${formatPrice(annualPrice)} <span>per year</span>` +
+        priceEl.innerHTML = `${formatPrice(annualFee)} <span>per year</span>` +
           (savings > 0 ? `<span class="annual-savings">Save ${savings}%</span>` : '');
       } else {
         priceEl.innerHTML = `${formatPrice(monthlyPrice)} <span>per month</span>`;
@@ -497,18 +498,34 @@
 
     async function loadPlans() {
       if (!window.Clerk?.billing) {
+        console.log('[Pricing] Clerk billing not available');
         updatePriceDisplay();
         return;
       }
 
       try {
         const plans = await window.Clerk.billing.getPlans({ for: 'user' });
+        console.log('[Pricing] Plans loaded:', plans?.data);
+        
         if (plans?.data?.length > 0) {
-          premiumPlan = plans.data.find(p => p.name?.toLowerCase().includes('premium')) || plans.data[0];
+          const paidPlan = plans.data.find(p => {
+            const hasFee = p.fee?.amount > 0;
+            const isPremiumName = p.name?.toLowerCase().includes('premium');
+            const isNotDefault = !p.isDefault;
+            return hasFee || (isPremiumName && isNotDefault);
+          });
+          
+          if (paidPlan) {
+            premiumPlan = paidPlan;
+            console.log('[Pricing] Found paid plan:', paidPlan.name, paidPlan.fee);
+          } else {
+            console.log('[Pricing] No paid plan found, using default price');
+            premiumPlan = null;
+          }
           updatePriceDisplay();
         }
       } catch (error) {
-        console.warn('Failed to load plans:', error);
+        console.warn('[Pricing] Failed to load plans:', error);
         updatePriceDisplay();
       }
     }
@@ -522,11 +539,21 @@
 
       try {
         const subscriptions = await window.Clerk.user.billing.getSubscriptions();
-        currentSubscription = subscriptions?.data?.find(sub => 
-          sub.status === 'active' || sub.status === 'past_due'
-        );
+        console.log('[Pricing] User subscriptions:', subscriptions?.data);
+        
+        currentSubscription = subscriptions?.data?.find(sub => {
+          if (sub.status !== 'active' && sub.status !== 'past_due') return false;
+          
+          const hasPaidItem = sub.subscriptionItems?.some(item => {
+            const plan = item.plan;
+            return plan?.fee?.amount > 0 || plan?.name?.toLowerCase().includes('premium');
+          });
+          return hasPaidItem;
+        });
+        
+        console.log('[Pricing] Found paid subscription:', !!currentSubscription);
       } catch (error) {
-        console.warn('Failed to check subscription:', error);
+        console.warn('[Pricing] Failed to check subscription:', error);
         currentSubscription = null;
       }
       updateSubscriptionUI();
@@ -543,27 +570,37 @@
       subscribeBtn.textContent = 'Processing...';
 
       try {
-        if (window.Clerk.user?.billing?.createCheckout && premiumPlan) {
-          const checkout = await window.Clerk.user.billing.createCheckout({
-            planId: premiumPlan.id,
-            planPeriod: selectedPeriod,
-            returnUrl: window.location.href,
-          });
+        if (premiumPlan && premiumPlan.id) {
+          console.log('[Checkout] Starting checkout for plan:', premiumPlan.id);
           
-          if (checkout?.redirectUrl) {
-            window.location.href = checkout.redirectUrl;
+          if (window.Clerk.redirectToCheckout) {
+            await window.Clerk.redirectToCheckout({
+              planId: premiumPlan.id,
+              planPeriod: selectedPeriod,
+            });
+            return;
+          }
+          
+          if (window.Clerk.user?.billing?.startCheckout) {
+            await window.Clerk.user.billing.startCheckout({
+              planId: premiumPlan.id,
+              planPeriod: selectedPeriod,
+            });
             return;
           }
         }
         
+        console.log('[Checkout] Opening account portal for billing');
         if (window.Clerk.openUserProfile) {
-          window.Clerk.openUserProfile({ 
-            initialPage: 'billing'
-          });
+          window.Clerk.openUserProfile();
         }
       } catch (error) {
-        console.error('Checkout error:', error);
-        alert('Unable to start checkout. Please try again or contact support.');
+        console.error('[Checkout] Error:', error);
+        if (window.Clerk.openUserProfile) {
+          window.Clerk.openUserProfile();
+        } else {
+          alert('Unable to start checkout. Please try again or contact support.');
+        }
       } finally {
         subscribeBtn.disabled = false;
         subscribeBtn.textContent = 'Subscribe';
