@@ -56,25 +56,19 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Invalid or expired token' });
     }
 
-    console.log('[Billing] Checking premium access for user:', userId);
-    
     try {
       const user = await clerk.users.getUser(userId);
-      
       const metaPremium = user.publicMetadata?.premium;
+      
       if (metaPremium === true || metaPremium === 'true') {
         isPremium = true;
-        console.log('[Billing] Premium from metadata:', true);
       } else if (user.features && Array.isArray(user.features)) {
         isPremium = user.features.some(f => f.key === 'premium' || f === 'premium');
-        console.log('[Billing] Premium from features:', isPremium);
       } else {
         isPremium = false;
       }
-      
-      console.log('[Billing] Final isPremium:', isPremium);
     } catch (error) {
-      console.error('[Billing] Error checking premium:', error.message);
+      console.error('[API] Error checking premium status:', error.message);
       isPremium = false;
     }
 
