@@ -402,6 +402,45 @@
       return premium === true || premium === 'true';
     }
 
+    async function openManageSubscription() {
+      const manageBtn = document.getElementById('manage-subscription-btn');
+      if (manageBtn) manageBtn.disabled = true;
+
+      try {
+        if (!window.Clerk || !window.Clerk.session) {
+          throw new Error('Not signed in');
+        }
+
+        const token = await window.Clerk.session.getToken();
+        if (!token) {
+          throw new Error('No session token');
+        }
+
+        const response = await fetch('/api/stripe/portal', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to create portal session');
+        }
+
+        const data = await response.json();
+        if (data.url) {
+          window.location.href = data.url;
+        } else {
+          throw new Error('No portal URL returned');
+        }
+      } catch (error) {
+        console.error('Manage subscription error:', error);
+        alert('Could not open subscription management. Please try again or contact support.');
+      } finally {
+        if (manageBtn) manageBtn.disabled = false;
+      }
+    }
+
     async function init() {
       const publishableKey = window.CLERK_PUBLISHABLE_KEY;
       const subscribeBtn = document.getElementById('subscribe-btn');
@@ -428,7 +467,14 @@
         // Check if user already has premium
         const isPremium = await checkPremiumStatus();
         if (isPremium) {
-          container.innerHTML = '<div class="subscription-active">✓ You have an active subscription</div>';
+          container.innerHTML = '<div class="subscription-active">✓ You have an active subscription<div style="margin-top: 0.75rem;"><button id="manage-subscription-btn" class="btn btn-primary">Manage subscription</button></div></div>';
+          const manageBtn = document.getElementById('manage-subscription-btn');
+          if (manageBtn) {
+            manageBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              openManageSubscription();
+            });
+          }
         } else if (window.Clerk.isSignedIn) {
           // Append user email to payment link for matching
           const email = window.Clerk.user?.primaryEmailAddress?.emailAddress;
