@@ -371,11 +371,7 @@ function showSignIn() {
 
   isSignInMounted = true;
   authUiEl.innerHTML = '';
-  const signInPageUrl = window.location.href.split('?')[0].split('#')[0];
-  window.Clerk.mountSignIn(authUiEl, {
-    fallbackRedirectUrl: signInPageUrl,
-    signUpFallbackRedirectUrl: signInPageUrl,
-  });
+  window.Clerk.mountSignIn(authUiEl);
 }
 
 async function showApp() {
