@@ -324,7 +324,9 @@ async function loadTricks(options = {}) {
     const data = await r.json();
     tricks = data.tricks || [];
     if (data && typeof data.isPremium !== 'undefined') {
-      isPremiumUser = computeIsPremium(data.isPremium);
+      isPremiumUser = data.isPremium === true;
+    } else {
+      isPremiumUser = false;
     }
     updatePremiumUi();
     dataLoaded = true;
