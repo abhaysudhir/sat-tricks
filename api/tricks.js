@@ -56,43 +56,31 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Invalid or expired token' });
     }
 
-    console.log('[Billing] Checking subscription for user:', userId);
-    console.log('[Billing] clerk.billing available:', !!clerk.billing);
+    console.log('[Billing] Checking premium access for user:', userId);
     
-    if (clerk.billing && typeof clerk.billing.getUserBillingSubscription === 'function') {
-      try {
+    try {
+      const user = await clerk.users.getUser(userId);
+      
+      if (user.features && Array.isArray(user.features)) {
+        isPremium = user.features.some(f => f.key === 'premium' || f === 'premium');
+        console.log('[Billing] User features:', user.features);
+        console.log('[Billing] Has premium feature:', isPremium);
+      } else if (clerk.billing && typeof clerk.billing.getUserBillingSubscription === 'function') {
         const subscription = await clerk.billing.getUserBillingSubscription(userId);
-        console.log('[Billing] Subscription response:', JSON.stringify(subscription, null, 2));
+        console.log('[Billing] Subscription status:', subscription?.status);
         
         if (subscription && (subscription.status === 'active' || subscription.status === 'past_due')) {
-          const paidSubscriptionItem = subscription.subscriptionItems?.find(item => {
+          const paidItem = subscription.subscriptionItems?.find(item => {
             const plan = item.plan;
             if (!plan) return false;
-            const hasFee = plan.fee?.amount > 0 || plan.annualFee?.amount > 0;
-            const isPremiumPlan = plan.name?.toLowerCase().includes('premium') || 
-                                  plan.slug?.toLowerCase().includes('premium');
-            return hasFee || isPremiumPlan;
+            return plan.fee?.amount > 0 || plan.slug?.includes('pro') || plan.name?.toLowerCase().includes('pro');
           });
-          isPremium = !!paidSubscriptionItem;
-          console.log('[Billing] Found paid subscription item:', !!paidSubscriptionItem);
-        } else {
-          isPremium = false;
+          isPremium = !!paidItem;
         }
-        console.log('[Billing] isPremium set to:', isPremium);
-      } catch (billingError) {
-        const errorMessage = billingError.message || '';
-        const errorStatus = billingError.status || billingError.clerkError?.status;
-        console.log('[Billing] Error:', errorStatus, errorMessage);
-        
-        if (errorStatus === 404 || errorMessage.includes('not found') || errorMessage.includes('No subscription')) {
-          isPremium = false;
-        } else {
-          console.error('[Billing] Unexpected error:', errorMessage);
-          isPremium = false;
-        }
+        console.log('[Billing] isPremium from subscription:', isPremium);
       }
-    } else {
-      console.log('[Billing] Billing API not available, isPremium = false');
+    } catch (error) {
+      console.error('[Billing] Error checking premium:', error.message);
       isPremium = false;
     }
 
