@@ -455,44 +455,31 @@
 
       const btn = document.getElementById('subscribe-btn');
       btn.disabled = true;
-      btn.textContent = 'Redirecting to checkout...';
+      btn.textContent = 'Opening checkout...';
 
       try {
-        const user = window.Clerk.user;
-        let checkout = null;
-
-        if (user?.billing?.createCheckout) {
-          checkout = await user.billing.createCheckout({
+        if (window.Clerk.redirectToCheckout) {
+          await window.Clerk.redirectToCheckout({
             planId: premiumPlan.id,
             planPeriod: 'month',
-            successUrl: window.location.origin + '/?checkout=success',
-            cancelUrl: window.location.href,
           });
-        }
-
-        console.log('[Checkout] Response:', checkout);
-
-        if (checkout?.externalClientSecret && checkout?.externalGatewayId) {
-          const stripe = Stripe(checkout.externalGatewayId);
-          const { error } = await stripe.redirectToCheckout({
-            sessionId: checkout.externalClientSecret,
-          });
-          if (error) {
-            throw new Error(error.message);
-          }
           return;
         }
 
-        if (checkout?.url) {
-          window.location.href = checkout.url;
+        if (window.Clerk.openPricingTable) {
+          window.Clerk.openPricingTable();
+          btn.disabled = false;
+          btn.textContent = 'Subscribe Now';
           return;
         }
 
         window.Clerk.openUserProfile();
+        btn.disabled = false;
+        btn.textContent = 'Subscribe Now';
 
       } catch (e) {
         console.error('[Checkout] Error:', e);
-        alert('Checkout failed: ' + (e.message || 'Please try again.'));
+        window.Clerk.openUserProfile();
         btn.disabled = false;
         btn.textContent = 'Subscribe Now';
       }
