@@ -48,6 +48,7 @@ let renderedCount = 0;
 let infiniteScrollAttached = false;
 let lastTricksCache = null;
 let isFetchingTricks = false;
+let isSignInMounted = false;
 
 const authMessageEl = document.getElementById('auth-message');
 const authRetryEl = document.getElementById('auth-retry');
@@ -360,21 +361,21 @@ function showSignIn() {
   appReady = false;
   isPremiumUser = false;
   updatePremiumUi();
-  authMessageEl.textContent = 'Signups are currently disabled. If you want to sign up, contact the email at the bottom of this page.';
+  authMessageEl.textContent = 'Sign in or sign up to access all SAT tricks.';
   authMessageEl.classList.remove('loading-state');
+
+  // Guard: don't wipe and remount if the sign-in component is already showing.
+  // Clerk fires "no session" events mid-flow (e.g. after entering an email),
+  // which would otherwise clear the UI the user is actively filling out.
+  if (isSignInMounted) return;
+
+  isSignInMounted = true;
   authUiEl.innerHTML = '';
-  const signInPageUrl = window.location.href.split('?')[0].split('#')[0];
-  window.Clerk.mountSignIn(authUiEl, {
-    fallbackRedirectUrl: signInPageUrl,
-    signUpFallbackRedirectUrl: signInPageUrl,
-    forceRedirectUrl: signInPageUrl,
-    signUpForceRedirectUrl: signInPageUrl,
-    signUpUrl: signInPageUrl,
-    transferable: false
-  });
+  window.Clerk.mountSignIn(authUiEl);
 }
 
 async function showApp() {
+  isSignInMounted = false;
   if (!appReady) {
     appAuthState.hidden = true;
     appMain.hidden = false;
