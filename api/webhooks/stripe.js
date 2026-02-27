@@ -71,18 +71,24 @@ async function updateUserPremiumStatus(userId, isPremium, subscriptionData = {})
 }
 
 export default async function handler(req, res) {
+  console.log('[Webhook] Stripe webhook called, method:', req.method);
+  
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  console.log('[Webhook] Webhook secret configured:', !!webhookSecret);
+  
   if (!webhookSecret) {
     console.error('[Webhook] STRIPE_WEBHOOK_SECRET not configured');
     return res.status(500).json({ error: 'Webhook secret not configured' });
   }
 
   const signature = req.headers['stripe-signature'];
+  console.log('[Webhook] Signature present:', !!signature);
+  
   if (!signature) {
     return res.status(400).json({ error: 'Missing stripe-signature header' });
   }
@@ -90,13 +96,14 @@ export default async function handler(req, res) {
   let event;
   try {
     const buf = await buffer(req);
+    console.log('[Webhook] Body length:', buf.length);
     event = stripe.webhooks.constructEvent(buf, signature, webhookSecret);
   } catch (err) {
     console.error('[Webhook] Signature verification failed:', err.message);
     return res.status(400).json({ error: `Webhook Error: ${err.message}` });
   }
 
-  console.log(`[Webhook] Received event: ${event.type}`);
+  console.log(`[Webhook] ✓ Received event: ${event.type}`);
 
   try {
     switch (event.type) {
