@@ -241,12 +241,6 @@
       text-align: left;
     }
 
-    .subscription-panel.subscription-panel--compact {
-      margin-top: 0.85rem;
-      background: rgba(24, 24, 28, 0.82);
-      border: 1px solid var(--border);
-    }
-
     .subscription-status {
       margin: 0;
       font-size: 0.92rem;
@@ -290,19 +284,31 @@
       font-size: 0.9rem;
     }
 
+    .page-footer-label {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
     .page-footer-name {
+      margin: 0 0 0.5rem 0;
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--text);
-      margin: 0 0 0.35rem 0;
     }
 
     .page-footer-email {
       color: var(--accent);
       text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
     }
 
     .page-footer-email:hover {
+      color: var(--accent-hover);
       text-decoration: underline;
     }
 
@@ -388,8 +394,9 @@
     </main>
 
     <footer class="page-footer">
+      <p class="page-footer-label">Contact</p>
       <p class="page-footer-name">Abhay Sudhir</p>
-      <a href="mailto:abhay.sudhir08@gmail.com" class="page-footer-email">abhay.sudhir08@gmail.com</a>
+      <a href="mailto:abhay.sudhir08@gmail.com" class="page-footer-email">Send email</a>
     </footer>
   </div>
 
@@ -665,27 +672,6 @@
             });
             container.querySelector('a[href*="stripe"]')?.addEventListener('click', () => {
               capture('subscribe_clicked', { source: 'pricing_page_resume' });
-            });
-          } else {
-            container.insertAdjacentHTML('beforeend', `
-              <div class="subscription-panel subscription-panel--compact">
-                <p class="subscription-status">Already subscribed before?</p>
-                <p class="subscription-copy">If Stripe access is tied to this email, open billing to manage your subscription.</p>
-                <div class="subscription-actions">
-                  <button id="lookup-billing-btn" class="btn btn-ghost" type="button">Manage Existing Billing</button>
-                </div>
-                <p id="lookup-billing-error" class="subscription-error" hidden></p>
-              </div>`);
-
-            const lookupBtn = document.getElementById('lookup-billing-btn');
-            const lookupErrorEl = document.getElementById('lookup-billing-error');
-            lookupBtn?.addEventListener('click', (e) => {
-              e.preventDefault();
-              capture('manage_billing_clicked', { source: 'pricing_page_lookup' });
-              openManageSubscription({
-                button: lookupBtn,
-                errorEl: lookupErrorEl,
-              });
             });
           }
         } else {

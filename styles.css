@@ -470,17 +470,27 @@ h1 {
   text-align: center;
 }
 
+.page-footer-label {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
 .page-footer-name {
+  margin: 0 0 0.5rem 0;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text);
-  margin: 0 0 0.35rem 0;
 }
 
 .page-footer-email {
   color: var(--accent);
   text-decoration: none;
   font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .page-footer-email:hover {
