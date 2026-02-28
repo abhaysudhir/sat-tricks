@@ -395,6 +395,8 @@
 
   <script src="/clerk-config.js"></script>
   <script src="/stripe-config.js"></script>
+  <script src="/posthog-config.js"></script>
+  <script src="/posthog-init.js"></script>
   <script>
     // Stripe Payment Link - injected from environment via stripe-config.js
     const STRIPE_PAYMENT_LINK = window.STRIPE_PAYMENT_LINK;
@@ -513,6 +515,24 @@
       return error?.message || 'Could not open subscription management. Please try again.';
     }
 
+    function syncPosthogIdentity(user, billingState = null) {
+      if (!window.posthog) return;
+      if (!user) {
+        if (typeof window.posthog.reset === 'function') {
+          window.posthog.reset();
+        }
+        return;
+      }
+
+      if (typeof window.posthog.identify === 'function') {
+        window.posthog.identify(user.id, {
+          email: user.primaryEmailAddress?.emailAddress || null,
+          premium: billingState ? billingState.isPremium : null,
+          subscriptionStatus: billingState ? billingState.subscriptionStatus : null,
+        });
+      }
+    }
+
     async function requestBillingPortalUrl() {
       if (!window.Clerk?.session) {
         const error = new Error('Not signed in');
@@ -605,6 +625,7 @@
           await window.Clerk.user.reload();
           const user = window.Clerk.user;
           const billingState = getBillingState(user);
+          syncPosthogIdentity(user, billingState);
           const paymentLink = buildPaymentLink(user);
           subscribeBtn.href = paymentLink;
 
@@ -653,6 +674,8 @@
               });
             });
           }
+        } else {
+          syncPosthogIdentity(null);
         }
 
       } catch (e) {
