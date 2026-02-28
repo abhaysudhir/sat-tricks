@@ -29,3 +29,21 @@ window.STRIPE_PAYMENT_LINK = "${stripeLink.replace(/"/g, '\\"')}";
 
 fs.writeFileSync(path.join(root, 'stripe-config.js'), stripeOut, 'utf8');
 console.log('Injected STRIPE_PAYMENT_LINK into stripe-config.js');
+
+const posthogKey =
+  process.env.POSTHOG_KEY ||
+  process.env.NEXT_PUBLIC_POSTHOG_KEY ||
+  'phc_JbFxrGkwW6he5flQA4WQWHXWEXzYf88cYML1CesgvMy';
+const posthogHost =
+  process.env.POSTHOG_HOST ||
+  process.env.NEXT_PUBLIC_POSTHOG_HOST ||
+  'https://us.i.posthog.com';
+const posthogDefaults = process.env.POSTHOG_DEFAULTS || '2026-01-30';
+const posthogOut = `// Injected at build time from POSTHOG_KEY / POSTHOG_HOST.
+window.POSTHOG_KEY = "${posthogKey.replace(/"/g, '\\"')}";
+window.POSTHOG_HOST = "${posthogHost.replace(/"/g, '\\"')}";
+window.POSTHOG_DEFAULTS = "${posthogDefaults.replace(/"/g, '\\"')}";
+`;
+
+fs.writeFileSync(path.join(root, 'posthog-config.js'), posthogOut, 'utf8');
+console.log('Injected POSTHOG settings into posthog-config.js');

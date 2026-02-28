@@ -244,15 +244,18 @@ async function checkSubscriptionStatus() {
     const user = window.Clerk.user;
     await user.reload();
     applyBillingState(getBillingStateFromUser(user));
+    syncPosthogIdentity();
   } catch (error) {
     console.warn('Premium check error:', error);
     applyBillingState({});
+    syncPosthogIdentity();
   }
 }
 
 function syncPremiumFromClerk() {
   if (!window.Clerk || !window.Clerk.isSignedIn) {
     applyBillingState({});
+    syncPosthogIdentity();
     return;
   }
   checkSubscriptionStatus().then(() => {
@@ -272,6 +275,26 @@ function updatePremiumUi() {
   }
   if (proBadgeEl) {
     proBadgeEl.hidden = !(isSignedIn && isPremiumUser);
+  }
+}
+
+function syncPosthogIdentity() {
+  if (!window.posthog) return;
+
+  if (!window.Clerk || !window.Clerk.isSignedIn || !window.Clerk.user) {
+    if (typeof window.posthog.reset === 'function') {
+      window.posthog.reset();
+    }
+    return;
+  }
+
+  const user = window.Clerk.user;
+  if (typeof window.posthog.identify === 'function') {
+    window.posthog.identify(user.id, {
+      email: user.primaryEmailAddress?.emailAddress || null,
+      premium: billingState.isPremium,
+      subscriptionStatus: billingState.subscriptionStatus || null,
+    });
   }
 }
 
@@ -528,6 +551,7 @@ function showSignIn() {
   appReady = false;
   applyBillingState({});
   updatePremiumUi();
+  syncPosthogIdentity();
   authMessageEl.textContent = 'Signups are currently disabled. If you want to sign up, contact the email at the bottom of this page.';
   authMessageEl.classList.remove('loading-state');
   authUiEl.innerHTML = '';
@@ -554,6 +578,7 @@ async function showApp() {
     await checkSubscriptionStatus();
   }
   updatePremiumUi();
+  syncPosthogIdentity();
   if (!userButtonEl.firstChild) {
     window.Clerk.mountUserButton(userButtonEl, {
       afterSignOutUrl: window.location.href,
