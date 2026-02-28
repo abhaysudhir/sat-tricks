@@ -1,4 +1,5 @@
 {
-  "buildCommand": "node scripts/inject-env.js",
-  "outputDirectory": "."
+  "buildCommand": "node scripts/inject-env.js && node scripts/build-posthog.js",
+  "outputDirectory": ".",
+  "framework": null
 }
