@@ -41,6 +41,13 @@ let tricks = [];
 let dataLoaded = false;
 let appReady = false;
 let isPremiumUser = false;
+let billingState = {
+  isPremium: false,
+  hasStripeCustomer: false,
+  stripeCustomerId: null,
+  stripeSubscriptionId: null,
+  subscriptionStatus: null,
+};
 
 const PAGE_SIZE = 30;
 let filteredTricks = [];
@@ -57,6 +64,7 @@ const appAuthState = document.getElementById('app-auth-state');
 const appMain = document.getElementById('app-main');
 const userButtonEl = document.getElementById('user-button');
 const premiumCtaButton = document.getElementById('premium-cta');
+const billingCtaButton = document.getElementById('billing-cta');
 const subjectSelect = document.getElementById('filter-subject');
 const categorySelect = document.getElementById('filter-category');
 const subcategorySelect = document.getElementById('filter-subcategory');
@@ -66,6 +74,17 @@ const countEl = document.getElementById('result-count');
 
 const AUTH_LOAD_TIMEOUT_MS = 10000;
 let authLoadTimeoutId = null;
+const SUBSCRIPTION_STATUS_LABELS = {
+  active: 'Active',
+  trialing: 'Trialing',
+  canceled: 'Canceled',
+  cancelled: 'Canceled',
+  past_due: 'Past due',
+  unpaid: 'Unpaid',
+  incomplete: 'Incomplete',
+  incomplete_expired: 'Expired',
+  paused: 'Paused',
+};
 
 function computeIsPremium(metaValue) {
   if (metaValue === true) return true;
@@ -73,25 +92,167 @@ function computeIsPremium(metaValue) {
   return false;
 }
 
+function normalizeMetadataString(value) {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : null;
+}
+
+function getBillingStateFromUser(user) {
+  const metadata = user?.publicMetadata || {};
+  const subscriptionStatusRaw = normalizeMetadataString(metadata.subscriptionStatus);
+  const subscriptionStatus = subscriptionStatusRaw ? subscriptionStatusRaw.toLowerCase() : null;
+  const stripeCustomerId = normalizeMetadataString(metadata.stripeCustomerId);
+  const stripeSubscriptionId = normalizeMetadataString(metadata.stripeSubscriptionId);
+  return {
+    isPremium: computeIsPremium(metadata.premium),
+    hasStripeCustomer: !!stripeCustomerId,
+    stripeCustomerId,
+    stripeSubscriptionId,
+    subscriptionStatus,
+  };
+}
+
+function applyBillingState(nextState) {
+  billingState = {
+    isPremium: !!nextState?.isPremium,
+    hasStripeCustomer: !!nextState?.hasStripeCustomer,
+    stripeCustomerId: nextState?.stripeCustomerId || null,
+    stripeSubscriptionId: nextState?.stripeSubscriptionId || null,
+    subscriptionStatus: nextState?.subscriptionStatus || null,
+  };
+  isPremiumUser = billingState.isPremium;
+}
+
+function getSubscriptionSummary(currentState = billingState) {
+  if (currentState.isPremium) {
+    return {
+      toneClass: 'status-active',
+      title: 'Pro subscription active',
+      description: 'Manage your plan, update your payment method, and view invoices in Stripe Billing.',
+    };
+  }
+
+  if (currentState.hasStripeCustomer) {
+    const readableStatus = currentState.subscriptionStatus && SUBSCRIPTION_STATUS_LABELS[currentState.subscriptionStatus]
+      ? SUBSCRIPTION_STATUS_LABELS[currentState.subscriptionStatus]
+      : null;
+    return {
+      toneClass: 'status-manage',
+      title: readableStatus ? `Subscription status: ${readableStatus}` : 'Stripe billing profile available',
+      description: 'Open Stripe Billing to restart your subscription, update payment details, or download invoices.',
+    };
+  }
+
+  return {
+    toneClass: 'status-free',
+    title: 'You are on the free plan',
+    description: 'Upgrade anytime to unlock all SAT tricks and premium-only strategies.',
+  };
+}
+
+function getPortalErrorMessage(error) {
+  if (error?.status === 401) {
+    return 'Your session has expired. Refresh the page and sign in again.';
+  }
+  if (error?.status === 404) {
+    return 'No Stripe billing profile was found for this account yet.';
+  }
+  return error?.message || 'Could not open billing portal. Please try again or contact support.';
+}
+
+async function requestBillingPortalUrl(returnPath = '/pricing') {
+  if (!window.Clerk?.session) {
+    const error = new Error('Not signed in');
+    error.status = 401;
+    throw error;
+  }
+
+  const token = await window.Clerk.session.getToken();
+  if (!token) {
+    const error = new Error('Not signed in');
+    error.status = 401;
+    throw error;
+  }
+
+  const res = await fetch('/api/stripe/portal', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ returnPath }),
+  });
+  const payload = await res.json().catch(() => ({}));
+
+  if (!res.ok) {
+    const error = new Error(typeof payload.error === 'string' ? payload.error : 'Portal request failed');
+    error.status = res.status;
+    throw error;
+  }
+  if (!payload.url) {
+    throw new Error('No billing portal URL returned.');
+  }
+  return payload.url;
+}
+
+async function openBillingPortal(options = {}) {
+  const {
+    button = null,
+    errorEl = null,
+    returnPath = '/pricing',
+    idleLabel = 'Manage Billing',
+    loadingLabel = 'Opening…',
+  } = options;
+
+  if (errorEl) {
+    errorEl.hidden = true;
+    errorEl.textContent = '';
+  }
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = loadingLabel;
+  }
+
+  try {
+    const url = await requestBillingPortalUrl(returnPath);
+    window.location.href = url;
+  } catch (error) {
+    const message = getPortalErrorMessage(error);
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    } else {
+      alert(message);
+    }
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = idleLabel;
+    }
+  }
+}
+
 async function checkSubscriptionStatus() {
   if (!window.Clerk || !window.Clerk.isSignedIn || !window.Clerk.user) {
-    isPremiumUser = false;
+    applyBillingState({});
     return;
   }
 
   try {
     const user = window.Clerk.user;
     await user.reload();
-    isPremiumUser = computeIsPremium(user.publicMetadata?.premium);
+    applyBillingState(getBillingStateFromUser(user));
   } catch (error) {
     console.warn('Premium check error:', error);
-    isPremiumUser = false;
+    applyBillingState({});
   }
 }
 
 function syncPremiumFromClerk() {
   if (!window.Clerk || !window.Clerk.isSignedIn) {
-    isPremiumUser = false;
+    applyBillingState({});
     return;
   }
   checkSubscriptionStatus().then(() => {
@@ -102,8 +263,12 @@ function syncPremiumFromClerk() {
 function updatePremiumUi() {
   const proBadgeEl = document.getElementById('pro-badge');
   const isSignedIn = !!(window.Clerk && window.Clerk.isSignedIn);
+  const showBillingCta = isSignedIn && (billingState.isPremium || billingState.hasStripeCustomer);
   if (premiumCtaButton) {
     premiumCtaButton.hidden = !(isSignedIn && !isPremiumUser);
+  }
+  if (billingCtaButton) {
+    billingCtaButton.hidden = !showBillingCta;
   }
   if (proBadgeEl) {
     proBadgeEl.hidden = !(isSignedIn && isPremiumUser);
@@ -280,8 +445,11 @@ async function loadTricks(options = {}) {
 
   if (hasCache) {
     tricks = lastTricksCache.tricks;
-    if (typeof lastTricksCache.isPremium === 'boolean') {
-      isPremiumUser = lastTricksCache.isPremium;
+    if (lastTricksCache.billingState) {
+      applyBillingState(lastTricksCache.billingState);
+      updatePremiumUi();
+    } else if (typeof lastTricksCache.isPremium === 'boolean') {
+      applyBillingState({ ...billingState, isPremium: lastTricksCache.isPremium });
       updatePremiumUi();
     }
     fillCategoryOptions();
@@ -317,15 +485,22 @@ async function loadTricks(options = {}) {
     const data = await r.json();
     tricks = data.tricks || [];
     if (data && typeof data.isPremium !== 'undefined') {
-      isPremiumUser = data.isPremium === true;
+      applyBillingState({
+        ...billingState,
+        isPremium: data.isPremium === true,
+      });
     } else {
-      isPremiumUser = false;
+      applyBillingState({
+        ...billingState,
+        isPremium: false,
+      });
     }
     updatePremiumUi();
     dataLoaded = true;
     lastTricksCache = {
       tricks,
       isPremium: isPremiumUser,
+      billingState: { ...billingState },
       fetchedAt: Date.now(),
     };
     fillCategoryOptions();
@@ -351,7 +526,7 @@ function showSignIn() {
   userButtonEl.innerHTML = '';
   dataLoaded = false;
   appReady = false;
-  isPremiumUser = false;
+  applyBillingState({});
   updatePremiumUi();
   authMessageEl.textContent = 'Signups are currently disabled. If you want to sign up, contact the email at the bottom of this page.';
   authMessageEl.classList.remove('loading-state');
@@ -380,7 +555,93 @@ async function showApp() {
   }
   updatePremiumUi();
   if (!userButtonEl.firstChild) {
-    window.Clerk.mountUserButton(userButtonEl, { afterSignOutUrl: window.location.href });
+    window.Clerk.mountUserButton(userButtonEl, {
+      afterSignOutUrl: window.location.href,
+      userProfileProps: {
+        customPages: [
+          {
+            url: 'subscription',
+            label: 'Subscription',
+            labelIcon: createSubscriptionIcon(),
+            mountPage: (el) => mountSubscriptionPage(el),
+            unmountPage: (el) => { el.innerHTML = ''; },
+          },
+        ],
+      },
+    });
+  }
+}
+
+function createSubscriptionIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', '1'); rect.setAttribute('y', '4');
+  rect.setAttribute('width', '22'); rect.setAttribute('height', '16');
+  rect.setAttribute('rx', '2');
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  line.setAttribute('x1', '1'); line.setAttribute('y1', '10');
+  line.setAttribute('x2', '23'); line.setAttribute('y2', '10');
+  svg.appendChild(rect);
+  svg.appendChild(line);
+  return svg;
+}
+
+async function mountSubscriptionPage(el) {
+  el.innerHTML = '<p class="subscription-copy">Loading subscription details…</p>';
+
+  try {
+    if (!window.Clerk?.session || !window.Clerk?.user) {
+      el.innerHTML = '<p class="subscription-copy">Not signed in.</p>';
+      return;
+    }
+
+    await window.Clerk.user.reload();
+    applyBillingState(getBillingStateFromUser(window.Clerk.user));
+    updatePremiumUi();
+
+    const summary = getSubscriptionSummary();
+    const shouldShowManage = billingState.isPremium || billingState.hasStripeCustomer;
+
+    const primaryAction = shouldShowManage
+      ? '<button id="clerk-portal-btn" type="button" class="btn btn-primary">Manage Billing</button>'
+      : '<a href="/pricing" class="btn btn-primary">View Pricing &amp; Upgrade</a>';
+
+    const secondaryAction = shouldShowManage
+      ? (!billingState.isPremium ? '<a href="/pricing" class="btn btn-ghost">View Pricing</a>' : '')
+      : '<button id="clerk-portal-btn" type="button" class="btn btn-ghost">Already Subscribed? Manage Billing</button>';
+
+    el.innerHTML = `
+      <div class="subscription-panel">
+        <p class="subscription-status ${summary.toneClass}">${escapeHtml(summary.title)}</p>
+        <p class="subscription-copy">${escapeHtml(summary.description)}</p>
+        <div class="subscription-actions">
+          ${primaryAction}
+          ${secondaryAction}
+        </div>
+        <p id="clerk-portal-error" class="subscription-error" hidden></p>
+      </div>`;
+
+    const manageBtn = document.getElementById('clerk-portal-btn');
+    const portalErrorEl = document.getElementById('clerk-portal-error');
+    manageBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      openBillingPortal({
+        button: manageBtn,
+        errorEl: portalErrorEl,
+        returnPath: '/pricing',
+        idleLabel: manageBtn.textContent || 'Manage Billing',
+      });
+    });
+  } catch {
+    el.innerHTML = '<p class="subscription-error">Could not load subscription info. Please refresh and try again.</p>';
   }
 }
 
@@ -515,9 +776,19 @@ if (premiumCtaButton) {
   });
 }
 
+if (billingCtaButton) {
+  billingCtaButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    openBillingPortal({
+      button: billingCtaButton,
+      returnPath: window.location.pathname || '/pricing',
+      idleLabel: 'Manage Billing',
+    });
+  });
+}
+
 runInitClerk().catch(() => {
   authMessageEl.classList.remove('loading-state');
   authMessageEl.textContent = 'Could not initialize Clerk. Verify your publishable key and Clerk domain settings.';
   authRetryEl.hidden = false;
 });
-

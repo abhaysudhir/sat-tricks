@@ -28,6 +28,33 @@ const clerkSecretKey = process.env.CLERK_SECRET_KEY;
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey) : null;
 const clerk = clerkSecretKey ? createClerkClient({ secretKey: clerkSecretKey }) : null;
 
+function normalizePath(path) {
+  if (typeof path !== 'string') return '/pricing';
+  const trimmed = path.trim();
+  if (!trimmed.startsWith('/')) return '/pricing';
+  if (trimmed.startsWith('//')) return '/pricing';
+  return trimmed;
+}
+
+function readReturnPath(req) {
+  if (!req.body) return '/pricing';
+
+  if (typeof req.body === 'object') {
+    return normalizePath(req.body.returnPath);
+  }
+
+  if (typeof req.body === 'string') {
+    try {
+      const parsed = JSON.parse(req.body);
+      return normalizePath(parsed?.returnPath);
+    } catch {
+      return '/pricing';
+    }
+  }
+
+  return '/pricing';
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -67,10 +94,24 @@ export default async function handler(req, res) {
   }
 
   const metadata = user.publicMetadata || {};
-  let customerId = metadata.stripeCustomerId || null;
+  let customerId = typeof metadata.stripeCustomerId === 'string'
+    ? metadata.stripeCustomerId.trim()
+    : null;
+  const returnPath = readReturnPath(req);
 
   try {
-    // Fallback: look up customer by primary email if we don't have a stored customer id
+    if (customerId) {
+      try {
+        const customer = await stripe.customers.retrieve(customerId);
+        if (customer?.deleted) {
+          customerId = null;
+        }
+      } catch {
+        customerId = null;
+      }
+    }
+
+    // Fallback: look up customer by primary email if we don't have a valid stored customer id
     if (!customerId) {
       const email = user.primaryEmailAddress?.emailAddress;
       if (!email) {
@@ -82,6 +123,17 @@ export default async function handler(req, res) {
         return res.status(404).json({ error: 'No Stripe customer found for this account.' });
       }
       customerId = customers.data[0].id;
+
+      // Persist resolved customer id for future portal opens.
+      try {
+        await clerk.users.updateUserMetadata(user.id, {
+          publicMetadata: {
+            stripeCustomerId: customerId,
+          },
+        });
+      } catch (metadataError) {
+        console.warn('[Stripe Portal] Could not persist stripeCustomerId:', metadataError.message);
+      }
     }
 
     const host = req.headers['x-forwarded-host'] || req.headers.host;
@@ -90,7 +142,7 @@ export default async function handler(req, res) {
 
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
-      return_url: `${origin}/pricing`,
+      return_url: `${origin}${returnPath}`,
     });
 
     return res.status(200).json({ url: session.url });
@@ -99,4 +151,3 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Failed to create billing portal session.' });
   }
 }
-
