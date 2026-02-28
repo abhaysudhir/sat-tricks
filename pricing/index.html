@@ -230,14 +230,56 @@
       color: var(--text);
     }
 
-    .subscription-active {
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      color: #22c55e;
-      padding: 0.875rem 1.5rem;
+    .subscription-panel {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.28);
       border-radius: var(--radius-sm);
-      text-align: center;
-      font-weight: 500;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-align: left;
+    }
+
+    .subscription-panel.subscription-panel--compact {
+      margin-top: 0.85rem;
+      background: rgba(24, 24, 28, 0.82);
+      border: 1px solid var(--border);
+    }
+
+    .subscription-status {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .subscription-status.status-active {
+      color: #22c55e;
+    }
+
+    .subscription-status.status-manage {
+      color: #f59e0b;
+    }
+
+    .subscription-copy {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .subscription-actions {
+      margin-top: 0.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .subscription-error {
+      margin: 0;
+      color: #f59e0b;
+      font-size: 0.8rem;
+      line-height: 1.4;
     }
 
     .page-footer {
@@ -392,52 +434,147 @@
       });
     }
 
-    async function checkPremiumStatus() {
-      if (!window.Clerk?.isSignedIn) return false;
-      
-      const user = window.Clerk.user;
-      if (!user) return false;
+    const SUBSCRIPTION_STATUS_LABELS = {
+      active: 'Active',
+      trialing: 'Trialing',
+      canceled: 'Canceled',
+      cancelled: 'Canceled',
+      past_due: 'Past due',
+      unpaid: 'Unpaid',
+      incomplete: 'Incomplete',
+      incomplete_expired: 'Expired',
+      paused: 'Paused',
+    };
 
-      const premium = user.publicMetadata?.premium;
-      return premium === true || premium === 'true';
+    function computeIsPremium(metaValue) {
+      return metaValue === true || (typeof metaValue === 'string' && metaValue.toLowerCase() === 'true');
     }
 
-    async function openManageSubscription() {
-      const manageBtn = document.getElementById('manage-subscription-btn');
-      if (manageBtn) manageBtn.disabled = true;
+    function normalizeMetadataString(value) {
+      if (typeof value !== 'string') return null;
+      const trimmed = value.trim();
+      return trimmed ? trimmed : null;
+    }
+
+    function buildPaymentLink(user) {
+      const baseLink = (STRIPE_PAYMENT_LINK || '').trim();
+      if (!baseLink) return '#';
+      const email = user?.primaryEmailAddress?.emailAddress;
+      if (!email) return baseLink;
+      const separator = baseLink.includes('?') ? '&' : '?';
+      return `${baseLink}${separator}prefilled_email=${encodeURIComponent(email)}`;
+    }
+
+    function getBillingState(user) {
+      const metadata = user?.publicMetadata || {};
+      const status = normalizeMetadataString(metadata.subscriptionStatus);
+      const stripeCustomerId = normalizeMetadataString(metadata.stripeCustomerId);
+      return {
+        isPremium: computeIsPremium(metadata.premium),
+        hasStripeCustomer: !!stripeCustomerId,
+        subscriptionStatus: status ? status.toLowerCase() : null,
+      };
+    }
+
+    function getBillingSummary(state) {
+      if (state.isPremium) {
+        return {
+          toneClass: 'status-active',
+          title: 'Pro subscription active',
+          description: 'You can cancel, update your payment method, and view invoices in Stripe Billing.',
+        };
+      }
+
+      if (state.hasStripeCustomer) {
+        const readableStatus = state.subscriptionStatus && SUBSCRIPTION_STATUS_LABELS[state.subscriptionStatus]
+          ? SUBSCRIPTION_STATUS_LABELS[state.subscriptionStatus]
+          : null;
+        return {
+          toneClass: 'status-manage',
+          title: readableStatus ? `Subscription status: ${readableStatus}` : 'Stripe billing profile available',
+          description: 'Open Stripe Billing to restart your subscription, update your card, or manage invoices.',
+        };
+      }
+
+      return {
+        toneClass: '',
+        title: '',
+        description: '',
+      };
+    }
+
+    function getPortalErrorMessage(error) {
+      if (error?.status === 401) {
+        return 'Your session has expired. Refresh and sign in again.';
+      }
+      if (error?.status === 404) {
+        return 'No Stripe billing profile was found for this account yet.';
+      }
+      return error?.message || 'Could not open subscription management. Please try again.';
+    }
+
+    async function requestBillingPortalUrl() {
+      if (!window.Clerk?.session) {
+        const error = new Error('Not signed in');
+        error.status = 401;
+        throw error;
+      }
+
+      const token = await window.Clerk.session.getToken();
+      if (!token) {
+        const error = new Error('Not signed in');
+        error.status = 401;
+        throw error;
+      }
+
+      const response = await fetch('/api/stripe/portal', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ returnPath: '/pricing' }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const error = new Error(typeof data.error === 'string' ? data.error : 'Failed to create portal session');
+        error.status = response.status;
+        throw error;
+      }
+      if (!data.url) {
+        throw new Error('No portal URL returned');
+      }
+      return data.url;
+    }
+
+    async function openManageSubscription(options = {}) {
+      const { button = null, errorEl = null } = options;
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+      }
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Opening…';
+      }
 
       try {
-        if (!window.Clerk || !window.Clerk.session) {
-          throw new Error('Not signed in');
-        }
-
-        const token = await window.Clerk.session.getToken();
-        if (!token) {
-          throw new Error('No session token');
-        }
-
-        const response = await fetch('/api/stripe/portal', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error('Failed to create portal session');
-        }
-
-        const data = await response.json();
-        if (data.url) {
-          window.location.href = data.url;
-        } else {
-          throw new Error('No portal URL returned');
-        }
+        const url = await requestBillingPortalUrl();
+        window.location.href = url;
       } catch (error) {
         console.error('Manage subscription error:', error);
-        alert('Could not open subscription management. Please try again or contact support.');
-      } finally {
-        if (manageBtn) manageBtn.disabled = false;
+        const message = getPortalErrorMessage(error);
+        if (errorEl) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        } else {
+          alert(message);
+        }
+        if (button) {
+          button.disabled = false;
+          button.textContent = 'Manage Billing';
+        }
       }
     }
 
@@ -447,7 +584,7 @@
       const container = document.getElementById('subscribe-container');
 
       // Set the Stripe Payment Link
-      subscribeBtn.href = STRIPE_PAYMENT_LINK;
+      subscribeBtn.href = (STRIPE_PAYMENT_LINK || '#').trim() || '#';
 
       if (!publishableKey) {
         return;
@@ -464,22 +601,57 @@
           window.Clerk.mountUserButton(userBtn, { afterSignOutUrl: '/' });
         }
 
-        // Check if user already has premium
-        const isPremium = await checkPremiumStatus();
-        if (isPremium) {
-          container.innerHTML = '<div class="subscription-active">✓ You have an active subscription<div style="margin-top: 0.75rem;"><button id="manage-subscription-btn" class="btn btn-primary">Manage subscription</button></div></div>';
-          const manageBtn = document.getElementById('manage-subscription-btn');
-          if (manageBtn) {
-            manageBtn.addEventListener('click', (e) => {
+        if (window.Clerk.isSignedIn && window.Clerk.user) {
+          await window.Clerk.user.reload();
+          const user = window.Clerk.user;
+          const billingState = getBillingState(user);
+          const paymentLink = buildPaymentLink(user);
+          subscribeBtn.href = paymentLink;
+
+          if (billingState.isPremium || billingState.hasStripeCustomer) {
+            const summary = getBillingSummary(billingState);
+            const showResumeAction = !billingState.isPremium && paymentLink !== '#';
+
+            container.innerHTML = `
+              <div class="subscription-panel">
+                <p class="subscription-status ${summary.toneClass}">${summary.title}</p>
+                <p class="subscription-copy">${summary.description}</p>
+                <div class="subscription-actions">
+                  <button id="manage-subscription-btn" class="btn btn-primary" type="button">Manage Billing</button>
+                  ${showResumeAction ? `<a href="${paymentLink}" class="btn btn-ghost" target="_blank" rel="noopener">Start / Resume</a>` : '<a href="/" class="btn btn-ghost">Back to app</a>'}
+                </div>
+                <p id="manage-subscription-error" class="subscription-error" hidden></p>
+              </div>`;
+
+            const manageBtn = document.getElementById('manage-subscription-btn');
+            const manageErrorEl = document.getElementById('manage-subscription-error');
+            manageBtn?.addEventListener('click', (e) => {
               e.preventDefault();
-              openManageSubscription();
+              openManageSubscription({
+                button: manageBtn,
+                errorEl: manageErrorEl,
+              });
             });
-          }
-        } else if (window.Clerk.isSignedIn) {
-          // Append user email to payment link for matching
-          const email = window.Clerk.user?.primaryEmailAddress?.emailAddress;
-          if (email) {
-            subscribeBtn.href = `${STRIPE_PAYMENT_LINK}?prefilled_email=${encodeURIComponent(email)}`;
+          } else {
+            container.insertAdjacentHTML('beforeend', `
+              <div class="subscription-panel subscription-panel--compact">
+                <p class="subscription-status">Already subscribed before?</p>
+                <p class="subscription-copy">If Stripe access is tied to this email, open billing to manage your subscription.</p>
+                <div class="subscription-actions">
+                  <button id="lookup-billing-btn" class="btn btn-ghost" type="button">Manage Existing Billing</button>
+                </div>
+                <p id="lookup-billing-error" class="subscription-error" hidden></p>
+              </div>`);
+
+            const lookupBtn = document.getElementById('lookup-billing-btn');
+            const lookupErrorEl = document.getElementById('lookup-billing-error');
+            lookupBtn?.addEventListener('click', (e) => {
+              e.preventDefault();
+              openManageSubscription({
+                button: lookupBtn,
+                errorEl: lookupErrorEl,
+              });
+            });
           }
         }
 

@@ -370,6 +370,12 @@ h1 {
   box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.45);
 }
 
+.btn-billing {
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
 .user-button-wrap {
   position: relative;
   display: inline-flex;
@@ -390,9 +396,15 @@ h1 {
   background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
   color: #fff;
   line-height: 1.4;
-  pointer-events: none;
+  text-decoration: none;
+  cursor: pointer;
   box-shadow: 0 1px 4px rgba(249, 115, 22, 0.5), 0 0 0 1.5px var(--bg);
   z-index: 10;
+  transition: opacity 0.15s;
+}
+
+.pro-badge:hover {
+  opacity: 0.85;
 }
 
 .auth-shell {
@@ -486,6 +498,56 @@ h1 {
   text-align: center;
 }
 
+.subscription-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.2rem 0;
+}
+
+.subscription-status {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.subscription-status.status-active {
+  color: #22c55e;
+}
+
+.subscription-status.status-manage {
+  color: #f59e0b;
+}
+
+.subscription-status.status-free {
+  color: var(--text);
+}
+
+.subscription-copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.subscription-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.subscription-actions .btn {
+  font-size: 0.85rem;
+  padding: 0.55rem 0.95rem;
+}
+
+.subscription-error {
+  margin: 0;
+  color: #f59e0b;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
 @media (max-width: 600px) {
   .filters {
     flex-direction: column;
@@ -505,4 +567,3 @@ h1 {
     align-items: flex-start;
   }
 }
-
