@@ -1,16 +1,18 @@
 {
   "type": "module",
   "scripts": {
-    "build": "node scripts/inject-env.js",
-    "vercel-build": "node scripts/inject-env.js",
+    "build": "node scripts/inject-env.js && node scripts/build-posthog.js",
+    "vercel-build": "node scripts/inject-env.js && node scripts/build-posthog.js",
     "seed-supabase": "node scripts/seed-supabase.js"
   },
   "dependencies": {
     "@clerk/backend": "^2.32.2",
     "@supabase/supabase-js": "^2.97.0",
+    "posthog-js": "^1.356.1",
     "stripe": "^20.4.0"
   },
   "devDependencies": {
+    "esbuild": "^0.27.3",
     "vercel": "^50.23.2"
   }
 }
