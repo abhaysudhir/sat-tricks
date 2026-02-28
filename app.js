@@ -245,15 +245,18 @@ async function checkSubscriptionStatus() {
     const user = window.Clerk.user;
     await user.reload();
     applyBillingState(getBillingStateFromUser(user));
+    syncPosthogIdentity();
   } catch (error) {
     console.warn('Premium check error:', error);
     applyBillingState({});
+    syncPosthogIdentity();
   }
 }
 
 function syncPremiumFromClerk() {
   if (!window.Clerk || !window.Clerk.isSignedIn) {
     applyBillingState({});
+    syncPosthogIdentity();
     return;
   }
   checkSubscriptionStatus().then(() => {
@@ -273,6 +276,26 @@ function updatePremiumUi() {
   }
   if (proBadgeEl) {
     proBadgeEl.hidden = !(isSignedIn && isPremiumUser);
+  }
+}
+
+function syncPosthogIdentity() {
+  if (!window.posthog) return;
+
+  if (!window.Clerk || !window.Clerk.isSignedIn || !window.Clerk.user) {
+    if (typeof window.posthog.reset === 'function') {
+      window.posthog.reset();
+    }
+    return;
+  }
+
+  const user = window.Clerk.user;
+  if (typeof window.posthog.identify === 'function') {
+    window.posthog.identify(user.id, {
+      email: user.primaryEmailAddress?.emailAddress || null,
+      premium: billingState.isPremium,
+      subscriptionStatus: billingState.subscriptionStatus || null,
+    });
   }
 }
 
@@ -530,6 +553,7 @@ function showSignIn() {
   applyBillingState({});
   updatePremiumUi();
   authMessageEl.textContent = 'Sign in or sign up to access all SAT tricks.';
+  syncPosthogIdentity();
   authMessageEl.classList.remove('loading-state');
 
   // Guard: don't wipe and remount if the sign-in component is already showing.
@@ -555,6 +579,7 @@ async function showApp() {
     await checkSubscriptionStatus();
   }
   updatePremiumUi();
+  syncPosthogIdentity();
   if (!userButtonEl.firstChild) {
     window.Clerk.mountUserButton(userButtonEl, {
       afterSignOutUrl: window.location.href,

@@ -27,6 +27,47 @@ The publishable key is injected at **build time** from the environment (no hardc
 3. **Deploy (Vercel):** In the project’s Environment Variables, set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (e.g. `pk_live_...` and `sk_live_...` for production). The build step injects the publishable key into `clerk-config.js`.
 4. Add your app URLs (e.g. `http://localhost:8000`, your Vercel URL) to allowed origins/redirect URLs in the Clerk dashboard.
 
+## PostHog analytics setup
+
+PostHog is initialized on both `/` and `/pricing`, with autocapture enabled for pageviews and clicks.
+
+### 1. Environment variables
+
+Set these in `.env.local` and in Vercel Environment Variables:
+
+```bash
+POSTHOG_KEY=phc_xxxxx
+POSTHOG_HOST=https://us.i.posthog.com
+POSTHOG_DEFAULTS=2026-01-30
+```
+
+`POSTHOG_KEY` defaults to your current project key if unset, and `POSTHOG_HOST` defaults to `https://us.i.posthog.com`.
+
+### 2. Build/redeploy
+
+Run:
+
+```bash
+npm run build
+```
+
+This generates `posthog-config.js` from your env vars.
+
+### 3. Authorized domains (PostHog dashboard)
+
+In PostHog project settings, add your site domains (for example):
+- `localhost` for local testing
+- your Vercel preview domain (`*.vercel.app` if needed)
+- your production domain
+
+### 4. Verify installation
+
+Open the site, click around a few pages/buttons, then confirm events in PostHog's "Verify installation" view.
+
+### 5. Invite teammates
+
+Invite collaborators from PostHog project settings → Members.
+
 ## Stripe Billing Setup (Subscriptions)
 
 Premium access is managed via **Stripe Payment Links** with a webhook that syncs subscription status to Clerk user metadata.
