@@ -279,6 +279,12 @@ function updatePremiumUi() {
   }
 }
 
+function capture(eventName, properties) {
+  if (window.posthog && typeof window.posthog.capture === 'function') {
+    window.posthog.capture(eventName, properties || {});
+  }
+}
+
 function syncPosthogIdentity() {
   if (!window.posthog) return;
 
@@ -383,6 +389,13 @@ function filterTricks() {
   renderedCount = 0;
   renderNextPage(true);
   attachInfiniteScrollIfNeeded();
+  capture('filters_applied', {
+    subject: subject || 'all',
+    category: category || 'all',
+    subcategory: subcategory || 'all',
+    no_spoilers: noSpoilers,
+    result_count: filteredTricks.length,
+  });
 }
 
 function renderNextPage(reset = false) {
@@ -461,6 +474,20 @@ resultsEl.addEventListener('contextmenu', (e) => e.preventDefault());
 resultsEl.addEventListener('selectstart', (e) => e.preventDefault());
 resultsEl.addEventListener('copy', (e) => e.preventDefault());
 
+resultsEl.addEventListener('click', (e) => {
+  const watchBtn = e.target.closest('a.btn-primary[href]');
+  if (watchBtn && watchBtn.textContent.trim().toLowerCase().includes('watch')) {
+    const card = watchBtn.closest('.card');
+    const titleEl = card?.querySelector('.card-title');
+    const subjectEl = card?.querySelector('.badge-subject-math, .badge-subject-english');
+    capture('trick_watch_clicked', {
+      trick_name: titleEl?.textContent?.trim() || null,
+      subject: subjectEl?.textContent?.trim() || null,
+      link: watchBtn.getAttribute('href') || null,
+    });
+  }
+});
+
 async function loadTricks(options = {}) {
   const { forceRefresh = false } = options;
   if (isFetchingTricks && !forceRefresh) return;
@@ -527,6 +554,7 @@ async function loadTricks(options = {}) {
       billingState: { ...billingState },
       fetchedAt: Date.now(),
     };
+    capture('tricks_loaded', { trick_count: tricks.length, is_premium: isPremiumUser });
     fillCategoryOptions();
     filterTricks();
   } catch {
@@ -655,10 +683,19 @@ async function mountSubscriptionPage(el) {
         <p id="clerk-portal-error" class="subscription-error" hidden></p>
       </div>`;
 
+    capture('subscription_tab_viewed', {
+      is_premium: billingState.isPremium,
+      has_stripe_customer: billingState.hasStripeCustomer,
+    });
+
     const manageBtn = document.getElementById('clerk-portal-btn');
     const portalErrorEl = document.getElementById('clerk-portal-error');
+    el.querySelector('a[href="/pricing"]')?.addEventListener('click', () => {
+      capture('view_pricing_clicked', { source: 'account_modal' });
+    });
     manageBtn?.addEventListener('click', (e) => {
       e.preventDefault();
+      capture('manage_billing_clicked', { source: 'account_modal' });
       openBillingPortal({
         button: manageBtn,
         errorEl: portalErrorEl,
@@ -786,18 +823,31 @@ async function initClerk() {
       },
     },
   });
-  if (window.Clerk.isSignedIn) showApp();
-  else showSignIn();
+  if (window.Clerk.isSignedIn) {
+    showApp();
+    capture('signed_in');
+  } else {
+    showSignIn();
+  }
   window.Clerk.addListener(({ session }) => {
-    if (session) showApp();
-    else showSignIn();
+    if (session) {
+      showApp();
+      capture('signed_in');
+    } else {
+      showSignIn();
+      capture('signed_out');
+    }
   });
 }
 
-authRetryBtn.addEventListener('click', () => runInitClerk());
+authRetryBtn.addEventListener('click', () => {
+  capture('auth_retry_clicked');
+  runInitClerk();
+});
 
 if (premiumCtaButton) {
   premiumCtaButton.addEventListener('click', () => {
+    capture('get_premium_clicked', { source: 'header' });
     window.location.href = '/pricing';
   });
 }
@@ -805,6 +855,7 @@ if (premiumCtaButton) {
 if (billingCtaButton) {
   billingCtaButton.addEventListener('click', (e) => {
     e.preventDefault();
+    capture('manage_billing_clicked', { source: 'header' });
     openBillingPortal({
       button: billingCtaButton,
       returnPath: window.location.pathname || '/pricing',

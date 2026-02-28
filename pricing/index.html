@@ -515,6 +515,12 @@
       return error?.message || 'Could not open subscription management. Please try again.';
     }
 
+    function capture(eventName, properties) {
+      if (window.posthog && typeof window.posthog.capture === 'function') {
+        window.posthog.capture(eventName, properties || {});
+      }
+    }
+
     function syncPosthogIdentity(user, billingState = null) {
       if (!window.posthog) return;
       if (!user) {
@@ -605,6 +611,9 @@
 
       // Set the Stripe Payment Link
       subscribeBtn.href = (STRIPE_PAYMENT_LINK || '#').trim() || '#';
+      subscribeBtn.addEventListener('click', () => {
+        capture('subscribe_clicked', { source: 'pricing_page' });
+      });
 
       if (!publishableKey) {
         return;
@@ -648,10 +657,14 @@
             const manageErrorEl = document.getElementById('manage-subscription-error');
             manageBtn?.addEventListener('click', (e) => {
               e.preventDefault();
+              capture('manage_billing_clicked', { source: 'pricing_page' });
               openManageSubscription({
                 button: manageBtn,
                 errorEl: manageErrorEl,
               });
+            });
+            container.querySelector('a[href*="stripe"]')?.addEventListener('click', () => {
+              capture('subscribe_clicked', { source: 'pricing_page_resume' });
             });
           } else {
             container.insertAdjacentHTML('beforeend', `
@@ -668,6 +681,7 @@
             const lookupErrorEl = document.getElementById('lookup-billing-error');
             lookupBtn?.addEventListener('click', (e) => {
               e.preventDefault();
+              capture('manage_billing_clicked', { source: 'pricing_page_lookup' });
               openManageSubscription({
                 button: lookupBtn,
                 errorEl: lookupErrorEl,
