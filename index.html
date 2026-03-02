@@ -3,94 +3,614 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAT Tricks — Filter by Category</title>
+  <title>Thrive Learning | AI Study Assistant</title>
+  <meta name="description" content="Thrive Learning helps students ask smarter questions, learn faster, and practice SAT strategies with AI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #10131b;
+      --muted: #a0a7b5;
+      --text: #f7f8fb;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-soft: rgba(255, 255, 255, 0.05);
+      --amber: #efaa2f;
+      --amber-soft: rgba(239, 170, 47, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 8% 12%, rgba(239, 170, 47, 0.2), transparent 35%), var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 90%);
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(16, 19, 27, 0.97), rgba(9, 10, 15, 0.95));
+      border-radius: 22px;
+      overflow: clip;
+    }
+
+    .hero {
+      padding: 28px 34px 0;
+      transform: rotate(-1.6deg);
+      transform-origin: top center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .brand {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ffe2a7, var(--amber));
+      box-shadow: 0 0 24px rgba(239, 170, 47, 0.7);
+    }
+
+    .nav-links {
+      display: inline-flex;
+      gap: 24px;
+      color: #c6ccda;
+      font-size: 14px;
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15px;
+      padding: 11px 20px;
+      transition: 180ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: #fff;
+      color: #090a0f;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      border: 1px solid var(--line-soft);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: #c6ccda;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(42px, 6vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 590px;
+      margin-top: 18px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      margin-bottom: 28px;
+      font-size: 32px;
+      padding: 16px 30px;
+    }
+
+    .hero-note {
+      color: #71798b;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .cube-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 20px;
+    }
+
+    .cube {
+      width: 150px;
+      aspect-ratio: 1;
+      background: linear-gradient(145deg, #6b6f78, #333741);
+      transform: rotate(20deg) skew(-10deg, -4deg);
+      clip-path: polygon(20% 0, 90% 20%, 90% 80%, 20% 100%, 0 78%, 0 20%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.24), 0 12px 26px rgba(0, 0, 0, 0.5);
+      opacity: 0.85;
+    }
+
+    .hero-bottom {
+      border-top: 1px solid var(--line);
+      padding: 16px 6px 18px;
+      display: flex;
+      justify-content: space-between;
+      color: #8a92a3;
+      font-size: 14px;
+    }
+
+    .showcase {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0a0d14;
+    }
+
+    .showcase-head {
+      height: 44px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      color: #8a92a3;
+      font-size: 12px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      min-height: 360px;
+    }
+
+    .showcase-side {
+      border-right: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 14px;
+    }
+
+    .list-item {
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      color: #9ca3b5;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .list-item.active {
+      border-color: var(--amber-soft);
+      color: #f5d9a7;
+      background: rgba(239, 170, 47, 0.08);
+    }
+
+    .showcase-main {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chat {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 14px;
+      padding: 14px;
+      color: #d8deeb;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .chat strong {
+      color: #fff;
+    }
+
+    .input-row {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #8a92a3;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .stack {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .section {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .section h2 {
+      margin: 10px 0 14px;
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 460px;
+      font-size: 18px;
+    }
+
+    .section-label {
+      color: #7f8797;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .journey {
+      position: relative;
+      min-height: 290px;
+      border-left: 1px dashed var(--line);
+      margin-left: 12px;
+      padding-left: 30px;
+    }
+
+    .journey-point {
+      position: relative;
+      margin-bottom: 28px;
+      color: #dce2ef;
+      font-size: 14px;
+    }
+
+    .journey-point::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 3px solid #dce2ef;
+      background: #0a0d14;
+      position: absolute;
+      left: -38px;
+      top: 2px;
+    }
+
+    .topic-chips {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #c3cad8;
+      font-size: 13px;
+    }
+
+    .cta-panel {
+      margin-top: 18px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(150deg, rgba(239, 170, 47, 0.16), rgba(255, 255, 255, 0.04));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cta-panel strong {
+      font-family: 'Sora', sans-serif;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    footer {
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      color: #8a92a3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      gap: 16px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero {
+        transform: none;
+      }
+
+      .hero-main,
+      .section {
+        grid-template-columns: 1fr;
+      }
+
+      .cube-wrap {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        padding: 14px 12px 30px;
+      }
+
+      .hero {
+        padding: 20px 16px 0;
+        border-radius: 16px;
+      }
+
+      .nav {
+        margin-bottom: 26px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .btn {
+        font-size: 13px;
+        padding: 10px 14px;
+      }
+
+      .hero-copy,
+      .section p {
+        font-size: 16px;
+      }
+
+      .hero-cta {
+        font-size: 24px;
+        padding: 13px 22px;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase-side {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+
+      .stack {
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .cta-panel strong {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <div id="app-shell">
-      <header class="app-header">
-        <div class="app-header-brand">
-          <span class="app-logo" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              <path d="M8 7h8" />
-              <path d="M8 11h8" />
-            </svg>
-          </span>
-          <h1 class="app-header-title">SAT Tricks</h1>
+  <main class="page">
+    <section class="panel hero" id="top">
+      <nav class="nav">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Thrive</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#subjects">Subjects</a>
+          <a href="https://www.thrivelearning.com/" target="_blank" rel="noreferrer">ThriveLearning.com</a>
+          <a href="/pricing">Pricing</a>
         </div>
-        <div class="app-header-actions">
-          <button type="button" id="premium-cta" class="btn btn-primary btn-premium" hidden>Get Premium</button>
-          <button type="button" id="billing-cta" class="btn btn-ghost btn-billing" hidden>Manage Billing</button>
-          <div class="user-button-wrap">
-            <div id="user-button"></div>
-            <span id="pro-badge" class="pro-badge" hidden title="Pro plan active">Pro</span>
+        <div class="nav-actions">
+          <a href="/tricks" class="btn">Open SAT Tricks</a>
+          <a href="/pricing" class="btn btn-primary">Get Started</a>
+        </div>
+      </nav>
+
+      <div class="hero-main">
+        <div>
+          <span class="eyebrow">Specially designed for students and college students</span>
+          <h1>Best AI for<br>Education Tech</h1>
+          <p class="hero-copy">Ask anything, get structured explanations instantly, and turn every practice session into measurable progress. Thrive now connects directly into your SAT Tricks workflow.</p>
+          <a href="/tricks" class="btn hero-cta">Start Now ↗</a>
+          <div class="hero-note">Built for high-school and college learners · Updated for modern SAT prep</div>
+        </div>
+        <div class="cube-wrap" aria-hidden="true">
+          <div class="cube"></div>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>© <span id="year"></span> Thrive</span>
+        <span>Scroll</span>
+      </div>
+
+      <div class="showcase">
+        <div class="showcase-head">
+          <span>thrivelearning.com</span>
+          <span>AI Workspace</span>
+        </div>
+        <div class="showcase-grid">
+          <div class="showcase-side">
+            <div class="list-item active">What does Python mean?</div>
+            <div class="list-item">How to solve ratio word problems?</div>
+            <div class="list-item">SAT reading inference shortcuts</div>
+            <div class="list-item">Function notation in 30 seconds</div>
+            <div class="list-item">No-spoiler Bluebook strategies</div>
+          </div>
+          <div class="showcase-main">
+            <div class="chat"><strong>Answer</strong><br>Python is a high-level programming language used for web development, data science, automation, and AI. It is readable, quick to learn, and commonly used in beginner and advanced courses.</div>
+            <div class="chat"><strong>Why it matters for SAT learners</strong><br>Thrive can break down hard concepts in plain language, then map them to SAT-style questions and strategies so each session has immediate exam value.</div>
+            <div class="input-row">Ask something...</div>
           </div>
         </div>
-      </header>
-
-      <div id="app-auth-state" class="app-auth-state">
-        <p id="auth-message" class="auth-message loading-state">Checking sign-in…</p>
-        <div id="auth-retry" class="auth-retry" hidden>
-          <button type="button" id="auth-retry-btn" class="btn btn-primary">Retry</button>
-        </div>
-        <div id="auth-ui" class="auth-ui"></div>
       </div>
+    </section>
 
-      <div id="app-main" class="app-main" hidden>
-        <div class="filters">
-          <label>
-            Subject
-            <select id="filter-subject">
-              <option value="">All</option>
-              <option value="Math">Math</option>
-              <option value="English">English</option>
-            </select>
-          </label>
-          <label>
-            Category
-            <select id="filter-category">
-              <option value="">All</option>
-            </select>
-          </label>
-          <label>
-            Subcategory
-            <select id="filter-subcategory">
-              <option value="">All</option>
-            </select>
-          </label>
-          <label class="filter-checkbox filter-checkbox--tooltip" title="Exclude Any Videos Discussing Bluebook Tests" data-tooltip="Exclude Any Videos Discussing Bluebook Tests">
-            <input type="checkbox" id="filter-no-spoilers" aria-label="No Spoilers">
-            <span>No Spoilers</span>
-          </label>
-          <span class="count"><strong id="result-count">0</strong> tricks</span>
+    <div class="stack" id="features">
+      <section class="panel section">
+        <div>
+          <div class="section-label">About Us</div>
+          <h2>Ask everything with Thrive anytime, anywhere</h2>
+          <p>Increase productivity with clear, context-aware explanations. Enter the exact question you want, and the system immediately guides you through the topic in practical steps.</p>
+          <div class="cta-panel">
+            <strong>Ask your problem now</strong>
+            <a href="/tricks" class="btn">Open App ↗</a>
+          </div>
         </div>
+        <div class="journey">
+          <div class="journey-point">Type your question in plain language</div>
+          <div class="journey-point">Get step-by-step explanation with strategy tags</div>
+          <div class="journey-point">Save, review, and keep improving over time</div>
+          <div class="journey-point">Use No Spoilers when you want clean practice</div>
+        </div>
+      </section>
 
-        <div id="results" class="grid">
-          <div class="loading">Loading tricks…</div>
+      <section class="panel section" id="subjects">
+        <div>
+          <div class="section-label">Services</div>
+          <h2>What subjects can Thrive answer?</h2>
+          <p>Our AI is trained to handle broad academic topics while still staying useful for focused SAT prep. Pick your domain and get clear answers on demand.</p>
+          <div class="topic-chips">
+            <span class="chip">Math</span>
+            <span class="chip">English</span>
+            <span class="chip">Computer Science</span>
+            <span class="chip">Science</span>
+            <span class="chip">Communication</span>
+            <span class="chip">Psychology</span>
+            <span class="chip">Business</span>
+            <span class="chip">Language & Literature</span>
+            <span class="chip">Robotics and AI</span>
+            <span class="chip">Data Analysis</span>
+          </div>
         </div>
-      </div>
+        <div>
+          <div class="cta-panel">
+            <strong>Ready to practice smarter?</strong>
+            <a href="/pricing" class="btn btn-primary">Sign Up</a>
+            <a href="/tricks" class="btn">See SAT Tricks</a>
+          </div>
+          <div class="cta-panel" style="margin-top:14px;">
+            <strong>Need the main Thrive site?</strong>
+            <a href="https://www.thrivelearning.com/" target="_blank" rel="noreferrer" class="btn">Visit ThriveLearning.com</a>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <footer class="page-footer">
-      <p class="page-footer-label">Contact</p>
-      <p class="page-footer-name">Abhay Sudhir</p>
-      <a href="mailto:abhay.sudhir08@gmail.com" class="page-footer-email">Send email</a>
+    <footer>
+      <span>Thrive Learning + SAT Tricks connected experience</span>
+      <div class="footer-links">
+        <a href="/tricks">SAT Tricks</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://www.thrivelearning.com/" target="_blank" rel="noreferrer">ThriveLearning.com</a>
+      </div>
     </footer>
-  </div>
+  </main>
 
-  <script src="/clerk-config.js"></script>
-  <script src="/posthog-config.js"></script>
-  <script src="/posthog-bundle.js"></script>
-  <script src="/app.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
