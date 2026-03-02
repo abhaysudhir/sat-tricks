@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thrive Learning | AI Study Assistant</title>
-  <meta name="description" content="Thrive Learning helps students ask smarter questions, learn faster, and practice SAT strategies with AI.">
+  <title>SAT Tricks | AI SAT Prep Platform</title>
+  <meta name="description" content="SAT Tricks helps students practice smarter with AI-guided SAT strategies, category filters, and premium trick unlocks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -70,8 +70,8 @@
     }
 
     .hero {
-      padding: 28px 34px 0;
-      transform: rotate(-1.6deg);
+      padding: 28px 34px 20px;
+      transform: rotate(-1.4deg);
       transform-origin: top center;
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
     }
@@ -145,7 +145,7 @@
 
     .hero-main {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 28px;
       align-items: start;
       padding-bottom: 24px;
@@ -165,7 +165,7 @@
     h1 {
       margin: 0;
       font-family: 'Sora', sans-serif;
-      font-size: clamp(42px, 6vw, 96px);
+      font-size: clamp(40px, 6vw, 90px);
       line-height: 0.95;
       letter-spacing: -0.03em;
     }
@@ -180,7 +180,7 @@
 
     .hero-cta {
       display: inline-flex;
-      margin-bottom: 28px;
+      margin-bottom: 16px;
       font-size: 32px;
       padding: 16px 30px;
     }
@@ -191,105 +191,37 @@
       margin-top: 10px;
     }
 
-    .cube-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-top: 20px;
-    }
-
-    .cube {
-      width: 150px;
-      aspect-ratio: 1;
-      background: linear-gradient(145deg, #6b6f78, #333741);
-      transform: rotate(20deg) skew(-10deg, -4deg);
-      clip-path: polygon(20% 0, 90% 20%, 90% 80%, 20% 100%, 0 78%, 0 20%);
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.24), 0 12px 26px rgba(0, 0, 0, 0.5);
-      opacity: 0.85;
-    }
-
-    .hero-bottom {
-      border-top: 1px solid var(--line);
-      padding: 16px 6px 18px;
-      display: flex;
-      justify-content: space-between;
-      color: #8a92a3;
-      font-size: 14px;
-    }
-
-    .showcase {
-      margin-top: 12px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      overflow: hidden;
-      background: #0a0d14;
-    }
-
-    .showcase-head {
-      height: 44px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      color: #8a92a3;
-      font-size: 12px;
-    }
-
-    .showcase-grid {
+    .hero-highlights {
       display: grid;
-      grid-template-columns: 220px minmax(0, 1fr);
-      min-height: 360px;
+      gap: 12px;
     }
 
-    .showcase-side {
-      border-right: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.02);
-      padding: 14px;
-    }
-
-    .list-item {
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.02);
-      border-radius: 10px;
-      color: #9ca3b5;
-      padding: 9px 10px;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
-
-    .list-item.active {
-      border-color: var(--amber-soft);
-      color: #f5d9a7;
-      background: rgba(239, 170, 47, 0.08);
-    }
-
-    .showcase-main {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .chat {
+    .highlight {
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.02);
       border-radius: 14px;
       padding: 14px;
-      color: #d8deeb;
-      line-height: 1.5;
+    }
+
+    .highlight-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .highlight p {
+      margin: 0;
+      color: var(--muted);
       font-size: 14px;
+      line-height: 1.45;
     }
 
-    .chat strong {
-      color: #fff;
-    }
-
-    .input-row {
-      border: 1px solid var(--line);
-      border-radius: 999px;
+    .hero-bottom {
+      border-top: 1px solid var(--line);
+      padding: 16px 6px 0;
+      display: flex;
+      justify-content: space-between;
       color: #8a92a3;
-      padding: 12px 14px;
       font-size: 14px;
     }
 
@@ -311,7 +243,7 @@
     .section h2 {
       margin: 10px 0 14px;
       font-family: 'Sora', sans-serif;
-      font-size: clamp(36px, 5vw, 62px);
+      font-size: clamp(34px, 5vw, 60px);
       line-height: 1.02;
       letter-spacing: -0.03em;
     }
@@ -392,6 +324,46 @@
       letter-spacing: -0.02em;
     }
 
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .shot {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #07080d;
+    }
+
+    .shot-head {
+      border-bottom: 1px solid var(--line);
+      color: #a7afbd;
+      font-size: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shot img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .shot-note {
+      color: #9aa2b2;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+    }
+
     footer {
       margin-top: 26px;
       border-top: 1px solid var(--line);
@@ -420,8 +392,8 @@
         grid-template-columns: 1fr;
       }
 
-      .cube-wrap {
-        justify-content: flex-start;
+      .screenshots {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -431,7 +403,7 @@
       }
 
       .hero {
-        padding: 20px 16px 0;
+        padding: 20px 16px;
         border-radius: 16px;
       }
 
@@ -463,15 +435,6 @@
         padding: 13px 22px;
       }
 
-      .showcase-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .showcase-side {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-
       .section {
         padding: 22px 18px;
         border-radius: 16px;
@@ -494,117 +457,132 @@
       <nav class="nav">
         <a href="#top" class="brand">
           <span class="brand-dot" aria-hidden="true"></span>
-          <span>Thrive</span>
+          <span>SAT Tricks</span>
         </a>
         <div class="nav-links">
           <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
           <a href="#subjects">Subjects</a>
-          <a href="https://www.thrivelearning.com/" target="_blank" rel="noreferrer">ThriveLearning.com</a>
           <a href="/pricing">Pricing</a>
         </div>
         <div class="nav-actions">
-          <a href="/tricks" class="btn">Open SAT Tricks</a>
-          <a href="/pricing" class="btn btn-primary">Get Started</a>
+          <a href="/tricks" class="btn">Open App</a>
+          <a href="/pricing" class="btn btn-primary">Get Premium</a>
         </div>
       </nav>
 
       <div class="hero-main">
         <div>
-          <span class="eyebrow">Specially designed for students and college students</span>
-          <h1>Best AI for<br>Education Tech</h1>
-          <p class="hero-copy">Ask anything, get structured explanations instantly, and turn every practice session into measurable progress. Thrive now connects directly into your SAT Tricks workflow.</p>
-          <a href="/tricks" class="btn hero-cta">Start Now ↗</a>
-          <div class="hero-note">Built for high-school and college learners · Updated for modern SAT prep</div>
+          <span class="eyebrow">Built for SAT students who want faster score gains</span>
+          <h1>Best AI Toolkit<br>for SAT Prep</h1>
+          <p class="hero-copy">SAT Tricks gives you targeted strategies for Math and English, organized by real SAT categories and subcategories so every practice session is focused and useful.</p>
+          <a href="/tricks" class="btn hero-cta">Start Solving ↗</a>
+          <div class="hero-note">Filter by subject · Use no-spoiler mode · Unlock premium tricks</div>
         </div>
-        <div class="cube-wrap" aria-hidden="true">
-          <div class="cube"></div>
+
+        <div class="hero-highlights">
+          <div class="highlight">
+            <h3 class="highlight-title">Category-first workflow</h3>
+            <p>Jump directly into Algebra, Craft and Structure, Problem Solving, and more without wasting time hunting for the right practice lane.</p>
+          </div>
+          <div class="highlight">
+            <h3 class="highlight-title">Fast answer patterns</h3>
+            <p>Learn concise solution approaches you can reuse on timed sections, not just one-off explanations.</p>
+          </div>
+          <div class="highlight">
+            <h3 class="highlight-title">Premium unlock path</h3>
+            <p>Start free, then unlock full strategy depth and complete SAT trick coverage when you are ready.</p>
+          </div>
         </div>
       </div>
 
       <div class="hero-bottom">
-        <span>© <span id="year"></span> Thrive</span>
-        <span>Scroll</span>
-      </div>
-
-      <div class="showcase">
-        <div class="showcase-head">
-          <span>thrivelearning.com</span>
-          <span>AI Workspace</span>
-        </div>
-        <div class="showcase-grid">
-          <div class="showcase-side">
-            <div class="list-item active">What does Python mean?</div>
-            <div class="list-item">How to solve ratio word problems?</div>
-            <div class="list-item">SAT reading inference shortcuts</div>
-            <div class="list-item">Function notation in 30 seconds</div>
-            <div class="list-item">No-spoiler Bluebook strategies</div>
-          </div>
-          <div class="showcase-main">
-            <div class="chat"><strong>Answer</strong><br>Python is a high-level programming language used for web development, data science, automation, and AI. It is readable, quick to learn, and commonly used in beginner and advanced courses.</div>
-            <div class="chat"><strong>Why it matters for SAT learners</strong><br>Thrive can break down hard concepts in plain language, then map them to SAT-style questions and strategies so each session has immediate exam value.</div>
-            <div class="input-row">Ask something...</div>
-          </div>
-        </div>
+        <span>© <span id="year"></span> SAT Tricks</span>
+        <span>Designed for modern SAT prep</span>
       </div>
     </section>
 
     <div class="stack" id="features">
       <section class="panel section">
         <div>
-          <div class="section-label">About Us</div>
-          <h2>Ask everything with Thrive anytime, anywhere</h2>
-          <p>Increase productivity with clear, context-aware explanations. Enter the exact question you want, and the system immediately guides you through the topic in practical steps.</p>
+          <div class="section-label">How it works</div>
+          <h2>Train with strategy, not random content</h2>
+          <p>Pick Math or English, narrow to a category, and review tricks that map directly to test patterns. The product is built to keep your practice intentional and efficient.</p>
           <div class="cta-panel">
-            <strong>Ask your problem now</strong>
-            <a href="/tricks" class="btn">Open App ↗</a>
+            <strong>Open SAT Tricks and start now</strong>
+            <a href="/tricks" class="btn">Launch /tricks ↗</a>
           </div>
         </div>
         <div class="journey">
-          <div class="journey-point">Type your question in plain language</div>
-          <div class="journey-point">Get step-by-step explanation with strategy tags</div>
-          <div class="journey-point">Save, review, and keep improving over time</div>
-          <div class="journey-point">Use No Spoilers when you want clean practice</div>
+          <div class="journey-point">Sign in and open the SAT Tricks dashboard</div>
+          <div class="journey-point">Filter by subject, category, and subcategory</div>
+          <div class="journey-point">Use No Spoilers to avoid test-specific reveals</div>
+          <div class="journey-point">Upgrade in pricing when you need full access</div>
         </div>
       </section>
 
       <section class="panel section" id="subjects">
         <div>
-          <div class="section-label">Services</div>
-          <h2>What subjects can Thrive answer?</h2>
-          <p>Our AI is trained to handle broad academic topics while still staying useful for focused SAT prep. Pick your domain and get clear answers on demand.</p>
+          <div class="section-label">Coverage</div>
+          <h2>Focused on what the SAT actually tests</h2>
+          <p>SAT Tricks is optimized for the categories and question styles students see on exam day, with practical patterns you can apply quickly under time pressure.</p>
           <div class="topic-chips">
             <span class="chip">Math</span>
             <span class="chip">English</span>
-            <span class="chip">Computer Science</span>
-            <span class="chip">Science</span>
-            <span class="chip">Communication</span>
-            <span class="chip">Psychology</span>
-            <span class="chip">Business</span>
-            <span class="chip">Language & Literature</span>
-            <span class="chip">Robotics and AI</span>
-            <span class="chip">Data Analysis</span>
+            <span class="chip">Algebra</span>
+            <span class="chip">Advanced Math</span>
+            <span class="chip">Geometry & Trigonometry</span>
+            <span class="chip">Craft and Structure</span>
+            <span class="chip">Expression of Ideas</span>
+            <span class="chip">Standard English Conventions</span>
           </div>
         </div>
         <div>
           <div class="cta-panel">
-            <strong>Ready to practice smarter?</strong>
-            <a href="/pricing" class="btn btn-primary">Sign Up</a>
-            <a href="/tricks" class="btn">See SAT Tricks</a>
+            <strong>Need premium tricks?</strong>
+            <a href="/pricing" class="btn btn-primary">View Pricing</a>
+            <a href="/tricks" class="btn">Try Free</a>
           </div>
-          <div class="cta-panel" style="margin-top:14px;">
-            <strong>Need the main Thrive site?</strong>
-            <a href="https://www.thrivelearning.com/" target="_blank" rel="noreferrer" class="btn">Visit ThriveLearning.com</a>
-          </div>
+        </div>
+      </section>
+
+      <section class="panel section" id="screenshots">
+        <div>
+          <div class="section-label">Product Screenshots</div>
+          <h2>See the live SAT Tricks experience</h2>
+          <p>These screenshots are captured from SAT Tricks pages and show the current dark UI, filtering workflow, and pricing flow.</p>
+        </div>
+        <div class="journey">
+          <div class="journey-point">Homepage: product overview + entry points</div>
+          <div class="journey-point">Pricing page: free vs premium action paths</div>
+          <div class="journey-point">Direct links to `/tricks` and `/pricing`</div>
+        </div>
+        <div class="screenshots" style="grid-column: 1 / -1;">
+          <article class="shot">
+            <div class="shot-head">
+              <span>sat-tricks.com</span>
+              <span>Homepage Capture</span>
+            </div>
+            <img src="/assets/screenshots/sat-tricks-home.gif" alt="Screenshot of SAT Tricks homepage">
+            <div class="shot-note">Screenshot source: sat-tricks.com root experience.</div>
+          </article>
+          <article class="shot">
+            <div class="shot-head">
+              <span>sat-tricks.com/pricing</span>
+              <span>Pricing Capture</span>
+            </div>
+            <img src="/assets/screenshots/sat-tricks-pricing.gif" alt="Screenshot of SAT Tricks pricing page">
+            <div class="shot-note">Screenshot source: sat-tricks.com pricing experience.</div>
+          </article>
         </div>
       </section>
     </div>
 
     <footer>
-      <span>Thrive Learning + SAT Tricks connected experience</span>
+      <span>SAT Tricks landing + SAT Tricks app connected experience</span>
       <div class="footer-links">
-        <a href="/tricks">SAT Tricks</a>
+        <a href="/tricks">SAT Tricks App</a>
         <a href="/pricing">Pricing</a>
-        <a href="https://www.thrivelearning.com/" target="_blank" rel="noreferrer">ThriveLearning.com</a>
       </div>
     </footer>
   </main>
