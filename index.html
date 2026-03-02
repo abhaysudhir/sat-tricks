@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAT Tricks | Best AI for SAT Prep</title>
-  <meta name="description" content="SAT Tricks is an AI SAT prep workspace with targeted strategies for Math and English.">
+  <title>SAT Tricks | AI SAT Prep Platform</title>
+  <meta name="description" content="SAT Tricks helps students practice smarter with AI-guided SAT strategies, category filters, and premium trick unlocks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
@@ -14,29 +14,39 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <style>
     :root {
-      --bg-gray: #8e8e8e;
-      --ink: #090b11;
-      --card: #0a0d14;
-      --line: rgba(255, 255, 255, 0.12);
-      --line-soft: rgba(255, 255, 255, 0.08);
-      --text: #f5f7fa;
-      --muted: #97a0af;
-      --chip: #1a1f2a;
-      --amber: #f2b038;
+      --bg: #090a0f;
+      --surface: #10131b;
+      --muted: #a0a7b5;
+      --text: #f7f8fb;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-soft: rgba(255, 255, 255, 0.05);
+      --amber: #efaa2f;
+      --amber-soft: rgba(239, 170, 47, 0.2);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html,
     body {
       margin: 0;
-      font-family: 'Space Grotesk', sans-serif;
-      background: var(--bg-gray);
+      min-height: 100%;
+      background: radial-gradient(circle at 8% 12%, rgba(239, 170, 47, 0.2), transparent 35%), var(--bg);
       color: var(--text);
-      line-height: 1.4;
-      min-height: 100vh;
-      padding: 34px 22px;
+      font-family: 'Space Grotesk', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 90%);
+      z-index: 0;
     }
 
     a {
@@ -44,620 +54,537 @@
       text-decoration: none;
     }
 
-    .layout {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
-      gap: 26px;
-      align-items: start;
-    }
-
-    .left-wrap {
-      transform: rotate(-5deg);
-      transform-origin: center top;
-    }
-
-    .hero-card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--ink);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    .page {
       position: relative;
-      isolation: isolate;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
     }
 
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
-      background-size: 28px 28px;
-      opacity: 0.5;
-      z-index: -2;
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(16, 19, 27, 0.97), rgba(9, 10, 15, 0.95));
+      border-radius: 22px;
+      overflow: clip;
     }
 
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      left: -180px;
-      top: -150px;
-      background: radial-gradient(circle, rgba(242, 176, 56, 0.58), rgba(242, 176, 56, 0));
-      z-index: -1;
+    .hero {
+      padding: 28px 34px 20px;
+      transform: rotate(-1.4deg);
+      transform-origin: top center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
     }
 
-    .hero-inner {
-      padding: 26px 30px 18px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .top-nav {
+    .nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 42px;
     }
 
     .brand {
       display: inline-flex;
+      gap: 10px;
       align-items: center;
-      gap: 8px;
       font-family: 'Sora', sans-serif;
-      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.03em;
     }
 
     .brand-dot {
-      width: 10px;
-      height: 10px;
+      width: 14px;
+      height: 14px;
       border-radius: 999px;
-      background: var(--text);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+      background: linear-gradient(145deg, #ffe2a7, var(--amber));
+      box-shadow: 0 0 24px rgba(239, 170, 47, 0.7);
     }
 
-    .top-links {
+    .nav-links {
       display: inline-flex;
-      align-items: center;
-      gap: 22px;
-      color: var(--muted);
+      gap: 24px;
+      color: #c6ccda;
       font-size: 14px;
     }
 
-    .get-btn {
+    .nav-actions {
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #07090f;
-      background: #f8f9fb;
-      padding: 10px 22px;
-      border-radius: 999px;
+      gap: 8px;
       font-size: 15px;
-      font-weight: 600;
+      padding: 11px 20px;
+      transition: 180ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: #fff;
+      color: #090a0f;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+      padding-bottom: 24px;
     }
 
     .eyebrow {
       display: inline-flex;
       border: 1px solid var(--line-soft);
-      color: #b7bdc8;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 9px 14px;
       border-radius: 999px;
-      padding: 9px 15px;
-      font-size: 15px;
-      margin-bottom: 18px;
+      color: #c6ccda;
+      font-size: 14px;
+      margin-bottom: 20px;
     }
 
     h1 {
       margin: 0;
       font-family: 'Sora', sans-serif;
-      font-size: clamp(54px, 6.2vw, 92px);
-      line-height: 0.94;
-      letter-spacing: -0.04em;
-      max-width: 760px;
-    }
-
-    h1 em {
-      font-style: italic;
-      font-weight: 500;
+      font-size: clamp(40px, 6vw, 90px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
     }
 
     .hero-copy {
-      margin-top: 20px;
-      max-width: 410px;
-      color: #afb7c5;
-      font-size: 28px;
-      line-height: 1.35;
-      letter-spacing: -0.02em;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 590px;
+      margin-top: 18px;
+      margin-bottom: 28px;
     }
 
-    .hero-action-row {
-      margin-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      min-height: 180px;
-    }
-
-    .hero-meta {
-      color: #8f97a7;
-      font-size: 14px;
-    }
-
-    .start-btn {
-      border: 1px solid var(--line);
-      border-radius: 999px;
+    .hero-cta {
       display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 22px;
-      font-size: 44px;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      color: #f0f2f7;
-      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 16px;
+      font-size: 32px;
+      padding: 16px 30px;
     }
 
-    .cube {
-      width: 120px;
-      height: 120px;
-      background: linear-gradient(140deg, #7a7f88 0%, #444a56 58%, #303642 100%);
-      transform: rotate(29deg) skew(-12deg, -4deg);
-      clip-path: polygon(22% 0, 92% 22%, 92% 78%, 22% 100%, 0 78%, 0 22%);
-      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.2), 0 16px 28px rgba(0, 0, 0, 0.45);
-      opacity: 0.92;
-      margin-left: auto;
-      margin-right: 36px;
+    .hero-note {
+      color: #71798b;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      gap: 12px;
+    }
+
+    .highlight {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .highlight-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+
+    .highlight p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
     }
 
     .hero-bottom {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line-soft);
+      border-top: 1px solid var(--line);
+      padding: 16px 6px 0;
       display: flex;
       justify-content: space-between;
-      color: #8b93a4;
-      font-size: 21px;
+      color: #8a92a3;
+      font-size: 14px;
     }
 
-    .browser {
-      background: #07090f;
-      border-top: 1px solid var(--line-soft);
-      padding: 0;
+    .stack {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
-    .browser-head {
-      height: 44px;
-      display: flex;
+    .section {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .section h2 {
+      margin: 10px 0 14px;
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 460px;
+      font-size: 18px;
+    }
+
+    .section-label {
       color: #7f8797;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .journey {
+      position: relative;
+      min-height: 290px;
+      border-left: 1px dashed var(--line);
+      margin-left: 12px;
+      padding-left: 30px;
+    }
+
+    .journey-point {
+      position: relative;
+      margin-bottom: 28px;
+      color: #dce2ef;
+      font-size: 14px;
+    }
+
+    .journey-point::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 3px solid #dce2ef;
+      background: #0a0d14;
+      position: absolute;
+      left: -38px;
+      top: 2px;
+    }
+
+    .topic-chips {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #c3cad8;
       font-size: 13px;
     }
 
-    .browser-dots {
-      display: inline-flex;
-      gap: 8px;
+    .cta-panel {
+      margin-top: 18px;
+      padding: 26px 28px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(150deg, rgba(239, 170, 47, 0.16), rgba(255, 255, 255, 0.04));
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .browser-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #f37f69;
+    .cta-panel strong {
+      font-family: 'Sora', sans-serif;
+      font-size: 24px;
+      letter-spacing: -0.02em;
     }
 
-    .browser-dots span:nth-child(2) {
-      background: #f8c15f;
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
     }
 
-    .browser-dots span:nth-child(3) {
-      background: #63cf7f;
+    .shot {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #07080d;
     }
 
-    .browser-shot {
+    .shot-head {
+      border-bottom: 1px solid var(--line);
+      color: #a7afbd;
+      font-size: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shot img {
       width: 100%;
       display: block;
-      aspect-ratio: 16/9;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: top;
     }
 
-    .right-wrap {
-      transform: rotate(2.8deg);
-      transform-origin: top center;
-    }
-
-    .side-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .side-head {
-      border-bottom: 1px solid var(--line-soft);
-      padding: 22px 24px;
-      color: #a0a8b6;
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 10px;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .side-head span {
-      opacity: 0.9;
-    }
-
-    .side-section {
-      padding: 24px;
-      border-bottom: 1px solid var(--line-soft);
-      position: relative;
-    }
-
-    .side-label {
-      font-size: 10px;
-      color: #8e96a6;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .side-title {
-      margin: 0;
-      font-family: 'Sora', sans-serif;
-      font-size: clamp(42px, 4.4vw, 72px);
-      line-height: 0.96;
-      letter-spacing: -0.03em;
-      max-width: 500px;
-    }
-
-    .side-copy {
-      margin-top: 14px;
-      color: #a7afbe;
-      max-width: 430px;
-      font-size: 18px;
-    }
-
-    .side-cta-row {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .line-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 11px 18px;
-      font-size: 17px;
-      color: #edf0f6;
-    }
-
-    .dot-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 17px;
-      color: #edf0f6;
-    }
-
-    .dot-btn::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #f7f9ff;
-    }
-
-    .flow {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: 42px minmax(0, 1fr);
-      gap: 12px;
-      align-items: center;
-    }
-
-    .flow-line {
-      position: relative;
-      align-self: stretch;
-      border-left: 1px dashed rgba(255, 255, 255, 0.25);
-      margin-left: 20px;
-      min-height: 180px;
-    }
-
-    .flow-line::before,
-    .flow-line::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      left: -8px;
-      border-radius: 999px;
-      border: 3px solid #f0f3fa;
-      background: #0d1018;
-    }
-
-    .flow-line::before {
-      top: 8px;
-    }
-
-    .flow-line::after {
-      bottom: 8px;
-    }
-
-    .chat-shot {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0e1119;
-      max-width: 360px;
-    }
-
-    .chat-shot--wide {
-      max-width: 100%;
-      margin-top: 14px;
-    }
-
-    .chat-shot img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      object-position: top right;
-    }
-
-    .chip-row {
-      margin-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--line-soft);
-      background: var(--chip);
-      color: #b8bfce;
-      border-radius: 999px;
-      padding: 10px 13px;
+    .shot-note {
+      color: #9aa2b2;
       font-size: 12px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
     }
 
-    .cube-small {
-      width: 74px;
-      height: 74px;
-      background: linear-gradient(145deg, #7d828b, #3c414d);
-      transform: rotate(26deg) skew(-12deg, -5deg);
-      clip-path: polygon(22% 0, 92% 22%, 92% 78%, 22% 100%, 0 78%, 0 22%);
-      opacity: 0.95;
-      margin-left: auto;
-      margin-top: 12px;
-      margin-right: 14px;
-    }
-
-    .footer-row {
-      margin-top: 10px;
+    footer {
+      margin-top: 26px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      color: #8a92a3;
       display: flex;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
-      color: #8991a1;
       font-size: 13px;
-      justify-content: center;
     }
 
-    @media (max-width: 1200px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+    .footer-links {
+      display: inline-flex;
+      gap: 16px;
+    }
 
-      .left-wrap,
-      .right-wrap {
+    @media (max-width: 1080px) {
+      .hero {
         transform: none;
       }
 
-      .side-title {
-        font-size: clamp(42px, 8vw, 70px);
+      .hero-main,
+      .section {
+        grid-template-columns: 1fr;
+      }
+
+      .screenshots {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 760px) {
-      body {
-        padding: 10px;
+      .page {
+        padding: 14px 12px 30px;
       }
 
-      .hero-inner {
-        padding: 16px;
+      .hero {
+        padding: 20px 16px;
+        border-radius: 16px;
       }
 
-      .top-links {
+      .nav {
+        margin-bottom: 26px;
+      }
+
+      .nav-links {
         display: none;
       }
 
-      .brand {
-        font-size: 18px;
+      .nav-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
       }
 
-      .get-btn {
+      .btn {
         font-size: 13px;
-        padding: 8px 13px;
+        padding: 10px 14px;
       }
 
-      .eyebrow {
-        font-size: 12px;
-      }
-
-      h1 {
-        font-size: 52px;
-      }
-
-      .hero-copy {
-        font-size: 18px;
-      }
-
-      .hero-action-row {
-        display: block;
-        min-height: 0;
-      }
-
-      .start-btn {
-        margin-top: 14px;
-        font-size: 30px;
-      }
-
-      .cube {
-        margin: 18px 0 0;
-      }
-
-      .hero-bottom {
-        font-size: 15px;
-      }
-
-      .side-section {
-        padding: 16px;
-      }
-
-      .side-copy {
+      .hero-copy,
+      .section p {
         font-size: 16px;
       }
 
-      .side-title {
-        font-size: 44px;
+      .hero-cta {
+        font-size: 24px;
+        padding: 13px 22px;
       }
 
-      .line-btn,
-      .dot-btn {
-        font-size: 15px;
+      .section {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+
+      .stack {
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .cta-panel strong {
+        font-size: 20px;
       }
     }
   </style>
 </head>
 <body>
-  <main class="layout">
-    <section class="left-wrap">
-      <article class="hero-card">
-        <div class="hero-inner">
-          <nav class="top-nav">
-            <a href="/" class="brand">
-              <span class="brand-dot" aria-hidden="true"></span>
-              <span>SAT Tricks</span>
-            </a>
-            <div class="top-links">
-              <a href="#features">Features</a>
-              <a href="#resources">Resources</a>
-              <a href="/tricks">SAT App</a>
-              <a href="/pricing">Pricing</a>
-            </div>
-            <a href="/pricing" class="get-btn">Get Start</a>
-          </nav>
+  <main class="page">
+    <section class="panel hero" id="top">
+      <nav class="nav">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>SAT Tricks</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#subjects">Subjects</a>
+          <a href="/pricing">Pricing</a>
+        </div>
+        <div class="nav-actions">
+          <a href="/tricks" class="btn">Open App</a>
+          <a href="/pricing" class="btn btn-primary">Get Premium</a>
+        </div>
+      </nav>
 
-          <span class="eyebrow">Specially designed for SAT students and college students</span>
-          <h1>Best AI for<br><em>SAT Education Tech</em></h1>
-          <p class="hero-copy">The newest and most sophisticated SAT strategy platform from AI that can help students across every score band.</p>
-
-          <div class="hero-action-row">
-            <div>
-              <div class="hero-meta">@<span id="year"></span></div>
-              <a href="/tricks" class="start-btn">Start Now ↗</a>
-            </div>
-            <div class="cube" aria-hidden="true"></div>
-          </div>
-
-          <div class="hero-bottom">
-            <span>SATTRICKS.COM</span>
-            <span>Scroll</span>
-          </div>
+      <div class="hero-main">
+        <div>
+          <span class="eyebrow">Built for SAT students who want faster score gains</span>
+          <h1>Best AI Toolkit<br>for SAT Prep</h1>
+          <p class="hero-copy">SAT Tricks gives you targeted strategies for Math and English, organized by real SAT categories and subcategories so every practice session is focused and useful.</p>
+          <a href="/tricks" class="btn hero-cta">Start Solving ↗</a>
+          <div class="hero-note">Filter by subject · Use no-spoiler mode · Unlock premium tricks</div>
         </div>
 
-        <div class="browser">
-          <div class="browser-head">
-            <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>sat-tricks.com</span>
-            <span>AI Workspace</span>
+        <div class="hero-highlights">
+          <div class="highlight">
+            <h3 class="highlight-title">Category-first workflow</h3>
+            <p>Jump directly into Algebra, Craft and Structure, Problem Solving, and more without wasting time hunting for the right practice lane.</p>
           </div>
-          <img class="browser-shot" src="/assets/screenshots/sat-tricks-home.gif" alt="SAT Tricks dashboard screenshot">
+          <div class="highlight">
+            <h3 class="highlight-title">Fast answer patterns</h3>
+            <p>Learn concise solution approaches you can reuse on timed sections, not just one-off explanations.</p>
+          </div>
+          <div class="highlight">
+            <h3 class="highlight-title">Premium unlock path</h3>
+            <p>Start free, then unlock full strategy depth and complete SAT trick coverage when you are ready.</p>
+          </div>
         </div>
-      </article>
+      </div>
+
+      <div class="hero-bottom">
+        <span>© <span id="year"></span> SAT Tricks</span>
+        <span>Designed for modern SAT prep</span>
+      </div>
     </section>
 
-    <section class="right-wrap" id="features">
-      <article class="side-card">
-        <div class="side-head">
-          <span>SUMMARY</span>
-          <span>YOUTUBE TITLES</span>
-          <span>AI EDUCATION</span>
+    <div class="stack" id="features">
+      <section class="panel section">
+        <div>
+          <div class="section-label">How it works</div>
+          <h2>Train with strategy, not random content</h2>
+          <p>Pick Math or English, narrow to a category, and review tricks that map directly to test patterns. The product is built to keep your practice intentional and efficient.</p>
+          <div class="cta-panel">
+            <strong>Open SAT Tricks and start now</strong>
+            <a href="/tricks" class="btn">Launch /tricks ↗</a>
+          </div>
         </div>
+        <div class="journey">
+          <div class="journey-point">Sign in and open the SAT Tricks dashboard</div>
+          <div class="journey-point">Filter by subject, category, and subcategory</div>
+          <div class="journey-point">Use No Spoilers to avoid test-specific reveals</div>
+          <div class="journey-point">Upgrade in pricing when you need full access</div>
+        </div>
+      </section>
 
-        <section class="side-section" id="resources">
-          <div class="side-label">About us</div>
-          <h2 class="side-title">Ask everything with SAT Tricks anytime, anywhere</h2>
-          <p class="side-copy">Increase your SAT productivity by entering the subject matter you want to ask, and our system immediately guides you with practical exam-focused explanations.</p>
-          <div class="side-cta-row">
-            <a class="line-btn" href="/tricks">Ask your problem now ↗</a>
-          </div>
-
-          <div class="flow">
-            <div class="flow-line" aria-hidden="true"></div>
-            <div class="chat-shot">
-              <img src="/assets/screenshots/sat-tricks-home.gif" alt="SAT Tricks chat interface screenshot">
-            </div>
-          </div>
-        </section>
-
-        <section class="side-section">
-          <div class="side-label">Services</div>
-          <h2 class="side-title">What subjects can SAT Tricks answer?</h2>
-          <p class="side-copy">Our AI has been trained around SAT Math and English categories, then expanded with connected learning topics for stronger problem-solving transfer.</p>
-          <div class="side-cta-row">
-            <a class="line-btn" href="/pricing">Sign Up ↗</a>
-            <a class="dot-btn" href="/tricks">See ability</a>
-          </div>
-          <div class="chip-row">
+      <section class="panel section" id="subjects">
+        <div>
+          <div class="section-label">Coverage</div>
+          <h2>Focused on what the SAT actually tests</h2>
+          <p>SAT Tricks is optimized for the categories and question styles students see on exam day, with practical patterns you can apply quickly under time pressure.</p>
+          <div class="topic-chips">
             <span class="chip">Math</span>
             <span class="chip">English</span>
             <span class="chip">Algebra</span>
-            <span class="chip">Craft and Structure</span>
             <span class="chip">Advanced Math</span>
-            <span class="chip">Geometry</span>
-            <span class="chip">Command of Evidence</span>
-            <span class="chip">No Spoilers</span>
+            <span class="chip">Geometry & Trigonometry</span>
+            <span class="chip">Craft and Structure</span>
+            <span class="chip">Expression of Ideas</span>
+            <span class="chip">Standard English Conventions</span>
           </div>
-          <div class="chat-shot chat-shot--wide">
-            <img src="/assets/screenshots/sat-tricks-pricing.gif" alt="SAT Tricks pricing page screenshot">
+        </div>
+        <div>
+          <div class="cta-panel">
+            <strong>Need premium tricks?</strong>
+            <a href="/pricing" class="btn btn-primary">View Pricing</a>
+            <a href="/tricks" class="btn">Try Free</a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="side-section">
-          <div class="side-label">How we work</div>
-          <h2 class="side-title">How does our AI help your SAT score improve?</h2>
-          <p class="side-copy">Open SAT Tricks, filter to your exact weak area, and get repeatable tricks that cut solve time and improve answer accuracy.</p>
-          <div class="side-cta-row">
-            <a class="line-btn" href="/tricks">Open SAT Tricks ↗</a>
-            <a class="line-btn" href="/pricing">View Pricing</a>
-          </div>
-          <div class="cube-small" aria-hidden="true"></div>
-        </section>
-      </article>
-      <div class="footer-row">
-        <a href="/tricks">/tricks</a>
-        <a href="/pricing">/pricing</a>
+      <section class="panel section" id="screenshots">
+        <div>
+          <div class="section-label">Product Screenshots</div>
+          <h2>See the live SAT Tricks experience</h2>
+          <p>These screenshots are captured from SAT Tricks pages and show the current dark UI, filtering workflow, and pricing flow.</p>
+        </div>
+        <div class="journey">
+          <div class="journey-point">Homepage: product overview + entry points</div>
+          <div class="journey-point">Pricing page: free vs premium action paths</div>
+          <div class="journey-point">Direct links to `/tricks` and `/pricing`</div>
+        </div>
+        <div class="screenshots" style="grid-column: 1 / -1;">
+          <article class="shot">
+            <div class="shot-head">
+              <span>sat-tricks.com</span>
+              <span>Homepage Capture</span>
+            </div>
+            <img src="/assets/screenshots/sat-tricks-home.gif" alt="Screenshot of SAT Tricks homepage">
+            <div class="shot-note">Screenshot source: sat-tricks.com root experience.</div>
+          </article>
+          <article class="shot">
+            <div class="shot-head">
+              <span>sat-tricks.com/pricing</span>
+              <span>Pricing Capture</span>
+            </div>
+            <img src="/assets/screenshots/sat-tricks-pricing.gif" alt="Screenshot of SAT Tricks pricing page">
+            <div class="shot-note">Screenshot source: sat-tricks.com pricing experience.</div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>SAT Tricks landing + SAT Tricks app connected experience</span>
+      <div class="footer-links">
+        <a href="/tricks">SAT Tricks App</a>
+        <a href="/pricing">Pricing</a>
       </div>
-    </section>
+    </footer>
   </main>
 
   <script>
