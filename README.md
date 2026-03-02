@@ -129,7 +129,7 @@ Build writes these into static config files that the front end loads: `clerk-con
 
 ### Products and Payment Link
 
-1. In [Stripe Dashboard](https://dashboard.stripe.com) → **Products**, create a product (e.g. “SAT Tricks Pro”, $19.99/month).
+1. In [Stripe Dashboard](https://dashboard.stripe.com) → **Products**, create a product (e.g. “SAT Tricks Pro”, $9.99/month).
 2. **Payment Links** → Create a payment link for that product; copy the URL.
 3. Set `STRIPE_PAYMENT_LINK` in env (and optionally use test vs live links for test vs production).
 4. Set `STRIPE_SECRET_KEY` (e.g. `sk_test_...` for test, `sk_live_...` for production).
@@ -196,4 +196,3 @@ For preview, add `?x-vercel-protection-bypass=YOUR_TOKEN` to the webhook URL. En
 Ensure `POSTHOG_KEY` is set and build has run so `posthog-config.js` and `posthog-bundle.js` exist. Add the current domain in PostHog project settings.
 - **Assets 404 (e.g. `/styles.css`, `/app.js`)**  
 Serve the app from the project root (e.g. `vercel dev` or deploy to Vercel). The app uses root-relative paths; opening `index.html` via `file://` will not work.
-
