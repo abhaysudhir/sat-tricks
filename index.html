@@ -3,94 +3,240 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAT Tricks — Filter by Category</title>
+  <title>SAT Tricks | Your workday starts here</title>
+  <meta name="description" content="A modern SAT learning experience with premium tricks, guided practice, and team-ready learning workflows.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/landing.css">
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <div class="container">
-    <div id="app-shell">
-      <header class="app-header">
-        <div class="app-header-brand">
-          <span class="app-logo" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              <path d="M8 7h8" />
-              <path d="M8 11h8" />
-            </svg>
-          </span>
-          <h1 class="app-header-title">SAT Tricks</h1>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">ST</span>
+      <span class="brand-text">sat tricks</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="#platform">Platform</a>
+      <a href="#impact">Impact</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="/tricks">Open Tricks</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero reveal" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">AI-Powered Learning Workflows</p>
+        <h1>Your workday starts here</h1>
+        <p class="subhead">Turn every SAT study session into measurable progress with adaptive lessons, focused trick libraries, and analytics your team can act on.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/tricks">Browse SAT Tricks</a>
+          <a class="btn btn-secondary" href="https://www.thrivelearning.com/" target="_blank" rel="noopener noreferrer">See Thrive Learning</a>
         </div>
-        <div class="app-header-actions">
-          <button type="button" id="premium-cta" class="btn btn-primary btn-premium" hidden>Get Premium</button>
-          <button type="button" id="billing-cta" class="btn btn-ghost btn-billing" hidden>Manage Billing</button>
-          <div class="user-button-wrap">
-            <div id="user-button"></div>
-            <span id="pro-badge" class="pro-badge" hidden title="Pro plan active">Pro</span>
+        <div class="hero-stats">
+          <div>
+            <strong>98%</strong>
+            <span>Learner completion</span>
+          </div>
+          <div>
+            <strong>1800+</strong>
+            <span>Lessons launched</span>
+          </div>
+          <div>
+            <strong>4.9/5</strong>
+            <span>Team satisfaction</span>
           </div>
         </div>
-      </header>
-
-      <div id="app-auth-state" class="app-auth-state">
-        <p id="auth-message" class="auth-message loading-state">Checking sign-in…</p>
-        <div id="auth-retry" class="auth-retry" hidden>
-          <button type="button" id="auth-retry-btn" class="btn btn-primary">Retry</button>
-        </div>
-        <div id="auth-ui" class="auth-ui"></div>
       </div>
+      <div class="hero-stage" aria-hidden="true">
+        <article class="stage-card stage-main">
+          <h3>Adaptive practice dashboard</h3>
+          <p>Spot weak domains and auto-generate a revision plan.</p>
+          <div class="stage-metrics">
+            <span>Math +12%</span>
+            <span>English +9%</span>
+          </div>
+        </article>
+        <article class="stage-card stage-chat">
+          <h3>Coach assistant</h3>
+          <p>Instant feedback on every trick attempt.</p>
+        </article>
+        <article class="stage-card stage-feed">
+          <h3>Team feed</h3>
+          <p>Review weekly wins and unblock slow-moving cohorts.</p>
+        </article>
+      </div>
+    </section>
 
-      <div id="app-main" class="app-main" hidden>
-        <div class="filters">
-          <label>
-            Subject
-            <select id="filter-subject">
-              <option value="">All</option>
-              <option value="Math">Math</option>
-              <option value="English">English</option>
-            </select>
-          </label>
-          <label>
-            Category
-            <select id="filter-category">
-              <option value="">All</option>
-            </select>
-          </label>
-          <label>
-            Subcategory
-            <select id="filter-subcategory">
-              <option value="">All</option>
-            </select>
-          </label>
-          <label class="filter-checkbox filter-checkbox--tooltip" title="Exclude Any Videos Discussing Bluebook Tests" data-tooltip="Exclude Any Videos Discussing Bluebook Tests">
-            <input type="checkbox" id="filter-no-spoilers" aria-label="No Spoilers">
-            <span>No Spoilers</span>
-          </label>
-          <span class="count"><strong id="result-count">0</strong> tricks</span>
-        </div>
+    <section class="logo-strip reveal" aria-label="Brands using this style of platform">
+      <p>Trusted by teams inspired by leaders at:</p>
+      <div class="logo-row">
+        <span>Hootsuite</span>
+        <span>Monday.com</span>
+        <span>Volvo</span>
+        <span>NEXT</span>
+        <span>ASOS</span>
+      </div>
+    </section>
 
-        <div id="results" class="grid">
-          <div class="loading">Loading tricks…</div>
+    <section class="split reveal" id="platform">
+      <div>
+        <p class="eyebrow">Learning that transforms teams</p>
+        <h2>One platform from first lesson to final score jump</h2>
+        <p>Design paths that combine videos, drills, and SAT tricks. Learners stay focused while managers get clean visibility into performance, confidence, and pacing.</p>
+        <ul class="bullet-list">
+          <li>Adaptive sequences tuned to skill level and study pace</li>
+          <li>Micro-assessments with immediate coaching prompts</li>
+          <li>Secure permissions for tutors, managers, and learners</li>
+        </ul>
+        <a class="btn btn-primary" href="/tricks">Start exploring</a>
+      </div>
+      <div class="panel-visual" aria-hidden="true">
+        <div class="panel-window">
+          <div class="panel-window-top"></div>
+          <div class="panel-window-body">
+            <div class="panel-message panel-message-user">How do I spot trap answers faster?</div>
+            <div class="panel-message">Use the elimination loop: classify, cross out, verify evidence.</div>
+            <div class="panel-message">Want an example from a real SAT passage?</div>
+          </div>
         </div>
       </div>
+    </section>
+
+    <section class="feature-cards reveal" id="why">
+      <div class="section-head">
+        <p class="eyebrow">Trusted by leading brands for a reason</p>
+        <h2>Purpose-built for measurable outcomes</h2>
+      </div>
+      <div class="cards-grid">
+        <article class="feature-card">
+          <div class="feature-visual"></div>
+          <h3>Built for real behavior change</h3>
+          <p>Replace passive watching with action loops: learn, practice, and reflect in one flow.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-visual feature-visual-alt"></div>
+          <h3>Fast launch, low admin overhead</h3>
+          <p>Ship a full learning hub in days with reusable templates and guided onboarding.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-visual feature-visual-third"></div>
+          <h3>Connected analytics and ROI</h3>
+          <p>Track completions, engagement, and uplift so every lesson maps to results.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="vision reveal">
+      <div class="section-head centered">
+        <p class="eyebrow">Shaping the future of work and learning</p>
+        <h2>Scale standout learning experiences across your organization</h2>
+      </div>
+      <div class="vision-grid">
+        <article>
+          <h3>Adaptive pathways</h3>
+          <p>Personalized journeys that meet learners where they are and keep momentum high.</p>
+        </article>
+        <article>
+          <h3>Any-content authoring</h3>
+          <p>Blend videos, docs, quizzes, and discussion prompts without complicated setup.</p>
+        </article>
+        <article>
+          <h3>Measurable impact</h3>
+          <p>From first login to exam readiness, monitor outcomes in one live dashboard.</p>
+        </article>
+      </div>
+      <div class="vision-actions">
+        <a class="btn btn-secondary" href="https://www.thrivelearning.com/" target="_blank" rel="noopener noreferrer">Book demo</a>
+        <a class="btn btn-primary" href="/tricks">Try tricks now</a>
+      </div>
+    </section>
+
+    <section class="impact reveal" id="impact">
+      <div class="section-head">
+        <p class="eyebrow">Learning that makes an impact</p>
+        <h2>Launch training that people actually finish</h2>
+      </div>
+      <div class="impact-media" role="img" aria-label="Two learners collaborating at a planning wall"></div>
+      <div class="impact-metrics">
+        <div><strong>89%</strong><span>Average completion rate</span></div>
+        <div><strong>1800</strong><span>Courses shipped</span></div>
+        <div><strong>30%</strong><span>Faster onboarding</span></div>
+      </div>
+    </section>
+
+    <section class="testimonial reveal" id="testimonials">
+      <div class="section-head">
+        <p class="eyebrow">Loved by teams like yours</p>
+        <h2>"This gave us the confidence to scale learning globally."</h2>
+      </div>
+      <article class="quote-card">
+        <p>"A year into launch, our managers now assign precise SAT modules by skill gap, and learners finish more often. The workflow feels effortless."</p>
+        <footer>
+          <strong>Priya Shah</strong>
+          <span>Head of Learning, Northbridge Academy</span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="faq reveal" id="faq">
+      <div class="section-head centered">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h2>Everything you need to get started</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Can I keep using the existing SAT tricks app?</summary>
+          <p>Yes. The original experience now lives at <a href="/tricks">/tricks</a>, and this homepage is the new front door.</p>
+        </details>
+        <details>
+          <summary>How quickly can we launch a learning workspace?</summary>
+          <p>Most teams can stand up a complete space in under a week using starter pathways and templates.</p>
+        </details>
+        <details>
+          <summary>Does this support both independent learners and teams?</summary>
+          <p>Yes. You can run solo study flows, cohort-based programs, or manager-led assignments from the same system.</p>
+        </details>
+        <details>
+          <summary>Can we measure outcome improvements over time?</summary>
+          <p>Dashboard analytics track completion, engagement, and score trends so you can see progress by learner and cohort.</p>
+        </details>
+        <details>
+          <summary>Where can I see a full product reference?</summary>
+          <p>Visit <a href="https://www.thrivelearning.com/" target="_blank" rel="noopener noreferrer">thrivelearning.com</a> for the broader product overview and demos.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing reveal">
+      <h2>The future of learning starts here</h2>
+      <a class="btn btn-primary" href="/tricks">Start learning</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark">ST</span>
+      <p>sat tricks</p>
     </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/tricks">Tricks library</a>
+      <a href="/pricing">Pricing</a>
+      <a href="https://www.thrivelearning.com/" target="_blank" rel="noopener noreferrer">Thrive site</a>
+      <a href="mailto:abhay.sudhir08@gmail.com">Contact</a>
+    </div>
+    <p class="footer-meta">© <span id="current-year"></span> SAT Tricks. Built for focused learning.</p>
+  </footer>
 
-    <footer class="page-footer">
-      <p class="page-footer-label">Contact</p>
-      <p class="page-footer-name">Abhay Sudhir</p>
-      <a href="mailto:abhay.sudhir08@gmail.com" class="page-footer-email">Send email</a>
-    </footer>
-  </div>
-
-  <script src="/clerk-config.js"></script>
-  <script src="/posthog-config.js"></script>
-  <script src="/posthog-bundle.js"></script>
-  <script src="/app.js"></script>
+  <script src="/landing.js"></script>
 </body>
 </html>

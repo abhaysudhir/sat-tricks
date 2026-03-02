@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAT Tricks — Filter by Category</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div id="app-shell">
+      <header class="app-header">
+        <div class="app-header-brand">
+          <span class="app-logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M8 7h8" />
+              <path d="M8 11h8" />
+            </svg>
+          </span>
+          <h1 class="app-header-title">SAT Tricks</h1>
+        </div>
+        <div class="app-header-actions">
+          <a href="/" class="btn btn-ghost">Home</a>
+          <button type="button" id="premium-cta" class="btn btn-primary btn-premium" hidden>Get Premium</button>
+          <button type="button" id="billing-cta" class="btn btn-ghost btn-billing" hidden>Manage Billing</button>
+          <div class="user-button-wrap">
+            <div id="user-button"></div>
+            <span id="pro-badge" class="pro-badge" hidden title="Pro plan active">Pro</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="app-auth-state" class="app-auth-state">
+        <p id="auth-message" class="auth-message loading-state">Checking sign-in…</p>
+        <div id="auth-retry" class="auth-retry" hidden>
+          <button type="button" id="auth-retry-btn" class="btn btn-primary">Retry</button>
+        </div>
+        <div id="auth-ui" class="auth-ui"></div>
+      </div>
+
+      <div id="app-main" class="app-main" hidden>
+        <div class="filters">
+          <label>
+            Subject
+            <select id="filter-subject">
+              <option value="">All</option>
+              <option value="Math">Math</option>
+              <option value="English">English</option>
+            </select>
+          </label>
+          <label>
+            Category
+            <select id="filter-category">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label>
+            Subcategory
+            <select id="filter-subcategory">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label class="filter-checkbox filter-checkbox--tooltip" title="Exclude Any Videos Discussing Bluebook Tests" data-tooltip="Exclude Any Videos Discussing Bluebook Tests">
+            <input type="checkbox" id="filter-no-spoilers" aria-label="No Spoilers">
+            <span>No Spoilers</span>
+          </label>
+          <span class="count"><strong id="result-count">0</strong> tricks</span>
+        </div>
+
+        <div id="results" class="grid">
+          <div class="loading">Loading tricks…</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <p class="page-footer-label">Contact</p>
+      <p class="page-footer-name">Abhay Sudhir</p>
+      <a href="mailto:abhay.sudhir08@gmail.com" class="page-footer-email">Send email</a>
+    </footer>
+  </div>
+
+  <script src="/clerk-config.js"></script>
+  <script src="/posthog-config.js"></script>
+  <script src="/posthog-bundle.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
