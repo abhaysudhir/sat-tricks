@@ -104,16 +104,17 @@ export default async function handler(req, res) {
         const session = event.data.object;
         console.log('[Webhook] Checkout completed:', session.id);
 
-        if (session.mode === 'subscription' && session.customer_email) {
-          const user = await findClerkUserByEmail(session.customer_email);
+        const email = session.customer_email || session.customer_details?.email;
+        if (email) {
+          const user = await findClerkUserByEmail(email);
           if (user) {
             await updateUserPremiumStatus(user.id, true, {
               customerId: session.customer,
               subscriptionId: session.subscription,
-              status: 'active',
+              status: session.mode === 'subscription' ? 'active' : 'lifetime',
             });
           } else {
-            console.warn('[Webhook] No Clerk user found for email:', session.customer_email);
+            console.warn('[Webhook] No Clerk user found for email:', email);
           }
         }
         break;
