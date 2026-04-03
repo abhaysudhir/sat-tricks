@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-zinc-950">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — SAT Tricks</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Satoshi', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] },
+          colors: { accent: '#3B82F6' },
+          boxShadow: { glass: 'inset 0 1px 0 rgba(255,255,255,0.1)' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { color: #f4f4f5; overflow-x: hidden; margin: 0; }
+    body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.03; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
+    #clerk-auth [class*="header"] { display: none; }
+  </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="antialiased min-h-[100dvh] flex flex-col items-center justify-center p-6 selection:bg-zinc-800 selection:text-white">
+  <div class="w-full max-w-md bg-zinc-900/40 backdrop-blur-xl border border-white/10 shadow-glass rounded-[2.5rem] p-10 flex flex-col items-center text-center relative z-10">
+    <a href="/" class="font-bold text-lg tracking-tight text-white flex items-center gap-3 mb-8">
+      <div class="w-2 h-2 bg-white"></div> SAT Tricks
+    </a>
+    <h1 class="text-3xl font-bold tracking-tight text-white mb-2">Welcome back</h1>
+    <p class="text-zinc-400 mb-8">Don't have an account? <a href="/sign-up" class="text-white hover:text-accent transition-colors font-medium">Sign up</a></p>
+    <div id="clerk-auth" class="w-full min-h-[300px] flex justify-center">
+      <p class="text-zinc-500 font-mono text-sm uppercase flex items-center gap-2 animate-pulse"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Loading...</p>
+    </div>
+  </div>
+
+  <script src="/clerk-config.js"></script>
+  <script src="/posthog-config.js"></script>
+  <script src="/posthog-bundle.js"></script>
+  <script>
+    function decodeBase64Url(value) {
+      const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+      return atob(padded);
+    }
+    function getFrontendApiFromPublishableKey(key) {
+      const parts = key.split('_');
+      if (parts.length < 3) return null;
+      try {
+        const decoded = decodeBase64Url(parts.slice(2).join('_'));
+        return decoded.replace(/\$/g, '').trim() || null;
+      } catch { return null; }
+    }
+    async function init() {
+      const publishableKey = window.CLERK_PUBLISHABLE_KEY;
+      if (!publishableKey) return;
+      const frontendApi = getFrontendApiFromPublishableKey(publishableKey);
+      if (!frontendApi) return;
+      const script = document.createElement('script');
+      script.src = `https://${frontendApi}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`;
+      script.crossOrigin = 'anonymous';
+      script.setAttribute('data-clerk-publishable-key', publishableKey);
+      script.async = true;
+      script.onload = async () => {
+        if (!window.Clerk) return;
+        await window.Clerk.load({
+          appearance: {
+            variables: { colorBackground: '#09090b', colorPrimary: '#3B82F6', colorText: '#ffffff' }
+          }
+        });
+        if (window.Clerk.user) { window.location.href = '/tricks'; return; }
+        const el = document.getElementById('clerk-auth');
+        el.innerHTML = '';
+        window.Clerk.mountSignIn(el, { afterSignInUrl: '/tricks', signUpUrl: '/sign-up' });
+      };
+      document.head.appendChild(script);
+    }
+    init();
+  </script>
+</body>
+</html>
