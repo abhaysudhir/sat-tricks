@@ -145,7 +145,7 @@
     function computeIsPremium(metaValue) { return metaValue === true || (typeof metaValue === 'string' && metaValue.toLowerCase() === 'true'); }
     function normalizeMetadataString(value) { if (typeof value !== 'string') return null; const trimmed = value.trim(); return trimmed ? trimmed : null; }
     function buildPaymentLink(user) {
-      const baseLink = (STRIPE_PAYMENT_LINK || '').trim();
+      const baseLink = (STRIPE_PAYMENT_LINK || 'https://buy.stripe.com/bJedRb2GCeRd2Jk1degw001').trim();
       if (!baseLink) return '#';
       const email = user?.primaryEmailAddress?.emailAddress;
       if (!email) return baseLink;
@@ -209,7 +209,7 @@
     async function openCheckout(button) {
       if (button) { button.disabled = true; button.textContent = 'Opening…'; }
       try {
-        const url = await requestCheckoutUrl();
+        const url = buildPaymentLink(window.Clerk?.user);
         window.location.href = url;
       } catch (error) {
         alert(error.message);
