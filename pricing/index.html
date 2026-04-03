@@ -194,6 +194,28 @@
       if (!data.url) throw new Error('No portal URL returned');
       return data.url;
     }
+    async function requestCheckoutUrl() {
+      if (!window.Clerk?.session) { const e = new Error('Not signed in'); e.status = 401; throw e; }
+      const token = await window.Clerk.session.getToken();
+      if (!token) { const e = new Error('Not signed in'); e.status = 401; throw e; }
+      const response = await fetch('/api/stripe/checkout', {
+        method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) { const e = new Error(typeof data.error === 'string' ? data.error : 'Failed to start checkout'); e.status = response.status; throw e; }
+      if (!data.url) throw new Error('No checkout URL returned');
+      return data.url;
+    }
+    async function openCheckout(button) {
+      if (button) { button.disabled = true; button.textContent = 'Opening…'; }
+      try {
+        const url = await requestCheckoutUrl();
+        window.location.href = url;
+      } catch (error) {
+        alert(error.message);
+        if (button) { button.disabled = false; button.textContent = 'Subscribe Now'; }
+      }
+    }
     async function openManageSubscription(options = {}) {
       const { button = null, errorEl = null } = options;
       if (errorEl) { errorEl.hidden = true; errorEl.textContent = ''; }
@@ -211,8 +233,16 @@
       const publishableKey = window.CLERK_PUBLISHABLE_KEY;
       const subscribeBtn = document.getElementById('subscribe-btn');
       const container = document.getElementById('subscribe-container');
-      subscribeBtn.href = (STRIPE_PAYMENT_LINK || '#').trim() || '#';
-      subscribeBtn.addEventListener('click', () => capture('subscribe_clicked', { source: 'pricing_page' }));
+      subscribeBtn.href = '#';
+      subscribeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        capture('subscribe_clicked', { source: 'pricing_page' });
+        if (!window.Clerk?.isSignedIn) {
+          window.location.href = '/log-in';
+          return;
+        }
+        openCheckout(subscribeBtn);
+      });
       if (!publishableKey) return;
       try {
         await loadClerkSdk(publishableKey);
@@ -225,24 +255,26 @@
           const user = window.Clerk.user;
           const billingState = getBillingState(user);
           syncPosthogIdentity(user, billingState);
-          const paymentLink = buildPaymentLink(user);
-          subscribeBtn.href = paymentLink;
+          
           if (billingState.isPremium || billingState.hasStripeCustomer) {
             const summary = getBillingSummary(billingState);
-            const showResumeAction = !billingState.isPremium && paymentLink !== '#';
+            const showResumeAction = !billingState.isPremium;
             container.innerHTML = `
               <div class="mt-4 p-6 bg-zinc-900/50 rounded-2xl border border-white/5 text-left">
                 <p class="font-bold text-lg mb-1 ${summary.toneClass}">${summary.title}</p>
                 <p class="text-zinc-400 text-sm mb-6">${summary.description}</p>
                 <div class="flex flex-col gap-3">
                   <button id="manage-subscription-btn" class="w-full py-3 rounded-full bg-white text-black font-bold hover:bg-zinc-200 transition-colors" type="button">Manage Billing</button>
-                  ${showResumeAction ? `<a href="${paymentLink}" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-colors text-center inline-flex justify-center" target="_blank" rel="noopener">Start / Resume</a>` : ''}
+                  ${showResumeAction ? `<button id="resume-subscription-btn" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-colors text-center inline-flex justify-center" type="button">Start / Resume</button>` : ''}
                 </div>
                 <p id="manage-subscription-error" class="text-amber-500 text-sm mt-3 text-center" hidden></p>
               </div>`;
             const manageBtn = document.getElementById('manage-subscription-btn');
             const manageErrorEl = document.getElementById('manage-subscription-error');
             manageBtn?.addEventListener('click', (e) => { e.preventDefault(); capture('manage_billing_clicked', { source: 'pricing_page' }); openManageSubscription({ button: manageBtn, errorEl: manageErrorEl }); });
+            
+            const resumeBtn = document.getElementById('resume-subscription-btn');
+            resumeBtn?.addEventListener('click', (e) => { e.preventDefault(); capture('resume_billing_clicked', { source: 'pricing_page' }); openCheckout(resumeBtn); });
           }
         } else { syncPosthogIdentity(null); }
       } catch (e) { console.error('Init error:', e); }
