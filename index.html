@@ -1,96 +1,547 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth bg-zinc-950">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAT Tricks — Filter by Category</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Tricks — The Pattern Machine</title>
+    <!-- Fonts -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Satoshi', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              zinc: {
+                950: '#09090b',
+                900: '#18181b',
+                800: '#27272a',
+                400: '#a1a1aa',
+              },
+              accent: '#3B82F6',
+            },
+            boxShadow: {
+              glass: 'inset 0 1px 0 rgba(255,255,255,0.1)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Global CSS -->
+    <style>
+      body {
+        margin: 0;
+        color: #f4f4f5;
+        overflow-x: hidden;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.03;
+        background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      /* Clean scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #09090b;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3f3f46;
+      }
+    </style>
+
+    <!-- React, ReactDOM, Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
-<body>
-  <div class="container">
-    <div id="app-shell">
-      <header class="app-header">
-        <div class="app-header-brand">
-          <span class="app-logo" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              <path d="M8 7h8" />
-              <path d="M8 11h8" />
-            </svg>
-          </span>
-          <h1 class="app-header-title">SAT Tricks</h1>
-        </div>
-        <div class="app-header-actions">
-          <button type="button" id="premium-cta" class="btn btn-primary btn-premium" hidden>Get Premium</button>
-          <button type="button" id="billing-cta" class="btn btn-ghost btn-billing" hidden>Manage Billing</button>
-          <div class="user-button-wrap">
-            <div id="user-button"></div>
-            <span id="pro-badge" class="pro-badge" hidden title="Pro plan active">Pro</span>
+<body class="antialiased selection:bg-zinc-800 selection:text-white">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Premium Inline SVGs ---
+        const PlayIcon = () => (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M6 4v16l14-8z" />
+          </svg>
+        );
+
+        const ArrowRightIcon = () => (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        );
+
+        const CheckIcon = ({ className }) => (
+          <svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        );
+
+        // --- Glass Container Primitive ---
+        const GlassPanel = ({ children, className = "" }) => (
+          <div className={`bg-zinc-900/40 backdrop-blur-xl border border-white/10 shadow-glass rounded-[2rem] ${className}`}>
+            {children}
           </div>
-        </div>
-      </header>
+        );
 
-      <div id="app-auth-state" class="app-auth-state">
-        <p id="auth-message" class="auth-message loading-state">Checking sign-in…</p>
-        <div id="auth-retry" class="auth-retry" hidden>
-          <button type="button" id="auth-retry-btn" class="btn btn-primary">Retry</button>
-        </div>
-        <div id="auth-ui" class="auth-ui"></div>
-      </div>
+        // --- Components ---
+        const Navbar = () => {
+          const [scrolled, setScrolled] = useState(false);
 
-      <div id="app-main" class="app-main" hidden>
-        <div class="filters">
-          <label>
-            Subject
-            <select id="filter-subject">
-              <option value="">All</option>
-              <option value="Math">Math</option>
-              <option value="English">English</option>
-            </select>
-          </label>
-          <label>
-            Category
-            <select id="filter-category">
-              <option value="">All</option>
-            </select>
-          </label>
-          <label>
-            Subcategory
-            <select id="filter-subcategory">
-              <option value="">All</option>
-            </select>
-          </label>
-          <label class="filter-checkbox filter-checkbox--tooltip" title="Exclude Any Videos Discussing Bluebook Tests" data-tooltip="Exclude Any Videos Discussing Bluebook Tests">
-            <input type="checkbox" id="filter-no-spoilers" aria-label="No Spoilers">
-            <span>No Spoilers</span>
-          </label>
-          <span class="count"><strong id="result-count">0</strong> tricks</span>
-        </div>
+          useEffect(() => {
+            const handleScroll = () => setScrolled(window.scrollY > 20);
+            window.addEventListener('scroll', handleScroll);
+            return () => window.removeEventListener('scroll', handleScroll);
+          }, []);
 
-        <div id="results" class="grid">
-          <div class="loading">Loading tricks…</div>
-        </div>
-      </div>
-    </div>
+          return (
+            <nav className="fixed top-0 w-full z-50 transition-all duration-300 px-6 py-4 pointer-events-none">
+              <div className={`max-w-[1400px] mx-auto flex items-center justify-between transition-all duration-300 pointer-events-auto ${scrolled ? 'py-3 px-6 bg-zinc-900/60 backdrop-blur-md border border-white/5 rounded-full shadow-glass' : 'py-4 px-2'}`}>
+                <div className="font-bold text-lg tracking-tight text-white flex items-center gap-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="w-6 h-6 rounded-md border border-white/10 flex-shrink-0">
+                  <rect width="100" height="100" fill="#09090b"/>
+                  <path d="M 25 25 V 50 H 50 L 75 25 M 50 50 V 75 H 75" stroke="#3B82F6" strokeWidth="4" fill="none" strokeLinejoin="round" strokeLinecap="round"/>
+                  <circle cx="25" cy="25" r="4" fill="#3B82F6"/><circle cx="50" cy="25" r="4" fill="#f4f4f5" fillOpacity="0.2"/><circle cx="75" cy="25" r="4" fill="#3B82F6"/><circle cx="25" cy="50" r="4" fill="#3B82F6"/><circle cx="50" cy="50" r="4" fill="#3B82F6"/><circle cx="75" cy="50" r="4" fill="#f4f4f5" fillOpacity="0.2"/><circle cx="25" cy="75" r="4" fill="#f4f4f5" fillOpacity="0.2"/><circle cx="50" cy="75" r="4" fill="#3B82F6"/><circle cx="75" cy="75" r="4" fill="#3B82F6"/>
+                </svg>
+                  SAT Tricks
+                </div>
+                <div className="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+                  <a href="#how" className="hover:text-white transition-colors">Methodology</a>
+                  <a href="#bento" className="hover:text-white transition-colors">Library</a>
+                  <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
+                </div>
+                <a href="/log-in" className="bg-white text-black hover:bg-zinc-200 text-sm font-bold px-5 py-2.5 rounded-full transition-colors flex items-center gap-2">
+                  Access Library
+                </a>
+              </div>
+            </nav>
+          );
+        };
 
-    <footer class="page-footer">
-      <p class="page-footer-label">Contact</p>
-      <p class="page-footer-name">Abhay Sudhir</p>
-      <a href="mailto:abhay.sudhir08@gmail.com" class="page-footer-email">Send email</a>
-    </footer>
-  </div>
+        const HeroInteractiveArtifact = () => {
+          const listRef = useRef(null);
+          
+          useEffect(() => {
+            const ctx = gsap.context(() => {
+              gsap.fromTo(".artifact-item", 
+                { x: 50, opacity: 0 },
+                { x: 0, opacity: 1, stagger: 0.15, duration: 1, ease: "power3.out", delay: 0.8 }
+              );
+              
+              // Perpetual slow drift
+              gsap.to(listRef.current, {
+                y: -20,
+                duration: 4,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+              });
+            }, listRef);
+            return () => ctx.revert();
+          }, []);
 
-  <script src="/clerk-config.js"></script>
-  <script src="/posthog-config.js"></script>
-  <script src="/posthog-bundle.js"></script>
-  <script src="/app.js"></script>
+          const tricks = [
+            { id: "TRK-091", title: "The Backdoor Solve", cat: "Algebra", time: "2:14" },
+            { id: "TRK-042", title: "Comma Splice Trap", cat: "Grammar", time: "0:45" },
+            { id: "TRK-118", title: "Dual Passage Anchor", cat: "Reading", time: "5:30" },
+            { id: "TRK-012", title: "Desmos Intersect", cat: "Systems", time: "1:15" },
+          ];
+
+          return (
+            <div ref={listRef} className="absolute inset-0 flex flex-col gap-4 justify-center pl-10 border-l border-white/5">
+              {tricks.map((trick, i) => (
+                <GlassPanel key={i} className="artifact-item p-5 flex items-center justify-between group hover:bg-zinc-800/50 transition-colors cursor-pointer w-[110%] -ml-[10%]">
+                  <div className="flex flex-col gap-1">
+                    <div className="font-mono text-[10px] text-zinc-500">{trick.id} // {trick.cat}</div>
+                    <div className="font-bold text-white tracking-tight">{trick.title}</div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-zinc-400">{trick.time}</span>
+                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+                      <PlayIcon />
+                    </div>
+                  </div>
+                </GlassPanel>
+              ))}
+            </div>
+          );
+        };
+
+        const Hero = () => {
+          const textRefs = useRef([]);
+          const containerRef = useRef(null);
+
+          useEffect(() => {
+            const ctx = gsap.context(() => {
+              gsap.fromTo(textRefs.current,
+                { y: 40, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: "power4.out", delay: 0.2 }
+              );
+            }, containerRef);
+            return () => ctx.revert();
+          }, []);
+
+          return (
+            <section ref={containerRef} className="relative w-full min-h-[100dvh] flex items-center pt-24 px-6 overflow-hidden">
+              <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                {/* Left Content (Asymmetric) */}
+                <div className="lg:col-span-7 flex flex-col items-start z-10">
+                  <div ref={el => textRefs.current[0] = el} className="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-8 border border-white/10 px-3 py-1 rounded-full flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
+                    140+ Tricks
+                  </div>
+                  
+                  <h1 ref={el => textRefs.current[1] = el} className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter leading-[0.95] text-white mb-6">
+                    The SAT has patterns. <br/>
+                    <span className="text-zinc-500">We mapped them.</span>
+                  </h1>
+                  
+                  <p ref={el => textRefs.current[2] = el} className="text-lg md:text-xl text-zinc-400 max-w-[45ch] leading-relaxed mb-10">
+                    Sort by what you want to learn. Find the trick. Watch, and improve. Bypass the filler and achieve your dream SAT score.
+                  </p>
+                  
+                  <div ref={el => textRefs.current[3] = el} className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                    <a href="/sign-up" className="w-full sm:w-auto bg-white text-black font-bold px-8 py-4 rounded-full transition-transform hover:scale-[0.98] flex items-center justify-center gap-3">
+                      Start Free (40 Tricks)
+                      <ArrowRightIcon />
+                    </a>
+                    <a href="#pricing" className="w-full sm:w-auto bg-transparent border border-white/10 text-white font-medium px-8 py-4 rounded-full transition-colors hover:bg-white/5 text-center block leading-10">
+                      View Full Arsenal
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right Content - Visual Artifacts */}
+                <div className="lg:col-span-5 relative h-[600px] hidden lg:block">
+                  <HeroInteractiveArtifact />
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const HowItWorks = () => {
+          const sectionRef = useRef(null);
+
+          useEffect(() => {
+            const ctx = gsap.context(() => {
+              const elements = gsap.utils.toArray('.method-step');
+              elements.forEach((el, i) => {
+                gsap.fromTo(el,
+                  { opacity: 0, y: 40 },
+                  {
+                    opacity: 1, y: 0, duration: 1, ease: "power3.out",
+                    scrollTrigger: {
+                      trigger: el,
+                      start: "top 85%",
+                    }
+                  }
+                );
+              });
+            }, sectionRef);
+            return () => ctx.revert();
+          }, []);
+
+          return (
+            <section id="how" ref={sectionRef} className="w-full py-32 px-6">
+              <div className="max-w-[1400px] mx-auto">
+                <div className="mb-20 max-w-2xl">
+                  <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">Methodology</h2>
+                  <p className="text-zinc-400 text-lg leading-relaxed">We stripped away the noise. No 20-minute theory lectures. Find your weakness, watch the shortcut, and move on.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-y-16 gap-x-24 relative">
+                  {/* Subtle connecting line */}
+                  <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent -translate-x-1/2"></div>
+
+                  <div className="method-step md:text-right md:pr-12 md:col-start-1 mt-0">
+                    <div className="font-mono text-accent text-sm mb-4">Phase 01</div>
+                    <h3 className="text-2xl font-bold text-white mb-3">Diagnose & Filter</h3>
+                    <p className="text-zinc-400 leading-relaxed max-w-sm ml-auto">Isolate the exact subcategory where you bleed points. Filter the library down to the specific mechanics you need to fix.</p>
+                  </div>
+
+                  <div className="method-step md:pl-12 md:col-start-2 md:mt-32">
+                    <div className="font-mono text-accent text-sm mb-4">Phase 02</div>
+                    <h3 className="text-2xl font-bold text-white mb-3">Surgical Strike</h3>
+                    <p className="text-zinc-400 leading-relaxed max-w-sm">Every entry launches a video explicitly at the timestamp of the trick. You watch the application instantly.</p>
+                  </div>
+
+                  <div className="method-step md:text-right md:pr-12 md:col-start-1 md:mt-16">
+                    <div className="font-mono text-accent text-sm mb-4">Phase 03</div>
+                    <h3 className="text-2xl font-bold text-white mb-3">Execution</h3>
+                    <p className="text-zinc-400 leading-relaxed max-w-sm ml-auto">Apply the pattern to your next practice test. Our "No Spoilers" toggle ensures you never accidentally view a Bluebook answer key.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const BentoGrid = () => {
+          const sectionRef = useRef(null);
+          
+          // Perpetual Typewriter State
+          const [typedText, setTypedText] = useState("");
+          const trickNames = ["Loading: The Backdoor Solve...", "Fetching: Comma Splice Trap...", "Querying: Dual Passage Anchor..."];
+          const [trickIdx, setTrickIdx] = useState(0);
+
+          // Progress Bar Ref
+          const progressRef = useRef(null);
+
+          useEffect(() => {
+            // Typewriter
+            let charIdx = 0;
+            let isDeleting = false;
+            let typeTimeout;
+
+            const type = () => {
+              const currentWord = trickNames[trickIdx];
+              if (isDeleting) {
+                setTypedText(currentWord.substring(0, charIdx - 1));
+                charIdx--;
+              } else {
+                setTypedText(currentWord.substring(0, charIdx + 1));
+                charIdx++;
+              }
+              let typeSpeed = isDeleting ? 20 : 80;
+              if (!isDeleting && charIdx === currentWord.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+              } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                setTrickIdx(prev => (prev + 1) % trickNames.length);
+                typeSpeed = 500;
+              }
+              typeTimeout = setTimeout(type, typeSpeed);
+            };
+            typeTimeout = setTimeout(type, 100);
+
+            // Progress Bar Loop
+            const ctx = gsap.context(() => {
+              gsap.to(progressRef.current, {
+                width: "85%",
+                duration: 3,
+                ease: "power1.inOut",
+                repeat: -1,
+                yoyo: true,
+                repeatDelay: 0.5
+              });
+            }, sectionRef);
+
+            return () => {
+              clearTimeout(typeTimeout);
+              ctx.revert();
+            };
+          }, [trickIdx]);
+
+          return (
+            <section id="bento" ref={sectionRef} className="w-full py-32 px-6">
+              <div className="max-w-[1400px] mx-auto">
+                <div className="mb-16">
+                  <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">The Interface</h2>
+                  <p className="text-zinc-400 text-lg">A data-dense environment built for rapid strategy acquisition.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[300px]">
+                  
+                  {/* Card 1: Telemetry */}
+                  <GlassPanel className="md:col-span-8 p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div className="flex justify-between items-start">
+                      <div className="font-mono text-xs text-zinc-500 uppercase">Live Telemetry</div>
+                      <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
+                    </div>
+                    <div className="font-mono text-xl md:text-2xl text-white z-10">
+                      <span className="text-zinc-600 mr-4">&gt;</span>
+                      {typedText}
+                      <span className="inline-block w-3 h-6 bg-white ml-1 align-middle animate-pulse"></span>
+                    </div>
+                    <div className="absolute bottom-0 right-0 p-8 opacity-[0.03] font-bold text-9xl tracking-tighter pointer-events-none -mb-12 -mr-12">
+                      140+
+                    </div>
+                  </GlassPanel>
+
+                  {/* Card 2: Filter Tags */}
+                  <div className="md:col-span-4 flex flex-col gap-6">
+                    <GlassPanel className="flex-1 p-8 flex flex-col justify-between">
+                      <div className="font-mono text-xs text-zinc-500 uppercase mb-6">Taxonomy</div>
+                      <div className="flex flex-wrap gap-2">
+                        {["Algebra", "Geometry", "Grammar", "Reading"].map((tag, i) => (
+                          <div key={tag} className={`px-3 py-1.5 rounded-md font-mono text-xs border transition-colors ${i === 2 ? 'bg-white text-black border-white' : 'bg-transparent text-zinc-400 border-white/10 hover:border-white/30'}`}>
+                            {tag}
+                          </div>
+                        ))}
+                      </div>
+                    </GlassPanel>
+                  </div>
+
+                  {/* Card 3: Video Player Mock */}
+                  <GlassPanel className="md:col-span-5 p-8 flex flex-col justify-between">
+                    <div className="font-mono text-xs text-zinc-500 uppercase mb-4">Timestamp Extraction</div>
+                    <div className="w-full bg-zinc-950 rounded-xl p-2 border border-white/5 relative">
+                      <div className="w-full h-32 bg-zinc-900 rounded-lg flex items-center justify-center cursor-pointer group">
+                        <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center pl-1 text-black group-hover:scale-110 transition-transform">
+                          <PlayIcon />
+                        </div>
+                      </div>
+                      <div className="mt-4 px-2 pb-2">
+                        <div className="flex justify-between font-mono text-[10px] text-zinc-500 mb-2">
+                          <span>0:00</span>
+                          <span className="text-white">2:34</span>
+                          <span>4:15</span>
+                        </div>
+                        <div className="w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+                          <div ref={progressRef} className="h-full bg-white w-[10%]"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </GlassPanel>
+
+                  {/* Card 4: Architecture */}
+                  <GlassPanel className="md:col-span-7 p-8 flex flex-col justify-center">
+                    <h3 className="text-2xl font-bold text-white mb-4">Engineered for speed.</h3>
+                    <p className="text-zinc-400 leading-relaxed max-w-lg">
+                      Our architecture avoids heavy page loads. Everything is filterable locally. We store the strategies, you access the shortcuts instantly.
+                    </p>
+                    <div className="mt-8 flex items-center gap-6 border-t border-white/10 pt-6">
+                      <div className="flex flex-col">
+                        <span className="font-mono text-2xl text-white">0</span>
+                        <span className="font-mono text-xs text-zinc-500">Spoilers</span>
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="font-mono text-2xl text-white">8</span>
+                        <span className="font-mono text-xs text-zinc-500">Domains</span>
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="font-mono text-2xl text-white">100%</span>
+                        <span className="font-mono text-xs text-zinc-500">Signal</span>
+                      </div>
+                    </div>
+                  </GlassPanel>
+
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const Pricing = () => {
+          return (
+            <section id="pricing" className="w-full py-32 px-6">
+              <div className="max-w-[1400px] mx-auto border-t border-white/10 pt-32">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                  
+                  <div>
+                    <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">Zero Subscriptions.</h2>
+                    <p className="text-xl text-zinc-400 mb-10 max-w-md leading-relaxed">
+                      Start with 40 core mechanics for free. Unlock the entire database permanently with a single transaction.
+                    </p>
+                    
+                    <div className="space-y-6 max-w-md">
+                      <div className="flex items-start gap-4">
+                        <div className="mt-1"><CheckIcon className="text-white" /></div>
+                        <div>
+                          <div className="font-bold text-white">Lifetime Access</div>
+                          <div className="text-sm text-zinc-500">One payment. Updates included.</div>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-4">
+                        <div className="mt-1"><CheckIcon className="text-white" /></div>
+                        <div>
+                          <div className="font-bold text-white">Complete Library</div>
+                          <div className="text-sm text-zinc-500">140+ targeted strategies across all sections.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <GlassPanel className="p-10 relative md:ml-auto w-full max-w-md">
+                    <div className="font-mono text-xs text-zinc-500 uppercase mb-4">Full Access</div>
+                    <div className="text-6xl font-bold tracking-tight text-white mb-2">$19</div>
+                    <div className="font-mono text-sm text-zinc-400 mb-10">/ ONE-TIME</div>
+                    
+                    <a href="/sign-up" className="w-full py-4 rounded-full bg-white text-black font-bold hover:bg-zinc-200 transition-colors mb-6 block text-center">
+                      Unlock Arsenal
+                    </a>
+                    <a href="/sign-up" className="w-full py-4 rounded-full border border-white/10 text-white font-medium hover:bg-white/5 transition-colors block text-center">
+                      Start Free (40 Tricks)
+                    </a>
+                  </GlassPanel>
+
+                </div>
+              </div>
+            </section>
+          );
+        };
+
+        const Footer = () => {
+          return (
+            <footer className="w-full border-t border-white/5 bg-zinc-950 py-12 px-6">
+              <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div className="font-bold text-lg tracking-tight text-white flex items-center gap-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" className="w-6 h-6 rounded-md border border-white/10 flex-shrink-0">
+                  <rect width="100" height="100" fill="#09090b"/>
+                  <path d="M 25 25 V 50 H 50 L 75 25 M 50 50 V 75 H 75" stroke="#3B82F6" strokeWidth="4" fill="none" strokeLinejoin="round" strokeLinecap="round"/>
+                  <circle cx="25" cy="25" r="4" fill="#3B82F6"/><circle cx="50" cy="25" r="4" fill="#f4f4f5" fillOpacity="0.2"/><circle cx="75" cy="25" r="4" fill="#3B82F6"/><circle cx="25" cy="50" r="4" fill="#3B82F6"/><circle cx="50" cy="50" r="4" fill="#3B82F6"/><circle cx="75" cy="50" r="4" fill="#f4f4f5" fillOpacity="0.2"/><circle cx="25" cy="75" r="4" fill="#f4f4f5" fillOpacity="0.2"/><circle cx="50" cy="75" r="4" fill="#3B82F6"/><circle cx="75" cy="75" r="4" fill="#3B82F6"/>
+                </svg>
+                  SAT Tricks
+                </div>
+                
+                <div className="font-mono text-xs text-zinc-600">
+                  Built for the serious. &copy; {new Date().getFullYear()}
+                </div>
+              </div>
+            </footer>
+          );
+        };
+
+        const App = () => {
+          return (
+            <div className="font-sans selection:bg-zinc-800 selection:text-white">
+              <Navbar />
+              <Hero />
+              <HowItWorks />
+              <BentoGrid />
+              <Pricing />
+              <Footer />
+            </div>
+          );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
 </body>
-</html>
+</html></html>

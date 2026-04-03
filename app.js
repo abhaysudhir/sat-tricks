@@ -761,64 +761,64 @@ async function initClerk() {
   await window.Clerk.load({
     appearance: {
       variables: {
-        colorBackground: '#18181c',
-        colorForeground: '#e8e8ec',
-        colorInput: '#0f0f12',
-        colorInputForeground: '#e8e8ec',
+        colorBackground: '#18181b',
+        colorForeground: '#fafafa',
+        colorInput: '#09090b',
+        colorInputForeground: '#fafafa',
         colorPrimary: '#6366f1',
         colorPrimaryForeground: '#ffffff',
         colorBorder: '#2a2a32',
-        colorNeutral: '#8888a0',
+        colorNeutral: '#a1a1aa',
         colorMuted: '#222228',
-        colorMutedForeground: '#8888a0',
+        colorMutedForeground: '#a1a1aa',
         colorModalBackdrop: 'rgba(0, 0, 0, 0.7)',
         colorRing: '#6366f1',
-        borderRadius: '10px',
+        borderRadius: '12px',
       },
       elements: {
         card: {
-          background: '#18181c',
+          background: '#18181b',
           border: '1px solid #2a2a32',
           boxShadow: '0 4px 24px rgba(0,0,0,0.5)',
         },
         socialButtonsBlockButton: {
           background: '#222228',
           border: '1px solid #2a2a32',
-          color: '#e8e8ec',
+          color: '#fafafa',
         },
         socialButtonsBlockButton__google: {
           background: '#222228',
           border: '1px solid #2a2a32',
-          color: '#e8e8ec',
+          color: '#fafafa',
         },
         socialButtonsBlockButtonText: {
-          color: '#e8e8ec',
+          color: '#fafafa',
         },
         dividerLine: {
           background: '#2a2a32',
         },
         dividerText: {
-          color: '#8888a0',
+          color: '#a1a1aa',
         },
         formFieldInput: {
-          background: '#0f0f12',
+          background: '#09090b',
           border: '1px solid #2a2a32',
-          color: '#e8e8ec',
+          color: '#fafafa',
         },
         footerActionText: {
-          color: '#8888a0',
+          color: '#a1a1aa',
         },
         footerActionLink: {
           color: '#6366f1',
         },
         identityPreviewText: {
-          color: '#e8e8ec',
+          color: '#fafafa',
         },
         headerTitle: {
-          color: '#e8e8ec',
+          color: '#fafafa',
         },
         headerSubtitle: {
-          color: '#8888a0',
+          color: '#a1a1aa',
         },
       },
     },

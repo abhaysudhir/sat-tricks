@@ -13,6 +13,6 @@
   },
   "devDependencies": {
     "esbuild": "^0.27.3",
-    "vercel": "^50.23.2"
+    "vercel": "^50.38.3"
   }
 }
