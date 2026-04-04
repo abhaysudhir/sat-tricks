@@ -155,55 +155,6 @@
           );
         };
 
-        const HeroInteractiveArtifact = () => {
-          const listRef = useRef(null);
-          
-          useEffect(() => {
-            const ctx = gsap.context(() => {
-              gsap.fromTo(".artifact-item", 
-                { x: 50, opacity: 0 },
-                { x: 0, opacity: 1, stagger: 0.15, duration: 1, ease: "power3.out", delay: 0.8 }
-              );
-              
-              // Perpetual slow drift
-              gsap.to(listRef.current, {
-                y: -20,
-                duration: 4,
-                repeat: -1,
-                yoyo: true,
-                ease: "sine.inOut"
-              });
-            }, listRef);
-            return () => ctx.revert();
-          }, []);
-
-          const tricks = [
-            { id: "TRK-091", title: "The Backdoor Solve", cat: "Algebra", time: "2:14" },
-            { id: "TRK-042", title: "Comma Splice Trap", cat: "Grammar", time: "0:45" },
-            { id: "TRK-118", title: "Dual Passage Anchor", cat: "Reading", time: "5:30" },
-            { id: "TRK-012", title: "Desmos Intersect", cat: "Systems", time: "1:15" },
-          ];
-
-          return (
-            <div ref={listRef} className="absolute inset-0 flex flex-col gap-4 justify-center pl-10 border-l border-white/5">
-              {tricks.map((trick, i) => (
-                <GlassPanel key={i} className="artifact-item p-5 flex items-center justify-between group hover:bg-zinc-800/50 transition-colors cursor-pointer w-[110%] -ml-[10%]">
-                  <div className="flex flex-col gap-1">
-                    <div className="font-mono text-[10px] text-zinc-500">{trick.id} // {trick.cat}</div>
-                    <div className="font-bold text-white tracking-tight">{trick.title}</div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-zinc-400">{trick.time}</span>
-                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-                      <PlayIcon />
-                    </div>
-                  </div>
-                </GlassPanel>
-              ))}
-            </div>
-          );
-        };
-
         const Hero = () => {
           const textRefs = useRef([]);
           const containerRef = useRef(null);
@@ -250,8 +201,10 @@
                 </div>
 
                 {/* Right Content - Visual Artifacts */}
-                <div className="lg:col-span-5 relative h-[600px] hidden lg:block">
-                  <HeroInteractiveArtifact />
+                <div className="lg:col-span-5 relative hidden lg:block">
+                  <div className="w-full rounded-[2rem] border border-white/10 shadow-glass overflow-hidden relative">
+                    <img src="/public/demo.gif" alt="SAT Tricks Product Demo" className="w-full h-auto object-cover" />
+                  </div>
                 </div>
               </div>
             </section>
@@ -309,79 +262,6 @@
                     <h3 className="text-2xl font-bold text-white mb-3">Execution</h3>
                     <p className="text-zinc-400 leading-relaxed max-w-sm md:ml-auto">Apply the pattern to your next practice test. Our "No Spoilers" toggle ensures you never accidentally view a Bluebook answer key.</p>
                   </div>
-                </div>
-              </div>
-            </section>
-          );
-        };
-
-        const BentoGrid = () => {
-          const sectionRef = useRef(null);
-          
-          // Perpetual Typewriter State
-          const [typedText, setTypedText] = useState("");
-          const trickNames = ["Loading: The Backdoor Solve...", "Fetching: Comma Splice Trap...", "Querying: Dual Passage Anchor..."];
-          const [trickIdx, setTrickIdx] = useState(0);
-
-          // Progress Bar Ref
-          const progressRef = useRef(null);
-
-          useEffect(() => {
-            // Typewriter
-            let charIdx = 0;
-            let isDeleting = false;
-            let typeTimeout;
-
-            const type = () => {
-              const currentWord = trickNames[trickIdx];
-              if (isDeleting) {
-                setTypedText(currentWord.substring(0, charIdx - 1));
-                charIdx--;
-              } else {
-                setTypedText(currentWord.substring(0, charIdx + 1));
-                charIdx++;
-              }
-              let typeSpeed = isDeleting ? 20 : 80;
-              if (!isDeleting && charIdx === currentWord.length) {
-                typeSpeed = 2000;
-                isDeleting = true;
-              } else if (isDeleting && charIdx === 0) {
-                isDeleting = false;
-                setTrickIdx(prev => (prev + 1) % trickNames.length);
-                typeSpeed = 500;
-              }
-              typeTimeout = setTimeout(type, typeSpeed);
-            };
-            typeTimeout = setTimeout(type, 100);
-
-            // Progress Bar Loop
-            const ctx = gsap.context(() => {
-              gsap.to(progressRef.current, {
-                width: "85%",
-                duration: 3,
-                ease: "power1.inOut",
-                repeat: -1,
-                yoyo: true,
-                repeatDelay: 0.5
-              });
-            }, sectionRef);
-
-            return () => {
-              clearTimeout(typeTimeout);
-              ctx.revert();
-            };
-          }, [trickIdx]);
-
-          return (
-            <section id="bento" ref={sectionRef} className="w-full py-32 px-6">
-              <div className="max-w-[1400px] mx-auto">
-                <div className="mb-16">
-                  <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">The Interface</h2>
-                  <p className="text-zinc-400 text-lg">A library of shortcuts so you can get your dream score.</p>
-                </div>
-
-                <div className="w-full rounded-[2rem] border border-white/10 shadow-glass overflow-hidden relative">
-                  <img src="/public/demo.gif" alt="SAT Tricks Product Demo" className="w-full h-auto object-cover" />
                 </div>
               </div>
             </section>
@@ -467,7 +347,6 @@
               <Navbar />
               <Hero />
               <HowItWorks />
-              <BentoGrid />
               <Pricing />
               <Footer />
             </div>
