@@ -178,27 +178,29 @@
           }, []);
 
           const tricks = [
-            { id: "TRK-091", title: "The Backdoor Solve", cat: "Algebra", time: "2:14" },
-            { id: "TRK-042", title: "Comma Splice Trap", cat: "Grammar", time: "0:45" },
-            { id: "TRK-118", title: "Dual Passage Anchor", cat: "Reading", time: "5:30" },
-            { id: "TRK-012", title: "Desmos Intersect", cat: "Systems", time: "1:15" },
+            { id: "TRK-019", title: "Direct Arithmetic & Fraction Sidebar", cat: "Math / Algebra / Linear functions", time: "6:01", link: "/tricks" },
+            { id: "TRK-042", title: "Instant Fraction Conversion Button", cat: "Math / Algebra / Linear functions", time: "6:13", link: "/tricks" },
+            { id: "TRK-084", title: "Semicolons", cat: "English / SEC / Boundaries", time: "0:54", link: "/tricks" },
+            { id: "TRK-112", title: "Compound Lists", cat: "English / SEC / Boundaries", time: "1:13", link: "/tricks" },
           ];
 
           return (
             <div ref={listRef} className="absolute inset-0 flex flex-col gap-4 justify-center pl-10 border-l border-white/5">
               {tricks.map((trick, i) => (
-                <GlassPanel key={i} className="artifact-item p-5 flex items-center justify-between group hover:bg-zinc-800/50 transition-colors cursor-pointer w-[110%] -ml-[10%]">
-                  <div className="flex flex-col gap-1">
-                    <div className="font-mono text-[10px] text-zinc-500">{trick.id} // {trick.cat}</div>
-                    <div className="font-bold text-white tracking-tight">{trick.title}</div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-zinc-400">{trick.time}</span>
-                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-                      <PlayIcon />
+                <a href={trick.link} key={i} className="block artifact-item w-[110%] -ml-[10%]">
+                  <GlassPanel className="p-5 flex items-center justify-between group hover:bg-zinc-800/50 transition-colors cursor-pointer w-full">
+                    <div className="flex flex-col gap-1">
+                      <div className="font-mono text-[10px] text-zinc-500">{trick.id} // {trick.cat}</div>
+                      <div className="font-bold text-white tracking-tight">{trick.title}</div>
                     </div>
-                  </div>
-                </GlassPanel>
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-xs text-zinc-400">{trick.time}</span>
+                      <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
+                        <PlayIcon />
+                      </div>
+                    </div>
+                  </GlassPanel>
+                </a>
               ))}
             </div>
           );
