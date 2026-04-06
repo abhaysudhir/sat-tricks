@@ -73,12 +73,17 @@
         if (!window.Clerk) return;
         await window.Clerk.load({
           appearance: {
-            variables: { 
-              colorBackground: '#18181b', 
-              colorPrimary: '#3B82F6', 
+            variables: {
+              colorBackground: '#18181b',
+              colorPrimary: '#3B82F6',
               colorText: '#ffffff',
               colorInputBackground: '#09090b',
               colorInputText: '#ffffff'
+            },
+            elements: {
+              socialButtonsBlockButtonText: {
+                color: 'white',
+              }
             }
           }
         });
