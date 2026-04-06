@@ -90,7 +90,7 @@
         if (window.Clerk.user) { window.location.href = '/tricks'; return; }
         const el = document.getElementById('clerk-auth');
         el.innerHTML = '';
-        window.Clerk.mountSignIn(el, { afterSignInUrl: '/tricks', signUpUrl: '/sign-up' });
+        window.Clerk.mountSignIn(el, { forceRedirectUrl: '/tricks', fallbackRedirectUrl: '/tricks', signUpUrl: '/sign-up' });
       };
       document.head.appendChild(script);
     }
