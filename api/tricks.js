@@ -43,33 +43,32 @@ export default async function handler(req, res) {
     const authHeader = req.headers['authorization'] || '';
     const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
-    if (!token) {
-      return res.status(401).json({ error: 'Authentication required' });
-    }
-
     let isPremium = false;
     let userId;
-    try {
-      const payload = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
-      userId = payload.sub;
-    } catch {
-      return res.status(401).json({ error: 'Invalid or expired token' });
-    }
 
-    try {
-      const user = await clerk.users.getUser(userId);
-      const metaPremium = user.publicMetadata?.premium;
-      
-      if (metaPremium === true || metaPremium === 'true') {
-        isPremium = true;
-      } else if (user.features && Array.isArray(user.features)) {
-        isPremium = user.features.some(f => f.key === 'premium' || f === 'premium');
-      } else {
+    if (token) {
+      try {
+        const payload = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
+        userId = payload.sub;
+      } catch {
+        return res.status(401).json({ error: 'Invalid or expired token' });
+      }
+
+      try {
+        const user = await clerk.users.getUser(userId);
+        const metaPremium = user.publicMetadata?.premium;
+        
+        if (metaPremium === true || metaPremium === 'true') {
+          isPremium = true;
+        } else if (user.features && Array.isArray(user.features)) {
+          isPremium = user.features.some(f => f.key === 'premium' || f === 'premium');
+        } else {
+          isPremium = false;
+        }
+      } catch (error) {
+        console.error('[API] Error checking premium status:', error.message);
         isPremium = false;
       }
-    } catch (error) {
-      console.error('[API] Error checking premium status:', error.message);
-      isPremium = false;
     }
 
     const { limit, offset } = req.query || {};

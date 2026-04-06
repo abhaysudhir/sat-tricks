@@ -78,7 +78,11 @@
       <div class="app-header-actions flex items-center gap-4">
         <button type="button" id="premium-cta" class="btn btn-primary text-xs px-4 py-2" hidden>Upgrade</button>
         <button type="button" id="billing-cta" class="btn btn-ghost text-xs px-4 py-2" hidden>Manage Billing</button>
-        <div class="user-button-wrap relative flex items-center">
+        <div id="auth-links" class="flex items-center gap-4" hidden>
+          <a href="/log-in" class="text-sm font-bold text-white hover:text-zinc-300 transition-colors">Log In</a>
+          <a href="/sign-up" class="btn btn-primary text-xs px-4 py-2">Sign Up</a>
+        </div>
+        <div class="user-button-wrap relative flex items-center" id="user-button-container">
           <div id="user-button"></div>
           <span id="pro-badge" class="pro-badge" hidden>Pro</span>
         </div>

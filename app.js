@@ -266,6 +266,8 @@ function syncPremiumFromClerk() {
 
 function updatePremiumUi() {
   const proBadgeEl = document.getElementById('pro-badge');
+  const authLinksEl = document.getElementById('auth-links');
+  const userButtonContainerEl = document.getElementById('user-button-container');
   const isSignedIn = !!(window.Clerk && window.Clerk.isSignedIn);
   const showBillingCta = isSignedIn && (billingState.isPremium || billingState.hasStripeCustomer);
   if (premiumCtaButton) {
@@ -276,6 +278,12 @@ function updatePremiumUi() {
   }
   if (proBadgeEl) {
     proBadgeEl.hidden = !(isSignedIn && isPremiumUser);
+  }
+  if (authLinksEl) {
+    authLinksEl.hidden = isSignedIn;
+  }
+  if (userButtonContainerEl) {
+    userButtonContainerEl.hidden = !isSignedIn;
   }
 }
 
@@ -509,24 +517,22 @@ async function loadTricks(options = {}) {
     resultsEl.innerHTML = '<div class="loading">Loading tricks…</div>';
   }
 
-  let token;
-  try {
-    token = await window.Clerk.session.getToken();
-  } catch {
-    if (!hasCache) {
-      resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
+  let token = null;
+  if (window.Clerk && window.Clerk.session) {
+    try {
+      token = await window.Clerk.session.getToken();
+    } catch {
+      // Proceed without token
     }
-    return;
   }
-  if (!token) {
-    if (!hasCache) {
-      resultsEl.innerHTML = '<div class="empty">Please sign in to load tricks.</div>';
-    }
-    return;
-  }
+
   isFetchingTricks = true;
   try {
-    const r = await fetch('/api/tricks', { headers: { Authorization: `Bearer ${token}` } });
+    const headers = {};
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+    const r = await fetch('/api/tricks', { headers });
     if (!r.ok) {
       if (!hasCache) {
         resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Try again later.</div>';
@@ -823,19 +829,20 @@ async function initClerk() {
       },
     },
   });
+  showApp();
   if (window.Clerk.isSignedIn) {
-    showApp();
     capture('signed_in');
-  } else {
-    showSignIn();
   }
+
   window.Clerk.addListener(({ session }) => {
+    showApp();
     if (session) {
-      showApp();
       capture('signed_in');
+      syncPremiumFromClerk();
     } else {
-      showSignIn();
       capture('signed_out');
+      applyBillingState({});
+      updatePremiumUi();
     }
   });
 }
