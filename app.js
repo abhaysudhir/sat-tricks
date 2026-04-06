@@ -323,13 +323,13 @@ function clearAuthLoadTimeout() {
 function runInitClerk() {
   clearAuthLoadTimeout();
   authRetryEl.hidden = true;
-  authMessageEl.textContent = 'Checking sign-in…';
+  authMessageEl.textContent = 'Loading tricks…';
   authMessageEl.classList.add('loading-state');
-  authMessageEl.innerHTML = 'Checking sign-in…';
+  authMessageEl.innerHTML = 'Loading tricks…';
   authLoadTimeoutId = setTimeout(() => {
     authLoadTimeoutId = null;
     authMessageEl.classList.remove('loading-state');
-    authMessageEl.textContent = 'Sign-in is taking longer than usual.';
+    authMessageEl.textContent = 'Loading is taking longer than usual.';
     authRetryEl.hidden = false;
   }, AUTH_LOAD_TIMEOUT_MS);
   return initClerk()
