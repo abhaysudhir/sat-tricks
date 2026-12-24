@@ -1,129 +1,49 @@
 import { createClerkClient, verifyToken } from '@clerk/backend';
-import { createClient } from '@supabase/supabase-js';
-import { readFileSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { existsSync } from 'node:fs';
+import { hasPremium } from '../server/billing.js';
+import { catalogPage, readCatalog, visibleTrick } from '../server/catalog.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-
-function loadEnvLocal() {
-  const path = join(__dirname, '..', '.env.local');
-  if (!existsSync(path)) return;
-  const content = readFileSync(path, 'utf8');
-  content.split('\n').forEach(line => {
-    const m = line.match(/^([^#=]+)=(.*)$/);
-    if (m) {
-      const key = m[1].trim();
-      const value = m[2].trim().replace(/^["']|["']$/g, '');
-      if (!process.env[key]) process.env[key] = value;
-    }
-  });
-}
-
-loadEnvLocal();
-const clerk = createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY });
+const envPath = new URL('../.env.local', import.meta.url);
+if (existsSync(envPath)) process.loadEnvFile(envPath);
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.setHeader('Vary', 'Authorization');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Authorization');
-
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
-  try {
-    const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-    const supabaseKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim();
-    if (!supabaseUrl || !supabaseKey) {
-      return res.status(500).json({ error: 'Supabase not configured', detail: 'API did not receive NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY. For vercel dev, copy .env.local to .env or run: vercel env pull .env.local' });
-    }
-
-    const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false } });
-
-    const authHeader = req.headers['authorization'] || '';
-    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
-
-    let isPremium = false;
+  let isPremium = false;
+  const auth = req.headers.authorization;
+  if (auth) {
+    const secretKey = process.env.CLERK_SECRET_KEY;
     let userId;
-
-    if (token) {
-      try {
-        const payload = await verifyToken(token, { secretKey: process.env.CLERK_SECRET_KEY });
-        userId = payload.sub;
-      } catch {
-        return res.status(401).json({ error: 'Invalid or expired token' });
-      }
-
-      try {
-        const user = await clerk.users.getUser(userId);
-        const metaPremium = user.publicMetadata?.premium;
-        
-        if (metaPremium === true || metaPremium === 'true') {
-          isPremium = true;
-        } else if (user.features && Array.isArray(user.features)) {
-          isPremium = user.features.some(f => f.key === 'premium' || f === 'premium');
-        } else {
-          isPremium = false;
-        }
-      } catch (error) {
-        console.error('[API] Error checking premium status:', error.message);
-        isPremium = false;
-      }
+    try {
+      const token = auth.match(/^Bearer (\S+)$/i)?.[1];
+      if (!token) throw new Error('Missing token');
+      const payload = await verifyToken(token, { secretKey });
+      userId = payload.sub;
+    } catch {
+      return res.status(401).json({ error: 'Invalid or expired token' });
     }
 
-    const { limit, offset } = req.query || {};
-    let limitNum = Number.parseInt(limit, 10);
-    let offsetNum = Number.parseInt(offset, 10);
-    if (!Number.isFinite(limitNum) || limitNum <= 0) {
-      limitNum = null;
+    try {
+      const clerk = createClerkClient({ secretKey });
+      const user = await clerk.users.getUser(userId);
+      isPremium = hasPremium(user);
+    } catch {
+      return res.status(503).json({ error: 'Could not check access. Please retry.' });
     }
-    if (!Number.isFinite(offsetNum) || offsetNum < 0) {
-      offsetNum = 0;
-    }
+  }
 
-    let query = supabase
-      .from('tricks')
-      .select('*')
-      .order('created_at', { ascending: true });
-
-    if (limitNum) {
-      query = query.range(offsetNum, offsetNum + limitNum - 1);
-    }
-
-    const { data: rows, error } = await query;
-
-    if (error) {
-      return res.status(500).json({ error: 'Failed to load tricks', message: error.message });
-    }
-
-    const allTricks = (rows || []).map(row => ({
-      trick_name: row.trick_name,
-      title: row.title,
-      source_link: row.source_link,
-      timestamp: row.timestamp,
-      timestamp_link: row.timestamp_link,
-      subject: row.subject,
-      category: row.category,
-      subcategory: row.subcategory,
-      is_spoiler: row.is_spoiler ?? false,
-      is_premium: row.is_premium ?? true,
-    }));
-
-    const payload = allTricks.map(trick => {
-      if (!trick.is_premium || isPremium) return trick;
-      return {
-        trick_name: trick.trick_name,
-        subject: trick.subject,
-        category: trick.category,
-        subcategory: trick.subcategory,
-        is_spoiler: trick.is_spoiler,
-        locked: true,
-      };
-    });
-
-    res.setHeader('Cache-Control', 'private, max-age=30, stale-while-revalidate=60');
-    return res.status(200).json({ isPremium, tricks: payload });
-  } catch (err) {
-    return res.status(500).json({ error: 'API error', message: err.message, stack: process.env.NODE_ENV === 'development' ? err.stack : undefined });
+  try {
+    const { rows, source } = await readCatalog();
+    res.setHeader('X-Catalog-Source', source);
+    if (source === 'snapshot') console.warn('Serving the private catalog backup');
+    const tricks = catalogPage(rows, req.query).map(row => visibleTrick(row, isPremium));
+    return res.status(200).json({ isPremium, tricks });
+  } catch {
+    return res.status(503).json({ error: 'The library is temporarily unavailable.' });
   }
 }

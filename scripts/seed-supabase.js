@@ -24,9 +24,9 @@ if (fs.existsSync(envPath)) {
 }
 
 const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
 if (!url || !key) {
-  console.error('Set SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL) and one of: SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_ANON_KEY');
+  console.error('Set SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL and a server-only SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY');
   process.exit(1);
 }
 
@@ -81,10 +81,16 @@ const rows = tricks.map((t, i) => ({
 const supabase = createClient(url, key, { auth: { persistSession: false } });
 
 async function run() {
+  const existing = await supabase.from('tricks').select('id', { count: 'exact', head: true });
+  if (existing.error || existing.count !== 0) {
+    console.error('Seeding requires a confirmed empty table. Resume a paused project without reseeding.');
+    process.exitCode = 1;
+    return;
+  }
   const { data, error } = await supabase.from('tricks').insert(rows).select('id');
   if (error) {
     if (error.code === '23505') {
-      console.error('Duplicate rows? Truncate first in SQL Editor: TRUNCATE public.tricks RESTART IDENTITY CASCADE;');
+      console.error('Duplicate rows detected. Review the input and existing table before retrying.');
     }
     console.error('Insert failed:', error);
     process.exit(1);

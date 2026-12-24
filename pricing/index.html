@@ -85,9 +85,9 @@
         </ul>
         
         <div id="subscribe-container" class="w-full">
-          <a id="subscribe-btn" href="#" class="w-full block py-4 rounded-full bg-white text-black font-bold hover:bg-zinc-200 transition-transform hover:scale-[0.98] text-center" target="_blank">
-            Subscribe Now
-          </a>
+          <button type="button" id="subscribe-btn" class="w-full block py-4 rounded-full bg-white text-black font-bold hover:bg-zinc-200 transition-transform hover:scale-[0.98] text-center">
+            Get lifetime access
+          </button>
         </div>
       </div>
     </div>
@@ -109,11 +109,9 @@
   </footer>
 
   <script src="/clerk-config.js"></script>
-  <script src="/stripe-config.js"></script>
   <script src="/posthog-config.js"></script>
   <script src="/posthog-bundle.js"></script>
   <script>
-    const STRIPE_PAYMENT_LINK = window.STRIPE_PAYMENT_LINK;
     function decodeBase64Url(value) {
       const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
       const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
@@ -144,14 +142,6 @@
     const SUBSCRIPTION_STATUS_LABELS = { active: 'Active', trialing: 'Trialing', canceled: 'Canceled', cancelled: 'Canceled', past_due: 'Past due', unpaid: 'Unpaid', incomplete: 'Incomplete', incomplete_expired: 'Expired', paused: 'Paused' };
     function computeIsPremium(metaValue) { return metaValue === true || (typeof metaValue === 'string' && metaValue.toLowerCase() === 'true'); }
     function normalizeMetadataString(value) { if (typeof value !== 'string') return null; const trimmed = value.trim(); return trimmed ? trimmed : null; }
-    function buildPaymentLink(user) {
-      const baseLink = (STRIPE_PAYMENT_LINK || 'https://buy.stripe.com/bJedRb2GCeRd2Jk1degw001').trim();
-      if (!baseLink) return '#';
-      const email = user?.primaryEmailAddress?.emailAddress;
-      if (!email) return baseLink;
-      const separator = baseLink.includes('?') ? '&' : '?';
-      return `${baseLink}${separator}prefilled_email=${encodeURIComponent(email)}`;
-    }
     function getBillingState(user) {
       const metadata = user?.publicMetadata || {};
       return {
@@ -161,7 +151,7 @@
       };
     }
     function getBillingSummary(state) {
-      if (state.isPremium) return { toneClass: 'text-green-500', title: 'Pro access active', description: 'You can view receipts and update payment details in Stripe.' };
+      if (state.isPremium) return { toneClass: 'text-green-500', title: 'Pro access active', description: state.hasStripeCustomer ? 'Open Stripe to manage your billing details.' : 'Your account has access to the full library.' };
       if (state.hasStripeCustomer) {
         const readableStatus = state.subscriptionStatus && SUBSCRIPTION_STATUS_LABELS[state.subscriptionStatus] ? SUBSCRIPTION_STATUS_LABELS[state.subscriptionStatus] : null;
         return { toneClass: 'text-amber-500', title: readableStatus ? `Status: ${readableStatus}` : 'Billing profile available', description: 'Open Stripe to manage your profile.' };
@@ -181,13 +171,13 @@
         window.posthog.identify(user.id, { email: user.primaryEmailAddress?.emailAddress || null, premium: billingState?.isPremium, subscriptionStatus: billingState?.subscriptionStatus });
       }
     }
-    async function requestBillingPortalUrl() {
+    async function requestBillingPortalUrl(action = 'portal') {
       if (!window.Clerk?.session) { const e = new Error('Not signed in'); e.status = 401; throw e; }
       const token = await window.Clerk.session.getToken();
       if (!token) { const e = new Error('Not signed in'); e.status = 401; throw e; }
       const response = await fetch('/api/stripe/portal', {
         method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ returnPath: '/pricing' }),
+        body: JSON.stringify({ returnPath: '/pricing', action }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) { const e = new Error(typeof data.error === 'string' ? data.error : 'Failed to create portal session'); e.status = response.status; throw e; }
@@ -209,36 +199,38 @@
     async function openCheckout(button) {
       if (button) { button.disabled = true; button.textContent = 'Opening…'; }
       try {
-        const url = buildPaymentLink(window.Clerk?.user);
+        const url = await requestCheckoutUrl();
         window.location.href = url;
       } catch (error) {
         alert(error.message);
-        if (button) { button.disabled = false; button.textContent = 'Subscribe Now'; }
+        if (button) { button.disabled = false; button.textContent = 'Get lifetime access'; }
       }
     }
     async function openManageSubscription(options = {}) {
-      const { button = null, errorEl = null } = options;
+      const { button = null, errorEl = null, action = 'portal' } = options;
+      const label = button?.textContent;
       if (errorEl) { errorEl.hidden = true; errorEl.textContent = ''; }
       if (button) { button.disabled = true; button.textContent = 'Opening…'; }
       try {
-        const url = await requestBillingPortalUrl();
+        const url = await requestBillingPortalUrl(action);
         window.location.href = url;
       } catch (error) {
-        const message = getPortalErrorMessage(error);
+        const message = action === 'receipt' && error.status === 404
+          ? 'A receipt is not available for this purchase.' : getPortalErrorMessage(error);
         if (errorEl) { errorEl.textContent = message; errorEl.hidden = false; } else { alert(message); }
-        if (button) { button.disabled = false; button.textContent = 'Manage Billing'; }
+        if (button) { button.disabled = false; button.textContent = label; }
       }
     }
     async function init() {
       const publishableKey = window.CLERK_PUBLISHABLE_KEY;
       const subscribeBtn = document.getElementById('subscribe-btn');
       const container = document.getElementById('subscribe-container');
-      subscribeBtn.href = '#';
+      const success = new URLSearchParams(location.search).get('success') === 'true';
       subscribeBtn.addEventListener('click', (e) => {
         e.preventDefault();
         capture('subscribe_clicked', { source: 'pricing_page' });
         if (!window.Clerk?.isSignedIn) {
-          window.location.href = '/log-in';
+          window.location.href = '/log-in?next=pricing';
           return;
         }
         openCheckout(subscribeBtn);
@@ -252,6 +244,20 @@
         if (userBtn && window.Clerk.isSignedIn) window.Clerk.mountUserButton(userBtn, { afterSignOutUrl: '/tricks' });
         if (window.Clerk.isSignedIn && window.Clerk.user) {
           await window.Clerk.user.reload();
+          if (success && !getBillingState(window.Clerk.user).isPremium) {
+            // A redirect is not evidence of payment. Wait for the signed
+            // webhook to update this account before enabling the library.
+            subscribeBtn.disabled = true;
+            subscribeBtn.textContent = 'Checking your payment…';
+            for (let i = 0; i < 5 && !getBillingState(window.Clerk.user).isPremium; i++) {
+              await new Promise(resolve => setTimeout(resolve, 1500));
+              await window.Clerk.user.reload();
+            }
+            if (!getBillingState(window.Clerk.user).isPremium) {
+              container.textContent = 'Access is still pending. Refresh this page in a minute before trying another payment.';
+              return;
+            }
+          }
           const user = window.Clerk.user;
           const billingState = getBillingState(user);
           syncPosthogIdentity(user, billingState);
@@ -264,8 +270,10 @@
                 <p class="font-bold text-lg mb-1 ${summary.toneClass}">${summary.title}</p>
                 <p class="text-zinc-400 text-sm mb-6">${summary.description}</p>
                 <div class="flex flex-col gap-3">
-                  <button id="manage-subscription-btn" class="w-full py-3 rounded-full bg-white text-black font-bold hover:bg-zinc-200 transition-colors" type="button">Manage Billing</button>
-                  ${showResumeAction ? `<button id="resume-subscription-btn" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-colors text-center inline-flex justify-center" type="button">Start / Resume</button>` : ''}
+                  ${billingState.isPremium ? '<a href="/tricks" class="w-full py-3 rounded-full bg-white text-black font-bold hover:bg-zinc-200 transition-colors text-center">View library</a>' : ''}
+                  ${billingState.hasStripeCustomer ? '<button id="manage-subscription-btn" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-colors" type="button">Manage Billing</button>' : ''}
+                  ${billingState.hasStripeCustomer && billingState.subscriptionStatus === 'lifetime' ? '<button id="receipt-btn" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-colors" type="button">View receipt</button>' : ''}
+                  ${showResumeAction ? `<button id="resume-subscription-btn" class="w-full py-3 rounded-full border border-white/10 text-white font-bold hover:bg-white/5 transition-colors text-center inline-flex justify-center" type="button">Get lifetime access</button>` : ''}
                 </div>
                 <p id="manage-subscription-error" class="text-amber-500 text-sm mt-3 text-center" hidden></p>
               </div>`;
@@ -273,6 +281,10 @@
             const manageErrorEl = document.getElementById('manage-subscription-error');
             manageBtn?.addEventListener('click', (e) => { e.preventDefault(); capture('manage_billing_clicked', { source: 'pricing_page' }); openManageSubscription({ button: manageBtn, errorEl: manageErrorEl }); });
             
+            const receiptBtn = document.getElementById('receipt-btn');
+            receiptBtn?.addEventListener('click', () => openManageSubscription({
+              button: receiptBtn, errorEl: manageErrorEl, action: 'receipt',
+            }));
             const resumeBtn = document.getElementById('resume-subscription-btn');
             resumeBtn?.addEventListener('click', (e) => { e.preventDefault(); capture('resume_billing_clicked', { source: 'pricing_page' }); openCheckout(resumeBtn); });
           }

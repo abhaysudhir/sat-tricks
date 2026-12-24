@@ -87,10 +87,12 @@
             }
           }
         });
-        if (window.Clerk.user) { window.location.href = '/tricks'; return; }
+        const pricing = new URLSearchParams(location.search).get('next') === 'pricing';
+        const destination = pricing ? '/pricing' : '/tricks';
+        if (window.Clerk.user) { window.location.replace(destination); return; }
         const el = document.getElementById('clerk-auth');
         el.innerHTML = '';
-        window.Clerk.mountSignUp(el, { forceRedirectUrl: '/tricks', fallbackRedirectUrl: '/tricks', signInUrl: '/log-in' });
+        window.Clerk.mountSignUp(el, { forceRedirectUrl: destination, fallbackRedirectUrl: destination, signInUrl: pricing ? '/log-in?next=pricing' : '/log-in' });
       };
       document.head.appendChild(script);
     }

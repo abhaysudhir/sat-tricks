@@ -1,26 +1,9 @@
+import { receiptForUser, siteOrigin, verifiedEmail } from '../../server/billing.js';
 import Stripe from 'stripe';
 import { createClerkClient, verifyToken } from '@clerk/backend';
-import { readFileSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-
-function loadEnvLocal() {
-  const path = join(__dirname, '..', '..', '.env.local');
-  if (!existsSync(path)) return;
-  const content = readFileSync(path, 'utf8');
-  content.split('\n').forEach(line => {
-    const m = line.match(/^([^#=]+)=(.*)$/);
-    if (m) {
-      const key = m[1].trim();
-      const value = m[2].trim().replace(/^["']|["']$/g, '');
-      if (!process.env[key]) process.env[key] = value;
-    }
-  });
-}
-
-loadEnvLocal();
+import { existsSync } from 'node:fs';
+const envPath = new URL('../../.env.local', import.meta.url);
+if (existsSync(envPath)) process.loadEnvFile(envPath);
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 const clerkSecretKey = process.env.CLERK_SECRET_KEY;
@@ -28,35 +11,17 @@ const clerkSecretKey = process.env.CLERK_SECRET_KEY;
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey) : null;
 const clerk = clerkSecretKey ? createClerkClient({ secretKey: clerkSecretKey }) : null;
 
-function normalizePath(path) {
-  if (typeof path !== 'string') return '/pricing';
-  const trimmed = path.trim();
-  if (!trimmed.startsWith('/')) return '/pricing';
-  if (trimmed.startsWith('//')) return '/pricing';
-  return trimmed;
-}
-
-function readReturnPath(req) {
-  if (!req.body) return '/pricing';
-
-  if (typeof req.body === 'object') {
-    return normalizePath(req.body.returnPath);
+function readOptions(req) {
+  if (typeof req.body !== 'string') return req.body || {};
+  try {
+    return JSON.parse(req.body) || {};
+  } catch {
+    return {};
   }
-
-  if (typeof req.body === 'string') {
-    try {
-      const parsed = JSON.parse(req.body);
-      return normalizePath(parsed?.returnPath);
-    } catch {
-      return '/pricing';
-    }
-  }
-
-  return '/pricing';
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
 
@@ -85,7 +50,7 @@ export default async function handler(req, res) {
     const payload = await verifyToken(token, { secretKey: clerkSecretKey });
     user = await clerk.users.getUser(payload.sub);
   } catch (error) {
-    console.error('[Stripe Portal] Auth error:', error.message);
+    console.error('[Stripe Portal] Auth error:', error.code || error.name);
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 
@@ -97,29 +62,39 @@ export default async function handler(req, res) {
   let customerId = typeof metadata.stripeCustomerId === 'string'
     ? metadata.stripeCustomerId.trim()
     : null;
-  const returnPath = readReturnPath(req);
+  const options = readOptions(req);
+  const returnPath = options.returnPath === '/tricks' ? '/tricks' : '/pricing';
 
   try {
+    if (stripeSecretKey.startsWith('sk_live_') !== clerkSecretKey.startsWith('sk_live_')) {
+      return res.status(503).json({ error: 'Billing is not configured.' });
+    }
+    if (options.action === 'receipt') {
+      const url = await receiptForUser(stripe, user);
+      if (!url) return res.status(404).json({ error: 'A receipt is not available for this purchase.' });
+      return res.status(200).json({ url });
+    }
     if (customerId) {
       try {
         const customer = await stripe.customers.retrieve(customerId);
-        if (customer?.deleted) {
+        if (customer?.deleted || customer.email?.toLowerCase() !== verifiedEmail(user)?.toLowerCase()) {
           customerId = null;
         }
-      } catch {
+      } catch (error) {
+        if (error.code !== 'resource_missing') throw error;
         customerId = null;
       }
     }
 
     // Fallback: look up customer by primary email if we don't have a valid stored customer id
     if (!customerId) {
-      const email = user.primaryEmailAddress?.emailAddress;
+      const email = verifiedEmail(user);
       if (!email) {
         return res.status(400).json({ error: 'No Stripe customer found for this account.' });
       }
 
-      const customers = await stripe.customers.list({ email, limit: 1 });
-      if (!customers.data.length) {
+      const customers = await stripe.customers.list({ email, limit: 2 });
+      if (customers.data.length !== 1) {
         return res.status(404).json({ error: 'No Stripe customer found for this account.' });
       }
       customerId = customers.data[0].id;
@@ -132,13 +107,11 @@ export default async function handler(req, res) {
           },
         });
       } catch (metadataError) {
-        console.warn('[Stripe Portal] Could not persist stripeCustomerId:', metadataError.message);
+        console.warn('[Stripe Portal] Could not persist stripeCustomerId:', metadataError.code || metadataError.name);
       }
     }
 
-    const host = req.headers['x-forwarded-host'] || req.headers.host;
-    const proto = req.headers['x-forwarded-proto'] || (host && host.startsWith('localhost') ? 'http' : 'https');
-    const origin = host ? `${proto}://${host}` : (process.env.SITE_URL || 'http://localhost:3000');
+    const origin = siteOrigin(req);
 
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
@@ -147,7 +120,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ url: session.url });
   } catch (error) {
-    console.error('[Stripe Portal] Error creating portal session:', error.message);
+    console.error('[Stripe Portal] Error creating portal session:', error.code || error.name);
     return res.status(500).json({ error: 'Failed to create billing portal session.' });
   }
 }

@@ -13,7 +13,7 @@ npx vercel dev         # Serve site + API routes at localhost:3000
 npm run seed-supabase  # One-time seed of tricks.json → Supabase (marks 20/subject as free)
 ```
 
-No linting or test framework is configured.
+Run `npm test` for catalog, access control and billing checks.
 
 ## Architecture
 
@@ -24,7 +24,7 @@ No linting or test framework is configured.
 - **Auth**: Clerk (`@clerk/backend`) — JWT verification + `publicMetadata.premium` as source of truth for premium status
 - **Database**: Supabase PostgreSQL — `public.tricks` table (see `supabase/schema.sql`)
 - **API**: Vercel Serverless Functions under `api/` (ESM Node.js)
-- **Billing**: Stripe — Payment Link for signup, Customer Portal for management
+- **Billing**: Stripe — Checkout for lifetime purchases, Customer Portal for management
 - **Analytics**: PostHog (bundled via esbuild)
 
 ### Request Flow
@@ -37,9 +37,8 @@ No linting or test framework is configured.
 
 ### Build-time Config Injection
 
-`scripts/inject-env.js` generates these files from env vars (not committed to git):
+`scripts/inject-env.js` and the PostHog build generate public configuration and the bundle in `dist/`.
 - `clerk-config.js` → `window.CLERK_PUBLISHABLE_KEY`
-- `stripe-config.js` → `window.STRIPE_PAYMENT_LINK`
 - `posthog-config.js` → `window.POSTHOG_KEY`, `POSTHOG_HOST`, `POSTHOG_DEFAULTS`
 - `posthog-bundle.js` → esbuild output of `scripts/posthog-entry.js`
 
@@ -53,7 +52,6 @@ No linting or test framework is configured.
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key |
 | `STRIPE_SECRET_KEY` | Stripe secret key |
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
-| `STRIPE_PAYMENT_LINK` | Stripe Payment Link URL |
 | `POSTHOG_KEY` | PostHog API key |
 | `POSTHOG_HOST` | PostHog instance URL |
 
@@ -61,4 +59,4 @@ For local dev, put these in `.env.local`, then run `npm run build` before `npx v
 
 ### Data
 
-`tricks.json` is the source of truth (~1,800+ tricks). Each trick has `subject` (Math/English), `category`, `subcategory`, `is_premium`, and `no_spoilers` fields. `scripts/seed-supabase.js` loads this file and marks the first 20 per subject as free before inserting into Supabase.
+Supabase holds the live catalog. Keep seed files, full database exports and the production recovery snapshot private. The public library receives 20 free tricks per subject and locked summaries of premium entries. See `README.md` for the recovery and billing procedures.

@@ -1,20 +1,15 @@
 import Stripe from 'stripe';
-import { readFileSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { existsSync } from 'node:fs';
+import { billingProducts, lifetimePrice } from './server/billing.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const path = join(__dirname, '.env.local');
-let secret = process.env.STRIPE_SECRET_KEY;
-if (existsSync(path)) {
-  const content = readFileSync(path, 'utf8');
-  content.split('\n').forEach(line => {
-    const m = line.match(/^([^#=]+)=(.*)$/);
-    if (m && m[1].trim() === 'STRIPE_SECRET_KEY') {
-      secret = m[2].trim().replace(/^["']|["']$/g, '');
-    }
-  });
-}
-const stripe = new Stripe(secret);
-const prices = await stripe.prices.list({ product: 'prod_UGYUE7w5chpDkg', active: true });
-console.log(JSON.stringify(prices.data, null, 2));
+const env = new URL('./.env.local', import.meta.url);
+if (existsSync(env)) process.loadEnvFile(env);
+const key = process.env.STRIPE_SECRET_KEY;
+if (!key) throw new Error('Set STRIPE_SECRET_KEY for the intended environment.');
+const live = key.startsWith('sk_live_');
+const stripe = new Stripe(key);
+const product = await stripe.products.retrieve(billingProducts(live).lifetime, {
+  expand: ['default_price'],
+});
+lifetimePrice(product);
+console.log(live ? 'Production' : 'Sandbox', 'default price verified at USD 19, one time.');

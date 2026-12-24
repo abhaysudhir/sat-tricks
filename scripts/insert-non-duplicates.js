@@ -20,13 +20,10 @@ if (fs.existsSync(envPath)) {
 }
 
 const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.SUPABASE_ANON_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
 if (!url || !key) {
   console.error(
-    'Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or anon key) in .env.local'
+    'Set SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL and a server-only SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY'
   );
   process.exit(1);
 }

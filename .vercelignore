@@ -1,0 +1,14 @@
+.env*
+.git
+.github
+.cursor
+.mcp.json
+node_modules
+dist
+server/catalog-snapshot.json
+supabase_tricks_backup_*.json
+tricks.json
+tricks_non_duplicates.json
+_tricks_data.json
+tricks-export.md
+tests

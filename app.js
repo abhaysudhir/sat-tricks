@@ -38,8 +38,8 @@ const SAT_CATEGORIES = {
 };
 
 let tricks = [];
-let dataLoaded = false;
-let appReady = false;
+let lastSession;
+let libraryRequest = 0;
 let isPremiumUser = false;
 let billingState = {
   isPremium: false,
@@ -53,9 +53,7 @@ const PAGE_SIZE = 30;
 let filteredTricks = [];
 let renderedCount = 0;
 let infiniteScrollAttached = false;
-let lastTricksCache = null;
-let isFetchingTricks = false;
-let isSignInMounted = false;
+
 
 const authMessageEl = document.getElementById('auth-message');
 const authRetryEl = document.getElementById('auth-retry');
@@ -129,8 +127,8 @@ function getSubscriptionSummary(currentState = billingState) {
   if (currentState.isPremium) {
     return {
       toneClass: 'status-active',
-      title: 'Pro subscription active',
-      description: 'Manage your plan, update your payment method, and view invoices in Stripe Billing.',
+      title: 'Pro access active',
+      description: 'You have access to the complete library.',
     };
   }
 
@@ -235,41 +233,12 @@ async function openBillingPortal(options = {}) {
   }
 }
 
-async function checkSubscriptionStatus() {
-  if (!window.Clerk || !window.Clerk.isSignedIn || !window.Clerk.user) {
-    applyBillingState({});
-    return;
-  }
-
-  try {
-    const user = window.Clerk.user;
-    await user.reload();
-    applyBillingState(getBillingStateFromUser(user));
-    syncPosthogIdentity();
-  } catch (error) {
-    console.warn('Premium check error:', error);
-    applyBillingState({});
-    syncPosthogIdentity();
-  }
-}
-
-function syncPremiumFromClerk() {
-  if (!window.Clerk || !window.Clerk.isSignedIn) {
-    applyBillingState({});
-    syncPosthogIdentity();
-    return;
-  }
-  checkSubscriptionStatus().then(() => {
-    updatePremiumUi();
-  });
-}
-
 function updatePremiumUi() {
   const proBadgeEl = document.getElementById('pro-badge');
   const authLinksEl = document.getElementById('auth-links');
   const userButtonContainerEl = document.getElementById('user-button-container');
   const isSignedIn = !!(window.Clerk && window.Clerk.isSignedIn);
-  const showBillingCta = isSignedIn && (billingState.isPremium || billingState.hasStripeCustomer);
+  const showBillingCta = isSignedIn && billingState.hasStripeCustomer;
   if (premiumCtaButton) {
     premiumCtaButton.hidden = !(isSignedIn && !isPremiumUser);
   }
@@ -376,7 +345,7 @@ function fillSubcategoryOptions() {
 function escapeHtml(s) {
   const div = document.createElement('div');
   div.textContent = s;
-  return div.innerHTML;
+  return div.innerHTML.replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
 function filterTricks() {
@@ -406,6 +375,16 @@ function filterTricks() {
   });
 }
 
+function watchUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && ['www.youtube.com', 'youtube.com', 'youtu.be'].includes(url.hostname)
+      ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 function renderNextPage(reset = false) {
   if (reset) {
     resultsEl.innerHTML = '';
@@ -423,24 +402,26 @@ function renderNextPage(reset = false) {
   const nextItems = filteredTricks.slice(renderedCount, renderedCount + PAGE_SIZE);
   const html = nextItems.map(trick => {
     const locked = trick.locked === true;
+    const watch = !locked && watchUrl(trick.timestamp_link || trick.source_link);
     const content = `
       <h3 class="card-title">${escapeHtml(trick.trick_name)}</h3>
       <div class="card-meta">
         ${trick.title ? `<span class="source">${escapeHtml(trick.title)}</span>` : ''}
       </div>
       <div class="badges">
-        <span class="badge badge-subject-${(trick.subject || '').toLowerCase()}">${escapeHtml(trick.subject || '')}</span>
+        <span class="badge badge-subject-${trick.subject === 'Math' ? 'math' : 'english'}">${escapeHtml(trick.subject || '')}</span>
         <span class="badge badge-cat">${escapeHtml(trick.category || '')}</span>
         ${trick.subcategory ? `<span class="badge badge-cat">${escapeHtml(trick.subcategory)}</span>` : ''}
       </div>
       ${locked ? '' : `
+      ${trick.lesson ? `<p class="text-sm leading-relaxed text-zinc-200 mb-6">${escapeHtml(trick.lesson)}</p>` : ''}
       <div class="card-actions">
-        ${trick.timestamp_link ? `<a href="${escapeHtml(trick.timestamp_link)}" target="_blank" rel="noopener" class="btn btn-primary">Watch</a>` : ''}
+        ${watch ? `<a href="${escapeHtml(watch)}" target="_blank" rel="noopener" class="btn btn-primary">${trick.lesson ? 'Watch related lesson' : 'Watch'}</a>` : ''}
       </div>
       `}
     `;
     if (locked) {
-      return `<article class="card card-locked"><div class="card-content">${content}</div><div class="card-lock-overlay">Locked — upgrade to view</div></article>`;
+      return `<article class="card card-locked"><div class="card-content">${content}</div><a href="/pricing" class="card-lock-overlay">Locked — upgrade to view</a></article>`;
     }
     return `<article class="card"><div class="card-content">${content}</div></article>`;
   }).join('');
@@ -491,129 +472,52 @@ resultsEl.addEventListener('click', (e) => {
     capture('trick_watch_clicked', {
       trick_name: titleEl?.textContent?.trim() || null,
       subject: subjectEl?.textContent?.trim() || null,
-      link: watchBtn.getAttribute('href') || null,
     });
   }
 });
 
-async function loadTricks(options = {}) {
-  const { forceRefresh = false } = options;
-  if (isFetchingTricks && !forceRefresh) return;
-
-  const hasCache = !!(lastTricksCache && Array.isArray(lastTricksCache.tricks) && lastTricksCache.tricks.length);
-
-  if (hasCache) {
-    tricks = lastTricksCache.tricks;
-    if (lastTricksCache.billingState) {
-      applyBillingState(lastTricksCache.billingState);
-      updatePremiumUi();
-    } else if (typeof lastTricksCache.isPremium === 'boolean') {
-      applyBillingState({ ...billingState, isPremium: lastTricksCache.isPremium });
-      updatePremiumUi();
-    }
-    fillCategoryOptions();
-    filterTricks();
-  } else {
-    resultsEl.innerHTML = '<div class="loading">Loading tricks…</div>';
-  }
-
-  let token = null;
-  if (window.Clerk && window.Clerk.session) {
-    try {
-      token = await window.Clerk.session.getToken();
-    } catch {
-      // Proceed without token
-    }
-  }
-
-  isFetchingTricks = true;
+async function loadTricks() {
+  const request = ++libraryRequest;
+  const session = window.Clerk?.session;
+  // Never keep a previous user's cards on screen during sign-out or a switch.
+  tricks = [];
+  filteredTricks = [];
+  countEl.textContent = '0';
+  resultsEl.innerHTML = '<div class="loading">Loading tricks…</div>';
   try {
-    const headers = {};
-    if (token) {
-      headers.Authorization = `Bearer ${token}`;
-    }
-    const r = await fetch('/api/tricks', { headers });
-    if (!r.ok) {
-      if (!hasCache) {
-        resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Try again later.</div>';
-      }
-      return;
-    }
-    const data = await r.json();
-    tricks = data.tricks || [];
-    if (data && typeof data.isPremium !== 'undefined') {
-      applyBillingState({
-        ...billingState,
-        isPremium: data.isPremium === true,
-      });
-    } else {
-      applyBillingState({
-        ...billingState,
-        isPremium: false,
-      });
-    }
+    const token = await session?.getToken();
+    if (session && !token) throw new Error('Session expired');
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const response = await fetch('/api/tricks', { headers, cache: 'no-store' });
+    if (!response.ok) throw new Error('Catalog unavailable');
+    const data = await response.json();
+    if (request !== libraryRequest) return;
+    tricks = data.tricks;
+    applyBillingState({ ...billingState, isPremium: data.isPremium === true });
     updatePremiumUi();
-    dataLoaded = true;
-    lastTricksCache = {
-      tricks,
-      isPremium: isPremiumUser,
-      billingState: { ...billingState },
-      fetchedAt: Date.now(),
-    };
     capture('tricks_loaded', { trick_count: tricks.length, is_premium: isPremiumUser });
     fillCategoryOptions();
     filterTricks();
   } catch {
-    if (!hasCache) {
-      resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. Make sure you’re running a local server (e.g. <code>vercel dev</code> or <code>python -m http.server 8000</code>) from the project folder. <button type="button" id="tricks-retry-btn" class="btn btn-primary">Retry</button></div>';
-      const retryBtn = document.getElementById('tricks-retry-btn');
-      if (retryBtn) {
-        retryBtn.addEventListener('click', () => {
-          loadTricks({ forceRefresh: true });
-        });
-      }
-    }
-  } finally {
-    isFetchingTricks = false;
+    if (request !== libraryRequest) return;
+    resultsEl.innerHTML = '<div class="empty">Tricks couldn’t be loaded. <button type="button" id="tricks-retry-btn" class="btn btn-primary">Retry</button></div>';
+    document.getElementById('tricks-retry-btn').addEventListener('click', loadTricks);
   }
 }
 
-function showSignIn() {
-  appAuthState.hidden = false;
-  appMain.hidden = true;
-  userButtonEl.innerHTML = '';
-  dataLoaded = false;
-  appReady = false;
-  applyBillingState({});
-  updatePremiumUi();
-  authMessageEl.textContent = 'Sign in or sign up to access all SAT tricks.';
-  syncPosthogIdentity();
-  authMessageEl.classList.remove('loading-state');
-
-  // Guard: don't wipe and remount if the sign-in component is already showing.
-  // Clerk fires "no session" events mid-flow (e.g. after entering an email),
-  // which would otherwise clear the UI the user is actively filling out.
-  if (isSignInMounted) return;
-
-  isSignInMounted = true;
-  authUiEl.innerHTML = '';
-  window.Clerk.mountSignIn(authUiEl);
-}
-
-async function showApp() {
-  isSignInMounted = false;
-  if (!appReady) {
-    appAuthState.hidden = true;
-    appMain.hidden = false;
-    authUiEl.innerHTML = '';
-    appReady = true;
-    loadTricks();
-  }
-  if (!dataLoaded) {
-    await checkSubscriptionStatus();
-  }
+function showApp() {
+  const sessionId = window.Clerk.session?.id || null;
+  const next = getBillingStateFromUser(window.Clerk.user);
+  if (sessionId === lastSession && next.isPremium === isPremiumUser &&
+      next.stripeCustomerId === billingState.stripeCustomerId) return;
+  if (lastSession !== undefined) capture(sessionId ? 'signed_in' : 'signed_out');
+  lastSession = sessionId;
+  appAuthState.hidden = true;
+  appMain.hidden = false;
+  applyBillingState(next);
   updatePremiumUi();
   syncPosthogIdentity();
+  loadTricks();
   if (!userButtonEl.firstChild) {
     window.Clerk.mountUserButton(userButtonEl, {
       afterSignOutUrl: window.location.href,
@@ -621,10 +525,11 @@ async function showApp() {
         customPages: [
           {
             url: 'subscription',
-            label: 'Subscription',
-            labelIcon: createSubscriptionIcon(),
-            mountPage: (el) => mountSubscriptionPage(el),
-            unmountPage: (el) => { el.innerHTML = ''; },
+            label: 'Billing',
+            mountIcon: el => el.replaceChildren(createSubscriptionIcon()),
+            unmountIcon: el => el?.replaceChildren(),
+            mount: el => mountSubscriptionPage(el),
+            unmount: el => el?.replaceChildren(),
           },
         ],
       },
@@ -655,7 +560,7 @@ function createSubscriptionIcon() {
 }
 
 async function mountSubscriptionPage(el) {
-  el.innerHTML = '<p class="subscription-copy">Loading subscription details…</p>';
+  el.innerHTML = '<p class="subscription-copy">Loading billing details…</p>';
 
   try {
     if (!window.Clerk?.session || !window.Clerk?.user) {
@@ -670,13 +575,16 @@ async function mountSubscriptionPage(el) {
     const summary = getSubscriptionSummary();
     const shouldShowManage = billingState.isPremium || billingState.hasStripeCustomer;
 
-    const primaryAction = shouldShowManage
+    const primaryAction = billingState.isPremium && !billingState.hasStripeCustomer
+      ? '<a href="/tricks" class="btn btn-primary">View library</a>'
+      : shouldShowManage
       ? '<button id="clerk-portal-btn" type="button" class="btn btn-primary">Manage Billing</button>'
       : '<a href="/pricing" class="btn btn-primary">View Pricing &amp; Upgrade</a>';
 
-    const secondaryAction = shouldShowManage
-      ? (!billingState.isPremium ? '<a href="/pricing" class="btn btn-ghost">View Pricing</a>' : '')
-      : '<button id="clerk-portal-btn" type="button" class="btn btn-ghost">Already Subscribed? Manage Billing</button>';
+    const secondaryAction = billingState.hasStripeCustomer && billingState.subscriptionStatus === 'lifetime'
+      ? '<a href="/pricing" class="btn btn-ghost">View purchase details</a>'
+      : (billingState.hasStripeCustomer && !billingState.isPremium
+        ? '<a href="/pricing" class="btn btn-ghost">View Pricing</a>' : '');
 
     el.innerHTML = `
       <div class="subscription-panel">
@@ -710,7 +618,7 @@ async function mountSubscriptionPage(el) {
       });
     });
   } catch {
-    el.innerHTML = '<p class="subscription-error">Could not load subscription info. Please refresh and try again.</p>';
+    el.innerHTML = '<p class="subscription-error">Could not load billing details. Please refresh and try again.</p>';
   }
 }
 
@@ -830,21 +738,7 @@ async function initClerk() {
     },
   });
   showApp();
-  if (window.Clerk.isSignedIn) {
-    capture('signed_in');
-  }
-
-  window.Clerk.addListener(({ session }) => {
-    showApp();
-    if (session) {
-      capture('signed_in');
-      syncPremiumFromClerk();
-    } else {
-      capture('signed_out');
-      applyBillingState({});
-      updatePremiumUi();
-    }
-  });
+  window.Clerk.addListener(showApp);
 }
 
 authRetryBtn.addEventListener('click', () => {

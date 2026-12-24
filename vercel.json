@@ -1,5 +1,10 @@
 {
-  "buildCommand": "node scripts/inject-env.js && node scripts/build-posthog.js",
-  "outputDirectory": ".",
-  "framework": null
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "functions": {
+    "api/tricks.js": {
+      "includeFiles": "server/catalog-snapshot.json"
+    }
+  }
 }

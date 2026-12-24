@@ -1,3 +1,4 @@
+import { normalizeSubcategory } from '../server/catalog.js';
 /**
  * Fetches all tricks from Supabase and exports them to a single markdown file.
  * Uses the official SAT topic hierarchy (English Reading & Writing, Math).
@@ -30,14 +31,11 @@ function loadEnvLocal() {
 loadEnvLocal();
 
 const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.SUPABASE_ANON_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
 
 if (!url || !key) {
   console.error(
-    'Set SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL) and one of: SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_ANON_KEY'
+    'Set SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL and a server-only SUPABASE_SERVICE_ROLE_KEY or SUPABASE_SECRET_KEY'
   );
   process.exit(1);
 }
@@ -126,18 +124,6 @@ const HIERARCHY = {
     },
   },
 };
-
-// Normalize DB subcategory names to canonical hierarchy names
-const SUBCAT_ALIASES = {
-  'Two-variable data (models/scatterplots)': 'Two-variable data: Models and scatterplots',
-  'Lines/angles/triangles': 'Lines, angles, and triangles',
-  Structure: 'Form, Structure, and Sense', // English "Structure" -> Form, Structure, and Sense
-};
-
-function normalizeSubcategory(sub) {
-  if (!sub) return null;
-  return SUBCAT_ALIASES[sub] || sub;
-}
 
 function formatTrick(trick) {
   const lines = [];

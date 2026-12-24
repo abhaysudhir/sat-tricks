@@ -1,176 +1,50 @@
 import Stripe from 'stripe';
 import { createClerkClient } from '@clerk/backend';
-import { readFileSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { existsSync } from 'node:fs';
+import { syncBilling } from '../../server/billing.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const envPath = new URL('../../.env.local', import.meta.url);
+if (existsSync(envPath)) process.loadEnvFile(envPath);
 
-function loadEnvLocal() {
-  const path = join(__dirname, '..', '..', '.env.local');
-  if (!existsSync(path)) return;
-  const content = readFileSync(path, 'utf8');
-  content.split('\n').forEach(line => {
-    const m = line.match(/^([^#=]+)=(.*)$/);
-    if (m) {
-      const key = m[1].trim();
-      const value = m[2].trim().replace(/^["']|["']$/g, '');
-      if (!process.env[key]) process.env[key] = value;
-    }
-  });
-}
+export const config = { api: { bodyParser: false } };
 
-loadEnvLocal();
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-const clerk = createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY });
-
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
-async function buffer(readable) {
+async function rawBody(req) {
   const chunks = [];
-  for await (const chunk of readable) {
-    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
-  }
+  for await (const chunk of req) chunks.push(Buffer.from(chunk));
   return Buffer.concat(chunks);
 }
 
-async function findClerkUserByEmail(email) {
-  try {
-    const users = await clerk.users.getUserList({
-      emailAddress: [email],
-    });
-    return users.data?.[0] || null;
-  } catch (error) {
-    console.error('[Webhook] Error finding user by email:', error.message);
-    return null;
-  }
-}
-
-async function updateUserPremiumStatus(userId, isPremium, subscriptionData = {}) {
-  try {
-    await clerk.users.updateUserMetadata(userId, {
-      publicMetadata: {
-        premium: isPremium,
-        stripeCustomerId: subscriptionData.customerId || null,
-        stripeSubscriptionId: subscriptionData.subscriptionId || null,
-        subscriptionStatus: subscriptionData.status || null,
-        subscribedAt: isPremium ? new Date().toISOString() : null,
-      },
-    });
-    console.log(`[Webhook] Updated user ${userId} premium status to ${isPremium}`);
-    return true;
-  } catch (error) {
-    console.error('[Webhook] Error updating user metadata:', error.message);
-    return false;
-  }
-}
-
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!webhookSecret) {
-    console.error('[Stripe Webhook] STRIPE_WEBHOOK_SECRET not configured');
-    return res.status(500).json({ error: 'Webhook secret not configured' });
-  }
-
   const signature = req.headers['stripe-signature'];
-  if (!signature) {
-    return res.status(400).json({ error: 'Missing stripe-signature header' });
+  if (!signature) return res.status(400).json({ error: 'Missing signature' });
+  const { STRIPE_WEBHOOK_SECRET, STRIPE_SECRET_KEY, CLERK_SECRET_KEY } = process.env;
+  if (!STRIPE_WEBHOOK_SECRET || !STRIPE_SECRET_KEY || !CLERK_SECRET_KEY) {
+    return res.status(503).json({ error: 'Billing is not configured.' });
   }
-
+  const stripe = new Stripe(STRIPE_SECRET_KEY);
   let event;
   try {
-    const buf = await buffer(req);
-    event = stripe.webhooks.constructEvent(buf, signature, webhookSecret);
-  } catch (err) {
-    console.error('[Stripe Webhook] Signature verification failed:', err.message);
-    return res.status(400).json({ error: `Webhook Error: ${err.message}` });
+    event = stripe.webhooks.constructEvent(await rawBody(req), signature, STRIPE_WEBHOOK_SECRET);
+  } catch {
+    return res.status(400).json({ error: 'Invalid signature' });
   }
 
-  console.log(`[Stripe Webhook] Received: ${event.type}`);
-
   try {
-    switch (event.type) {
-      case 'checkout.session.completed': {
-        const session = event.data.object;
-        console.log('[Webhook] Checkout completed:', session.id);
-
-        const email = session.customer_email || session.customer_details?.email;
-        if (email) {
-          const user = await findClerkUserByEmail(email);
-          if (user) {
-            await updateUserPremiumStatus(user.id, true, {
-              customerId: session.customer,
-              subscriptionId: session.subscription,
-              status: session.mode === 'subscription' ? 'active' : 'lifetime',
-            });
-          } else {
-            console.warn('[Webhook] No Clerk user found for email:', email);
-          }
-        }
-        break;
-      }
-
-      case 'customer.subscription.created':
-      case 'customer.subscription.updated': {
-        const subscription = event.data.object;
-        console.log('[Webhook] Subscription updated:', subscription.id, 'Status:', subscription.status);
-
-        const customer = await stripe.customers.retrieve(subscription.customer);
-        if (customer.email) {
-          const user = await findClerkUserByEmail(customer.email);
-          if (user) {
-            const isActive = ['active', 'trialing'].includes(subscription.status);
-            await updateUserPremiumStatus(user.id, isActive, {
-              customerId: subscription.customer,
-              subscriptionId: subscription.id,
-              status: subscription.status,
-            });
-          }
-        }
-        break;
-      }
-
-      case 'customer.subscription.deleted': {
-        const subscription = event.data.object;
-        console.log('[Webhook] Subscription canceled:', subscription.id);
-
-        const customer = await stripe.customers.retrieve(subscription.customer);
-        if (customer.email) {
-          const user = await findClerkUserByEmail(customer.email);
-          if (user) {
-            await updateUserPremiumStatus(user.id, false, {
-              customerId: subscription.customer,
-              subscriptionId: subscription.id,
-              status: 'canceled',
-            });
-          }
-        }
-        break;
-      }
-
-      case 'invoice.payment_failed': {
-        const invoice = event.data.object;
-        console.log('[Webhook] Payment failed for subscription:', invoice.subscription);
-        break;
-      }
-
-      default:
-        console.log(`[Webhook] Unhandled event type: ${event.type}`);
+    if (event.livemode !== STRIPE_SECRET_KEY.startsWith('sk_live_') ||
+        event.livemode !== CLERK_SECRET_KEY.startsWith('sk_live_')) {
+      return res.status(400).json({ error: 'Environment mismatch' });
     }
-
+    const clerk = createClerkClient({ secretKey: CLERK_SECRET_KEY });
+    await syncBilling(event, stripe, clerk);
     return res.status(200).json({ received: true });
-  } catch (error) {
-    console.error('[Webhook] Handler error:', error);
-    return res.status(500).json({ error: 'Webhook handler failed' });
+  } catch {
+    // Non-2xx makes Stripe retry. Do not print payment details or buyer email.
+    console.error('Stripe event could not be applied', event.type, event.id);
+    return res.status(500).json({ error: 'Could not apply billing update.' });
   }
 }

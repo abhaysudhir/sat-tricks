@@ -7,3 +7,11 @@ _tricks_data.json
 .dockerignore
 package-lock.json
 BLACKBOX.md
+dist/
+server/catalog-snapshot.json
+supabase_tricks_backup_*.json
+
+# Catalog exports and maintenance inputs contain paid material.
+/tricks.json
+/tricks_non_duplicates.json
+/tricks-export.md

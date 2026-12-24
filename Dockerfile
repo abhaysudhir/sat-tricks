@@ -1,7 +1,8 @@
 FROM nginx:alpine
 
-# Copy static files to nginx html directory
-COPY index.html tricks.json /usr/share/nginx/html/
+# Landing page preview only. The library and billing require Vercel functions.
+COPY index.html /usr/share/nginx/html/
+COPY public/ /usr/share/nginx/html/public/
 
 EXPOSE 80
 

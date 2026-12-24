@@ -10,7 +10,7 @@ await esbuild.build({
   bundle: true,
   format: 'iife',
   globalName: '__posthog_init__',
-  outfile: path.join(root, 'posthog-bundle.js'),
+  outfile: path.join(root, 'dist', 'posthog-bundle.js'),
   platform: 'browser',
   target: ['es2020'],
 });

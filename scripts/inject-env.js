@@ -4,31 +4,16 @@ import { fileURLToPath } from 'url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// Load .env.local into process.env so local dev gets the key without Vercel
 const envPath = path.join(root, '.env.local');
-if (fs.existsSync(envPath)) {
-  const content = fs.readFileSync(envPath, 'utf8');
-  content.split('\n').forEach(line => {
-    const m = line.match(/^([^#=]+)=(.*)$/);
-    if (m) process.env[m[1].trim()] = m[2].trim().replace(/^["']|["']$/g, '');
-  });
-}
-
+if (fs.existsSync(envPath)) process.loadEnvFile(envPath);
+const outDir = path.join(root, 'dist');
+fs.mkdirSync(outDir, { recursive: true });
 const clerkKey = process.env.CLERK_PUBLISHABLE_KEY || '';
-const clerkOut = `// Injected at build time from CLERK_PUBLISHABLE_KEY. Do not commit real keys.
-window.CLERK_PUBLISHABLE_KEY = "${clerkKey.replace(/"/g, '\\"')}";
-`;
-
-fs.writeFileSync(path.join(root, 'clerk-config.js'), clerkOut, 'utf8');
-console.log('Injected CLERK_PUBLISHABLE_KEY into clerk-config.js');
-
-const stripeLink = process.env.STRIPE_PAYMENT_LINK || '';
-const stripeOut = `// Injected at build time from STRIPE_PAYMENT_LINK. Do not commit real links.
-window.STRIPE_PAYMENT_LINK = "${stripeLink.replace(/"/g, '\\"')}";
-`;
-
-fs.writeFileSync(path.join(root, 'stripe-config.js'), stripeOut, 'utf8');
-console.log('Injected STRIPE_PAYMENT_LINK into stripe-config.js');
+if (process.env.VERCEL_ENV === 'production' && !clerkKey.startsWith('pk_live_')) {
+  throw new Error('Production requires the live Clerk publishable key.');
+}
+fs.writeFileSync(path.join(outDir, 'clerk-config.js'),
+  `window.CLERK_PUBLISHABLE_KEY = ${JSON.stringify(clerkKey)};\n`);
 
 const posthogKey =
   process.env.POSTHOG_KEY ||
@@ -39,11 +24,11 @@ const posthogHost =
   process.env.NEXT_PUBLIC_POSTHOG_HOST ||
   'https://us.i.posthog.com';
 const posthogDefaults = process.env.POSTHOG_DEFAULTS || '2026-01-30';
-const posthogOut = `// Injected at build time from POSTHOG_KEY / POSTHOG_HOST.
-window.POSTHOG_KEY = "${posthogKey.replace(/"/g, '\\"')}";
-window.POSTHOG_HOST = "${posthogHost.replace(/"/g, '\\"')}";
-window.POSTHOG_DEFAULTS = "${posthogDefaults.replace(/"/g, '\\"')}";
-`;
-
-fs.writeFileSync(path.join(root, 'posthog-config.js'), posthogOut, 'utf8');
-console.log('Injected POSTHOG settings into posthog-config.js');
+const analytics = {
+  POSTHOG_KEY: posthogKey,
+  POSTHOG_HOST: posthogHost,
+  POSTHOG_DEFAULTS: posthogDefaults,
+};
+fs.writeFileSync(path.join(outDir, 'posthog-config.js'),
+  Object.entries(analytics).map(([k, v]) => `window.${k} = ${JSON.stringify(v)};`).join('\n') + '\n');
+console.log('Generated public Clerk and PostHog configuration.');
