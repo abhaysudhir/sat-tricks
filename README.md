@@ -7,13 +7,13 @@
 Use Node.js 24. Put the development values in `.env.local`. Use the matching test instances for Clerk and Stripe. Check the Supabase project before running any script that writes data.
 
 ```sh
-npm install
+npm ci
 npm test
 npm run build
 npx vercel dev
 ```
 
-Open the URL printed by Vercel. The static Docker image only previews the landing page. The catalog, sign-in and billing flow need the app's server functions.
+The Vercel CLI runs separately through npx. Open the URL it prints. The static Docker image only previews the landing page. The catalog, sign-in and billing flow need the app's server functions.
 
 | Environment variable | Use |
 | --- | --- |

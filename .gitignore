@@ -5,7 +5,6 @@ node_modules/
 _tricks_data.json
 .blackboxcli
 .dockerignore
-package-lock.json
 BLACKBOX.md
 dist/
 server/catalog-snapshot.json
